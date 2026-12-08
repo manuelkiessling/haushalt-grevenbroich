@@ -1,6 +1,6 @@
 # Builds the site with every check (data verification, site data, tests, read-only scan of the output)
-# and publishes it on GitHub Pages. A failing check stops the deployment.
-name: GitHub Pages
+# and publishes it on GitHub Pages and on the webspace (SFTP). A failing check stops both deployments.
+name: Publish
 
 on:
   push:
@@ -32,6 +32,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # the same files once more for the webspace, .htaccess included
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          include-hidden-files: true
+          retention-days: 1
 
   deploy:
     needs: build
@@ -42,3 +49,40 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Uploads dist/ to the webspace by SFTP. Assets go first, pages and .htaccess last, so no page ever points to a
+  # file that is not there yet. Nothing on the server is deleted; old assets/ files stay until removed by hand.
+  webspace:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://manuel.kiessling.net/haushalt-grevenbroich-2027/
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - name: Check the download
+        run: test -f dist/.htaccess && test -f dist/index.html
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Upload
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_FOLDER: ${{ secrets.SFTP_FOLDER }}
+        run: |
+          lftp -c "
+            set sftp:auto-confirm yes
+            set net:max-retries 3
+            open --env-password -u \"$SFTP_USER\" \"sftp://$SFTP_HOST\"
+            mirror --reverse --no-perms --verbose --exclude-glob *.html --exclude-glob .htaccess dist \"$SFTP_FOLDER\"
+            mirror --reverse --no-perms --verbose dist \"$SFTP_FOLDER\"
+          "
+      - name: Check the live site
+        run: |
+          curl -fsS -o live.html "$SITE_URL" && cmp live.html dist/index.html
+          curl -fsSI -o headers.txt "$SITE_URL"
+          grep -i '^content-security-policy:' headers.txt
+          grep -i '^content-type: text/html' headers.txt
+          echo "Live: $SITE_URL"

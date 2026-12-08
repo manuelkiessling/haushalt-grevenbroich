@@ -60,11 +60,13 @@ entstanden ist – mit KI, und wie ihre Fehler abgefangen werden – steht in [`
 
 Zwei Wege, beide mit demselben `npm run build`:
 
-- **Webspace:** `npm run build`, dann den Inhalt von `dist/` per SFTP in einen beliebigen Ordner des Webspace laden –
+- **Automatisch:** Bei jedem Push auf `main` baut `.github/workflows/pages.yml` die Website mit allen Prüfungen
+  (`npm run build`, dann `npx svelte-check`). Danach veröffentlicht der Workflow `dist/` auf GitHub Pages und lädt es
+  per SFTP auf den Webspace; Zugangsdaten und Zielordner stehen in den Repository-Secrets `SFTP_HOST`, `SFTP_USER`,
+  `SFTP_PASSWORD` und `SFTP_FOLDER`. Zuletzt prüft er, ob die Startseite dort mit dem Build übereinstimmt und die
+  Header ankommen. Scheitert eine Prüfung, wird nichts veröffentlicht.
+- **Von Hand:** `npm run build`, dann den Inhalt von `dist/` per SFTP in einen beliebigen Ordner des Webspace laden –
   einschließlich der versteckten Datei `dist/.htaccess`.
-- **Vorschau auf GitHub Pages:** Bei jedem Push auf `main` baut `.github/workflows/pages.yml` die Website mit allen
-  Prüfungen (`npm run build`, dann `npx svelte-check`) und veröffentlicht `dist/` auf GitHub Pages. Scheitert eine
-  Prüfung, wird nichts veröffentlicht.
 
 Die Seite verwendet nur relative Pfade, lädt nichts von fremden Servern und setzt keine Cookies.
 
