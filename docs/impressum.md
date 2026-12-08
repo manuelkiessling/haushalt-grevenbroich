@@ -65,6 +65,12 @@ Die Logdateien werden höchstens sieben Tage gespeichert und dann gelöscht. Aus
 
 Der Hostinganbieter verarbeitet die Daten in meinem Auftrag auf Grundlage eines Vertrags zur Auftragsverarbeitung (Art. 28 DSGVO). Eine Auswertung zu anderen Zwecken findet nicht statt. Die Übertragung ist durch TLS (HTTPS) verschlüsselt.
 
+### Vorschau auf GitHub Pages
+
+Eine Vorschau dieser Website ist zusätzlich unter manuelkiessling.github.io/haushalt-grevenbroich erreichbar. Diese Adresse liefert GitHub Pages aus, ein Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Rufen Sie die Vorschau auf, verarbeitet GitHub die technisch nötigen Verbindungsdaten, insbesondere Ihre IP-Adresse. Nach eigener Angabe speichert GitHub sie zu Sicherheitszwecken. Dabei können Daten in die USA übermittelt werden.
+
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, den Stand des Projekts öffentlich und nachprüfbar zu zeigen. Auf die Verarbeitung durch GitHub habe ich keinen Einfluss. Einzelheiten stehen in der [Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement). Auch in der Vorschau setzt die Website selbst keine Cookies und lädt nichts von fremden Servern.
+
 ### Endgeräte
 
 Diese Website speichert keine Informationen auf Ihrem Endgerät und greift auf keine dort gespeicherten Informationen zu, die über das für die Anzeige technisch Notwendige hinausgehen (§ 25 Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz, TDDDG). Eine Einwilligung ist deshalb nicht erforderlich, und es gibt keinen Cookie-Hinweis.
