@@ -156,14 +156,14 @@ export function productSlices(areaId: string, year = YEAR): Slice[] {
 
 /** Aufwendungen by kind (Ergebnisplan rows of the Gesamtplan) */
 const KIND_ROWS: Array<{ rows: string[]; label: string; help: string }> = [
-  { rows: ['15'], label: 'Transferaufwendungen', help: 'Geld, das die Stadt an andere weiterreicht, ohne eine Gegenleistung zu bekommen: zum Beispiel die Kreisumlage an den Rhein-Kreis Neuss, Hilfen zur Erziehung oder Zuschüsse an Kita-Träger.' },
+  { rows: ['15'], label: 'Zahlungen an andere', help: 'Geld, das die Stadt an andere weiterreicht, ohne eine Gegenleistung zu bekommen: zum Beispiel die Kreisumlage an den Rhein-Kreis Neuss, Hilfen zur Erziehung oder Zuschüsse an Kita-Träger. Im Haushalt: Transferaufwendungen.' },
   { rows: ['11'], label: 'Personal', help: 'Gehälter und Sozialabgaben der Beschäftigten der Stadt.' },
-  { rows: ['13'], label: 'Sach- und Dienstleistungen', help: 'Was die Stadt einkauft oder beauftragt: Energie, Unterhaltung von Gebäuden und Straßen, Dienstleister. Bis 2026 gehörten dazu auch die Stadtbetriebe.' },
-  { rows: ['16'], label: 'Sonstige Aufwendungen', help: 'Alles, was in keine andere Zeile passt, etwa Mieten, Versicherungen und Geschäftsaufwand.' },
-  { rows: ['14'], label: 'Abschreibungen', help: 'Der Wertverlust von Gebäuden, Straßen und Fahrzeugen. Kein Geld fließt, aber das Vermögen wird weniger.' },
-  { rows: ['12'], label: 'Versorgung', help: 'Für die Altersversorgung der Beamtinnen und Beamten.' },
-  { rows: ['20'], label: 'Zinsen', help: 'Zinsen für Kredite und andere Finanzaufwendungen.' },
-  { rows: ['24'], label: 'Außerordentliches', help: 'Aufwendungen, die nur selten vorkommen.' },
+  { rows: ['13'], label: 'Einkäufe und Aufträge', help: 'Was die Stadt einkauft oder beauftragt: Energie, Unterhaltung von Gebäuden und Straßen, Dienstleister. Bis 2026 gehörten dazu auch die Stadtbetriebe. Im Haushalt: Aufwendungen für Sach- und Dienstleistungen.' },
+  { rows: ['16'], label: 'Sonstiges', help: 'Alles, was in keine andere Zeile passt, etwa Mieten, Versicherungen und Bürokosten. Im Haushalt: sonstige ordentliche Aufwendungen.' },
+  { rows: ['14'], label: 'Wertverlust', help: 'Gebäude, Straßen und Fahrzeuge verlieren jedes Jahr an Wert. Dafür fließt kein Geld, aber das Vermögen der Stadt wird weniger. Im Haushalt: Abschreibungen.' },
+  { rows: ['12'], label: 'Pensionen', help: 'Für die Altersversorgung der Beamtinnen und Beamten. Im Haushalt: Versorgungsaufwendungen.' },
+  { rows: ['20'], label: 'Zinsen', help: 'Zinsen für Kredite und ähnliche Kosten. Im Haushalt: Zinsen und sonstige Finanzaufwendungen.' },
+  { rows: ['24'], label: 'Einmaliges', help: 'Ausgaben, die nur selten vorkommen. Im Haushalt: außerordentliche Aufwendungen.' },
 ];
 
 export function kindSlices(year = YEAR): Slice[] {
@@ -194,9 +194,9 @@ export function areaHistory(id: string) {
  */
 export type Cat = 'gap' | 'steuern' | 'zuwendungen' | 'gebuehren' | 'uebrige';
 export const CAT_LABEL: Record<Cat, string> = {
-  gap: 'Fehlbetrag',
+  gap: 'Minus',
   steuern: 'Steuern',
-  zuwendungen: 'Zuwendungen',
+  zuwendungen: 'Zuweisungen',
   gebuehren: 'Gebühren',
   uebrige: 'Übrige',
 };

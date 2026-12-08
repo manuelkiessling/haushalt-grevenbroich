@@ -17,7 +17,8 @@
     }
     return out;
   });
-  const short = (s: Status, w: number) => (w < 70 && s === 'ist-vorlaeufig' ? 'vorl.' : w < 70 && s === 'beschlossen' ? 'beschl.' : STATUS_SHORT[s]);
+  const NARROW: Partial<Record<Status, string>> = { ist: 'abger.', 'ist-vorlaeufig': 'vorl.', beschlossen: 'beschl.' };
+  const short = (s: Status, w: number) => (w < 70 && NARROW[s] ? NARROW[s]! : STATUS_SHORT[s]);
   /** about 7 px per character at 13 px: if any label is wider than its bracket, alternate the labels on two rows */
   const crowded = $derived(groups.some((g) => short(g.status, g.x1 - g.x0 + band) .length * 7.2 > g.x1 - g.x0 + band - 4));
 </script>

@@ -33,6 +33,7 @@
   import { layoutFlow, rowHeight } from './flowLayout.ts';
   import Fold from './Fold.svelte';
   import Seg from './Seg.svelte';
+  import Term from './Term.svelte';
   import Pic from './Pic.svelte';
   import StatusKey from './StatusKey.svelte';
   import MiniCols from './MiniCols.svelte';
@@ -61,14 +62,14 @@
           {
             id: 'gap',
             payer: 'Nicht gedeckt',
-            what: 'Fehlbetrag',
+            what: 'Minus',
             pic: 'gap' as const,
-            who: 'So viel fehlt im Plan, damit die Erträge die Aufwendungen decken; dieses Geld bringt keine Quelle.',
+            who: 'So viel fehlt im Plan, damit die Einnahmen für die Ausgaben reichen. Dieses Geld bringt keine Quelle.',
             value: fy.gap,
-            parts: [{ label: 'Fehlbetrag', cat: 'gap' as const, value: fy.gap }],
+            parts: [{ label: 'Minus', cat: 'gap' as const, value: fy.gap }],
             items: [
-              { label: 'Aufwendungen', value: fy.aufwendungen },
-              { label: 'Erträge', value: fy.ertraege },
+              { label: 'Ausgaben', value: fy.aufwendungen },
+              { label: 'Einnahmen', value: fy.ertraege },
             ],
             gap: true,
           },
@@ -219,10 +220,10 @@
       </div>
       <p class="p-num">
         <span class="num">{full(active.value.v, y)}</span>
-        {#if !active.gap}<span class="p-share">{percent(active.value.v / fy.ertraege.v, 0)} der Erträge</span>{/if}
+        {#if !active.gap}<span class="p-share">{percent(active.value.v / fy.ertraege.v, 0)} der Einnahmen</span>{/if}
       </p>
       <p class="p-plan">
-        {y}, geplant (Ansatz) · {STATUS_LABEL[active.value.src.s]} · <SourceLink src={active.value.src} form="short" />
+        {y}, geplant · {STATUS_LABEL[active.value.src.s]} · <SourceLink src={active.value.src} form="short" />
         {#if active.value.flags.length}<FlagNote flags={active.value.flags} compact />{/if}
       </p>
       <p class="p-who">{active.who}</p>
@@ -246,7 +247,7 @@
         {#if now}
           {@const key = active.src.rate}
           <p class="rate">
-            Hebesatz {active.src.rate === 'gewerbesteuer' ? 'Gewerbesteuer' : 'Grundsteuer B'}:
+            <Term term="Hebesatz">Der Prozentsatz, mit dem die Stadt selbst festlegt, wie hoch die Steuer ausfällt. Je höher der Hebesatz, desto mehr zahlen Unternehmen oder Grundbesitzer. Ihn beschließt der Rat.</Term> {active.src.rate === 'gewerbesteuer' ? 'Gewerbesteuer' : 'Grundsteuer B'}:
             <strong>{integer(now[key])} %</strong>{#if before}
               {#if now[key] > before[key]}, höher als {y - 1} ({integer(before[key])} %){:else if now[key] < before[key]}, niedriger als {y - 1} ({integer(before[key])} %){:else}, wie {y - 1}{/if}
             {/if}
@@ -272,9 +273,9 @@
         </p>
       {/if}
 
-      <p class="sub">{active.what}, geplant (Ansatz)</p>
-      <MiniCols points={trend(active.id)} hue={active.gap ? 'gap' : 'in'} label="{active.what}, geplant (Ansatz)" />
-      {#if active.gap}<p class="p-who"><a href="#takt-4">Wie es weitergeht: Takt 4</a></p>{/if}
+      <p class="sub">{active.what}, wie jeweils geplant</p>
+      <MiniCols points={trend(active.id)} hue={active.gap ? 'gap' : 'in'} label="{active.what}, wie jeweils geplant" />
+      {#if active.gap}<p class="p-who"><a href="#takt-4">Wie es in den nächsten Jahren weitergeht</a></p>{/if}
     {:else}
       <p class="hint">Tippen Sie links auf eine Quelle, dann sehen Sie, wer zahlt, wie viel und wie sich der Betrag entwickelt.</p>
     {/if}
@@ -284,8 +285,8 @@
 <section class="beat income" id="takt-3" aria-labelledby="t3">
   <div class="stage">
     <div class="copy">
-      <h2 id="t3">Steuern bringen {percent(taxShare, 0).replace(' ', ' ')} der Erträge</h2>
-      <p class="lede">Am meisten bringen {mostly}. Jeder Strom ist so breit wie sein Betrag; rot gestrichelt ist der Teil, den keine Quelle deckt.</p>
+      <h2 id="t3">Steuern bringen {percent(taxShare, 0).replace(' ', ' ')} der Einnahmen</h2>
+      <p class="lede">Am meisten bringen {mostly}. Jeder Strom ist so breit wie sein Betrag. Rot gestrichelt ist das Minus, also Geld, das keine Quelle bringt.</p>
       {#if !narrow}{@render detail()}{/if}
     </div>
 
@@ -304,7 +305,7 @@
 
       <div class="heads" style:--bar="{barW}px">
         <p>Woher · in {unitText}</p>
-        <p class="to">Aufwendungen {fy.year}<strong>{bare(fy.aufwendungen.v, fy.year)}</strong></p>
+        <p class="to">Ausgaben {fy.year}<strong>{bare(fy.aufwendungen.v, fy.year)}</strong></p>
       </div>
 
       <div class="flow" class:go class:picked={!!sel} bind:clientWidth={w} bind:this={box} style:height="{H}px">
@@ -378,7 +379,7 @@
 
       <div class="below">
         <p class="plan">
-          Alle Beträge für {fy.year} sind Planwerte (Ansatz), die Erträge zusammen <strong>{full(fy.ertraege.v, fy.year)}</strong>.
+          Alle Beträge für {fy.year} sind geplant. Die Einnahmen zusammen: <strong>{full(fy.ertraege.v, fy.year)}</strong>.
         </p>
         <StatusKey used={[fy.status]} hue="in" />
         {#if unit === 'head'}
@@ -395,9 +396,9 @@
 
   <Fold label="Als Tabelle" kind="table">
     <table>
-      <caption>Woher das Geld {fy.year} kommt (geplant, Ansatz)</caption>
+      <caption>Woher das Geld {fy.year} kommt (geplant)</caption>
       <thead>
-        <tr><th>Quelle</th><th>Im Haushalt</th><th class="n">Betrag</th><th class="n">Anteil an den Erträgen</th><th class="n">Pro Kopf</th><th>Art der Zahl</th><th>Quelle</th></tr>
+        <tr><th>Quelle</th><th>Im Haushalt</th><th class="n">Betrag</th><th class="n">Anteil an den Einnahmen</th><th class="n">Pro Kopf</th><th>Art der Zahl</th><th>Quelle</th></tr>
       </thead>
       <tbody>
         {#each rows as x (x.id)}
@@ -414,7 +415,7 @@
           {/each}
         {/each}
         <tr class="sum">
-          <td colspan="2">Erträge</td>
+          <td colspan="2">Einnahmen (Erträge)</td>
           <td class="n"><Amount value={fy.ertraege} /></td>
           <td class="n">{percent(1, 0)}</td>
           <td class="n">{euro(perCapita(fy.ertraege.v, fy.year))}</td>
@@ -422,7 +423,7 @@
           <td><SourceLink src={fy.ertraege.src} form="short" /></td>
         </tr>
         <tr>
-          <td colspan="2">Aufwendungen</td>
+          <td colspan="2">Ausgaben (Aufwendungen)</td>
           <td class="n"><Amount value={fy.aufwendungen} /></td>
           <td></td>
           <td class="n">{euro(perCapita(fy.aufwendungen.v, fy.year))}</td>
@@ -431,7 +432,7 @@
         </tr>
         {#if fy.gap}
           <tr>
-            <td colspan="2">Fehlbetrag (nicht gedeckt)</td>
+            <td colspan="2">Minus (Fehlbetrag)</td>
             <td class="n"><Amount value={fy.gap} /></td>
             <td></td>
             <td class="n">{euro(perCapita(fy.gap.v, fy.year))}</td>
@@ -467,7 +468,7 @@
       </tbody>
     </table>
     <table>
-      <caption>Hebesätze (Prozent)</caption>
+      <caption>Hebesätze: so hoch setzt die Stadt ihre Steuern an (in Prozent)</caption>
       <thead><tr><th>Jahr</th><th class="n">Grundsteuer A</th><th class="n">Grundsteuer B</th><th class="n">Gewerbesteuer</th><th>Art</th><th>Quelle</th></tr></thead>
       <tbody>
         {#each r as x (x.year)}
@@ -483,9 +484,10 @@
       </tbody>
     </table>
     <p>
-      Die einzelnen Steuerarten nennt jeder Haushalt nur als Plan für sein eigenes Jahr. Damit überall Plan mit Plan verglichen wird, zeigt
-      dieser Abschnitt für jedes Jahr den Ansatz aus dem Haushalt dieses Jahres, auch bei den Schlüsselzuweisungen, die der Haushalt zusätzlich für
-      das Vorjahr und die Planungsjahre nennt. „Zuschüsse für Aufgaben“ sind alle Zuwendungen ohne die Schlüsselzuweisungen.
+      Die einzelnen Steuern nennt jeder Haushalt nur als Plan für sein eigenes Jahr. Damit überall Plan mit Plan verglichen wird, zeigt
+      dieser Abschnitt für jedes Jahr den Plan aus dem Haushalt dieses Jahres. Das gilt auch für die Schlüsselzuweisungen des Landes, die der
+      Haushalt zusätzlich für das Vorjahr und die folgenden Jahre nennt. „Zuschüsse für Aufgaben“ sind alle Zuwendungen ohne die
+      Schlüsselzuweisungen.
     </p>
   </Fold>
   <Fold label="Weiterlesen: Steuern und Hebesätze"><ReadingList topic="steuern" /></Fold>

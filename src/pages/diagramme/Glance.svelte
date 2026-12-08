@@ -36,7 +36,7 @@
     <p class="question" id="q1">Was schätzen Sie: Wie viel gibt die Stadt {g.year} für jede Einwohnerin und jeden Einwohner aus?</p>
     <GuessBar
       id="g1"
-      label="Aufwendungen pro Kopf in Euro"
+      label="Ausgaben pro Kopf in Euro"
       max={trackMax}
       step={100}
       actual={headEuro}
@@ -49,32 +49,32 @@
   <div class="stage">
     <div class="copy">
       <h2 id="t1">
-        {#if deficit}{g.year} decken die Erträge die Aufwendungen nicht{:else}{g.year} decken die Erträge die Aufwendungen{/if}
+        {#if deficit}{g.year} reichen die Einnahmen nicht für die Ausgaben{:else}{g.year} reichen die Einnahmen für die Ausgaben{/if}
       </h2>
       <p class="lede">
-        So plant die Verwaltung im <Term term="Entwurf">Der Entwurf ist der Vorschlag der Verwaltung. Der Rat berät ihn und kann ihn noch ändern.</Term>, rot ist {deficit ? 'der Fehlbetrag' : 'der Überschuss'}.
+        So plant die Verwaltung im <Term term="Entwurf">Der Entwurf ist der Vorschlag der Verwaltung. Der Rat berät ihn und kann ihn noch ändern.</Term>, rot ist {deficit ? 'das Minus' : 'das Plus'}.
       </p>
       <Seg label="Einheit" options={[{ id: 'total', label: 'Insgesamt' }, { id: 'head', label: 'Pro Kopf' }]} bind:value={unit} />
     </div>
 
     <figure class="chart" aria-labelledby="t1">
       <div class="big" class:neg={deficit}>
-        <span class="big-label">{deficit ? 'Fehlbetrag' : 'Überschuss'}</span>
+        <span class="big-label">{deficit ? 'Minus' : 'Plus'}</span>
         <span class="big-num">{fmt(Math.abs(g.ergebnis.v))}</span>
-        <span class="big-unit">{unit === 'head' ? 'pro Kopf' : 'im Jahr'}, vor globalem Minderaufwand</span>
+        <span class="big-unit">{unit === 'head' ? 'pro Kopf' : 'im Jahr'}, vor dem pauschalen Abzug</span>
         {#if g.ergebnis.flags.length}<FlagNote flags={g.ergebnis.flags} compact />{/if}
       </div>
 
       <div class="bars">
         <div class="lbl">
-          <span><Term term="Aufwendungen">Alles, was die Stadt in einem Jahr verbraucht: Personal, Sachkosten, Zuschüsse, Umlagen, auch der Wertverlust ihrer Gebäude, so wie der Ergebnisplan sie aufführt.</Term></span>
+          <span><Term term="Ausgaben">Alles, was die Stadt in einem Jahr verbraucht: Personal, Sachkosten, Zuschüsse, die Abgabe an den Kreis und auch den jährlichen Wertverlust ihrer Gebäude und Straßen. Im Haushalt heißen sie Aufwendungen. Investitionen zählen nicht dazu.</Term></span>
           <strong>{fmt(g.aufwendungen.v)}</strong><SourceLink src={g.aufwendungen.src} form="page" />
         </div>
         <div class="bar" aria-hidden="true">
           <span class="mk out" data-status={g.aufwendungen.src.s} style:width="{x(g.aufwendungen.v)}%"></span>
         </div>
         <div class="lbl">
-          <span><Term term="Erträge">Alles, was der Stadt in einem Jahr zusteht: Steuern, Zuweisungen, Gebühren und anderes.</Term></span>
+          <span><Term term="Einnahmen">Alles, was der Stadt in einem Jahr zusteht: Steuern, Geld vom Land, Gebühren und anderes. Im Haushalt heißen sie Erträge.</Term></span>
           <strong>{fmt(g.ertraege.v)}</strong><SourceLink src={g.ertraege.src} form="page" />
         </div>
         <div class="bar" aria-hidden="true">
@@ -90,8 +90,8 @@
       <div class="foot">
         <StatusKey used={[g.aufwendungen.src.s]} />
         <p class="gma">
-          Nach <Term term="globalem Minderaufwand">Die erlaubte Annahme, dass im Lauf des Jahres nicht alles ausgegeben wird, was eingeplant ist. Eine konkrete Einsparung steht nicht dahinter.</Term>:
-          <Amount value={g.nachGMA} format={(c) => fmt(Math.abs(c))} />{deficit ? ' Fehlbetrag' : ''}
+          Nach dem <Term term="pauschalen Abzug">Die Stadt darf annehmen, dass im Lauf des Jahres nicht alles ausgegeben wird, was eingeplant ist, und diesen Betrag vorab abziehen. Wo gespart wird, steht nicht fest. Im Haushalt heißt das globaler Minderaufwand.</Term>:
+          {g.nachGMA.v < 0 ? 'Minus' : 'Plus'} <Amount value={g.nachGMA} format={(c) => fmt(Math.abs(c))} />
           <SourceLink src={g.nachGMA.src} form="page" />
         </p>
       </div>
@@ -100,15 +100,15 @@
 
   <Fold label="Als Tabelle" kind="table">
     <table>
-      <caption>Ergebnisplan {g.year}, Gesamtbeträge</caption>
+      <caption>Einnahmen und Ausgaben {g.year} insgesamt (im Haushalt: Ergebnisplan)</caption>
       <thead><tr><th></th><th class="n">insgesamt</th><th class="n">pro Kopf</th><th>Quelle</th></tr></thead>
       <tbody>
         {#each [
-          ['Erträge', g.ertraege],
-          ['Aufwendungen', g.aufwendungen],
-          ['Jahresergebnis', g.ergebnis],
-          ['globaler Minderaufwand', g.gma],
-          ['Jahresergebnis nach globalem Minderaufwand', g.nachGMA],
+          ['Einnahmen (Erträge)', g.ertraege],
+          ['Ausgaben (Aufwendungen)', g.aufwendungen],
+          ['Ergebnis (Jahresergebnis)', g.ergebnis],
+          ['pauschaler Abzug (globaler Minderaufwand)', g.gma],
+          ['Ergebnis nach dem pauschalen Abzug', g.nachGMA],
         ] as const as [name, v] (name)}
           <tr>
             <th scope="row">{name}</th>
@@ -121,8 +121,8 @@
     </table>
     <p>
       Pro Kopf: geteilt durch {integer(g.pop.value)} Einwohnerinnen und Einwohner (Stand 31.12.{g.pop.year},
-      <a href={sourceUrl(g.popRef)} target="_blank" rel="noopener">Rhein-Kreis Neuss</a>). Niemand zahlt diesen Betrag selbst; das Geld kommt
-      zu einem großen Teil von Land, Bund und Unternehmen.
+      <a href={sourceUrl(g.popRef)} target="_blank" rel="noopener">Rhein-Kreis Neuss</a>). Niemand zahlt diesen Betrag selbst. Ein großer Teil des Geldes kommt
+      von Land, Bund und Unternehmen.
     </p>
   </Fold>
 </section>

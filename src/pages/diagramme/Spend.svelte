@@ -167,7 +167,7 @@
     Object.entries(site.reading).find(([, r]) => r.products.includes(id) || (id === FINANCE_AREA && r.chapters.includes('kreisumlage')))?.[0];
   const kreisumlage = quote('kreisumlage');
   const allFlags = $derived(uniqFlags(...slices.map((s) => s.value.flags)));
-  const centerTitle = $derived(focus ? focus.short : open ? open.label : `Aufwendungen ${YEAR}`);
+  const centerTitle = $derived(focus ? focus.short : open ? open.label : `Ausgaben ${YEAR}`);
   const centerValue = $derived(focus ? focus.value.v : whole);
   import SpotKreis from './SpotKreis.svelte';
   import SpotHzE from './SpotHzE.svelte';
@@ -181,15 +181,15 @@
       {#if focus.help}<p class="p-help">{focus.help}</p>{/if}
       {#if focus.finance || focus.id === FINANCE_AREA}
         <p class="p-help">
-          Als Aufwand steht hier vor allem die
+          Hier stehen vor allem Geldflüsse, die zu keiner einzelnen Aufgabe gehören. Die größte Ausgabe ist die
           <Term term="Kreisumlage">Der Betrag, den die Stadt an den Rhein-Kreis Neuss für dessen Aufgaben zahlt.</Term>{#if kreisumlage.values[String(YEAR)]}
-            ({kreisumlage.values[String(YEAR)].printed}){/if}, als Ertrag die großen Steuern und die Schlüsselzuweisungen. Eine Fachaufgabe der Stadt ist das nicht, deshalb ist der Bereich grau.
+            ({kreisumlage.values[String(YEAR)].printed}){/if}, die größten Einnahmen sind die großen Steuern und die Schlüsselzuweisungen des Landes. Deshalb ist der Bereich grau.
         </p>
         <p class="p-quote">
           „{kreisumlage.verbatim}“ <SourceLink src={kreisumlage.ref} form="short" />
         </p>
       {/if}
-      {#if history}<MiniCols points={history} hue={hueOf(focus)} label="{focus.label}: Aufwendungen je Jahr" />{/if}
+      {#if history}<MiniCols points={history} hue={hueOf(focus)} label="{focus.label}: Ausgaben je Jahr" />{/if}
       {#if readingFor(focus.id)}<Fold label="Weiterlesen"><ReadingList topic={readingFor(focus.id)!} /></Fold>{/if}
     </div>
   {/if}
@@ -198,7 +198,7 @@
 <section class="beat spend" id="takt-2" aria-labelledby="t2">
   <div class="stage">
     <div class="copy">
-      <h2 id="t2">Drei Bereiche bekommen {percent(top3Share, 0).replace(' ', '\u00a0')} der Aufwendungen</h2>
+      <h2 id="t2">Drei Bereiche bekommen {percent(top3Share, 0).replace(' ', '\u00a0')} der Ausgaben</h2>
       <p class="lede">Tippen Sie auf einen Bereich, um hineinzuschauen.</p>
       <Seg label="Aufteilen" options={[{ id: 'aufgabe', label: 'Nach Aufgabe' }, { id: 'art', label: 'Nach Art' }]} bind:value={mode} />
 
@@ -215,7 +215,7 @@
       <div class="donut-wrap" bind:clientWidth={w}>
         {#if asBars}
           <!-- narrow screens or many pieces: the same pieces as bars from zero, each named and with its amount -->
-          <p class="b-head">{open && mode === 'aufgabe' ? 'Zusammen' : `Aufwendungen ${YEAR}`} <strong>{mio(whole)}</strong></p>
+          <p class="b-head">{open && mode === 'aufgabe' ? 'Zusammen' : `Ausgaben ${YEAR}`} <strong>{mio(whole)}</strong></p>
           <ol class="bars">
             {#each slices as s, i (s.id)}
               {@const share = s.value.v / whole}
@@ -302,7 +302,7 @@
 
   <Fold label="Als Tabelle" kind="table">
     <table>
-      <caption>Aufwendungen {YEAR} {mode === 'art' ? 'nach Art' : 'nach Produktbereichen, vor internen Leistungsverrechnungen'}</caption>
+      <caption>Ausgaben {YEAR} {mode === 'art' ? 'nach Art' : 'nach Bereichen'} (im Haushalt: Aufwendungen {mode === 'art' ? 'nach Art' : 'nach Produktbereichen, vor internen Leistungsverrechnungen'})</caption>
       <thead><tr><th>{mode === 'art' ? 'Art' : 'Bereich'}</th><th class="n">Betrag</th><th class="n">Anteil</th><th>Art der Zahl</th><th>Quelle</th></tr></thead>
       <tbody>
         {#each mode === 'art' ? byKind : areasAll as s (s.id)}
@@ -319,10 +319,11 @@
   </Fold>
   <Fold label="So ist gerechnet">
     <p>
-      Bereiche vergleichen wir vor den internen Leistungsverrechnungen, damit sie zusammen genau die Aufwendungen des Gesamtplans ergeben.
-      „Allgemeine Finanzwirtschaft“ ist grau: Ihre Aufwendungen, vor allem die Kreisumlage, zählen mit, gehören aber zu keiner Fachaufgabe der Stadt.
+      Die Stadt verrechnet manche Leistungen intern zwischen ihren Bereichen, etwa wenn die Verwaltung für die Schulen arbeitet.
+      Wir zeigen die Bereiche vor dieser Verrechnung, damit sie zusammen genau die Ausgaben des ganzen Haushalts ergeben.
+      „Allgemeine Finanzwirtschaft“ ist grau: Ihre Ausgaben, vor allem die Kreisumlage, zählen mit, gehören aber zu keiner einzelnen Aufgabe der Stadt.
       Bereiche und Produkte unter
-      {percent(MIN_SHARE, 0)} sind zu „Übrige“ zusammengefasst; antippen öffnet sie.
+      {percent(MIN_SHARE, 0)} sind zu „Übrige“ zusammengefasst. Wenn Sie darauf tippen, öffnen sie sich.
     </p>
     {#if allFlags.length}<p>Hinweise: <FlagNote flags={allFlags} compact /></p>{/if}
   </Fold>

@@ -29,7 +29,7 @@ PDFs der Stadt ──extract──▶ data/budget/*.json ──verify──▶ v
 - **Unklare Stellen**, die keine Rechnung findet (Schätzwerte, Annahmen, widersprüchliche Angaben in anderen
   Quellen), stehen in `data/caveats.json` – ebenfalls mit den betroffenen Werten.
 - **Seitendaten** (`tools/site/build-data.ts`, `npm run site-data`): die einzigen Zahlen, die die Seiten kennen, jede
-  mit Fundstelle, Art (Ist, vorläufig, beschlossen, Entwurf, Planung) und Markierungen.
+  mit Fundstelle, Art (abgerechnet, vorläufig abgerechnet, Stand am Stichtag, beschlossen, Entwurf, Vorausschau) und Markierungen.
 - **Tests** (`npm test`): jeder Wert der Seitendaten aus Ergebnis- und Finanzplänen, Jahresabschlüssen,
   Steuerarten, Schlüsselzuweisungen, Eigenkapital, Schulden, Investitionsmaßnahmen und Hebesätzen ist genau der Wert,
   den das Ausleseprogramm von der zitierten Seite gelesen hat (Zitate aus dem Fließtext prüft `npm run verify`

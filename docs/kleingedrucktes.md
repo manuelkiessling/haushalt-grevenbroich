@@ -25,16 +25,16 @@ Für dasselbe Jahr finden sich oft mehrere Zahlen. Ein Beispiel: Der Haushalt 20
 
 | Kennzeichnung | Bedeutung | Quelle |
 |---|---|---|
-| **Ist** | Was tatsächlich eingenommen und ausgegeben wurde, abgerechnet im Jahresabschluss | Jahresabschlüsse 2020–2023; das Eigenkapital Ende 2024 aus dem testierten Abschluss, wie der Entwurf 2027 es nennt |
-| **Ist, vorläufig** | Abgerechnet, aber der Jahresabschluss ist noch nicht veröffentlicht oder noch nicht festgestellt | 2024 aus dem Haushalt 2026, 2025 aus dem Entwurf 2027 |
+| **abgerechnet** | Was tatsächlich eingenommen und ausgegeben wurde, laut Jahresabschluss (im Haushalt: „Ist“) | Jahresabschlüsse 2020–2023; das Eigenkapital Ende 2024 aus dem testierten Abschluss, wie der Entwurf 2027 es nennt |
+| **vorläufig abgerechnet** | Abgerechnet, aber der Jahresabschluss ist noch nicht veröffentlicht oder noch nicht festgestellt | 2024 aus dem Haushalt 2026, 2025 aus dem Entwurf 2027 |
 | **Stand am Stichtag** | Ein Kontostand an einem Tag im laufenden Jahr, weder Jahresendwert noch abgerechnet | Schulden laut Entwurf 2027, Stand 16.11.2026 |
 | **Beschlossen** | Was der Rat für das Jahr eingeplant hat (der „Ansatz“) | jeweils der Haushalt dieses Jahres |
 | **Entwurf** | Was die Verwaltung für 2027 vorschlägt; der Rat kann es noch ändern | Entwurf 2027 |
-| **Planung** | Die mittelfristige Vorausschau der Verwaltung, kein Beschluss | 2028–2030 aus dem Entwurf 2027 |
+| **Vorausschau** | Die Planung der Verwaltung für die folgenden Jahre (mittelfristige Planung), kein Beschluss | 2028–2030 aus dem Entwurf 2027 |
 
 Dazu einige Einzelheiten:
 
-- Laut Entwurf 2027 ist der Jahresabschluss 2024 geprüft, auf der Website der Stadt aber nicht veröffentlicht. Für Erträge, Aufwendungen und Ergebnis 2024 verwenden wir deshalb das vorläufige Ergebnis. Nur die Summe des Eigenkapitals Ende 2024 nennt der Entwurf aus dem testierten Abschluss; sie zeigen wir als Ist.
+- Laut Entwurf 2027 ist der Jahresabschluss 2024 geprüft, auf der Website der Stadt aber nicht veröffentlicht. Für Erträge, Aufwendungen und Ergebnis 2024 verwenden wir deshalb das vorläufige Ergebnis. Nur die Summe des Eigenkapitals Ende 2024 nennt der Entwurf aus dem testierten Abschluss; sie zeigen wir als abgerechnet.
 - Bei 2022 und 2023 lagen die vorläufigen Jahresergebnisse um 267.000 € bzw. 63.000 € neben dem späteren Abschluss. Die Abweichungen weist das Prüfprotokoll aus.
 - Der Ansatz eines Jahres kommt aus dem Haushalt dieses Jahres. Der folgende Haushalt druckt ihn noch einmal zum Vergleich ab. Weichen beide Fassungen voneinander ab, gilt die beschlossene Fassung. Die Abweichung markieren wir.
 - Planwerte aus älteren Haushalten zeigen wir nur als „damals geplant“. Daran sieht man, wie sich die Erwartungen verändert haben.
@@ -47,6 +47,29 @@ Ein kommunaler Haushalt in Nordrhein-Westfalen besteht aus zwei Rechnungen:
 - Der **Finanzplan** zeigt Ein- und Auszahlungen, also das Geld, das tatsächlich fließt. Dazu gehören auch Investitionen und Kredite.
 
 Wenn wir sagen, was die Stadt für eine Aufgabe „ausgibt“, meinen wir die Aufwendungen laut Ergebnisplan. Bei Investitionen und Schulden verwenden wir den Finanzplan. Welche Rechnung gemeint ist, steht jeweils dabei.
+
+### Unsere Wörter und die Wörter des Haushalts
+
+Auf der Startseite verwenden wir Alltagswörter, damit man sie ohne Vorwissen versteht. Die Fachbegriffe stehen in den Erklärungen zum Antippen und in den Tabellen in Klammern dahinter.
+
+| Auf dieser Website | Im Haushalt |
+|---|---|
+| Ausgaben | Aufwendungen (ordentliche, Finanz- und außerordentliche) |
+| Einnahmen | Erträge (ordentliche, Finanz- und außerordentliche) |
+| Ergebnis, Plus, Minus | Jahresergebnis, Überschuss, Fehlbetrag |
+| pauschaler Abzug | globaler Minderaufwand |
+| abgerechnet | Ist, Rechnungsergebnis |
+| Vorausschau | mittelfristige Ergebnis- und Finanzplanung |
+| Kassenkredite | Liquiditätskredite |
+| Kredite für Investitionen | Investitionskredite |
+| Kreditrahmen | Kreditermächtigung |
+| verschobenes Minus | Verlustvortrag |
+| Zahlungen an andere | Transferaufwendungen |
+| Einkäufe und Aufträge | Aufwendungen für Sach- und Dienstleistungen |
+| Wertverlust | Abschreibungen |
+| Pensionen | Versorgungsaufwendungen |
+
+Im Haushaltsrecht sind „Ausgaben“ eigentlich Auszahlungen, also Geld, das tatsächlich fließt. Wir verwenden das Wort trotzdem für die Aufwendungen, weil es die meisten Menschen so verstehen. Der Unterschied: Zu den Ausgaben auf dieser Website gehört auch der jährliche Wertverlust von Gebäuden und Straßen, Investitionen gehören nicht dazu. Wo es auf den Unterschied ankommt, etwa bei der Hilfe zur Erziehung oder bei den Investitionen, sagen wir es dazu.
 
 ## Bereiche, Produkte und was dazwischen fehlt
 
@@ -67,7 +90,7 @@ Der Ergebnisplan nennt nur Gruppen, zum Beispiel „Steuern und ähnliche Abgabe
 
 ## Der globale Minderaufwand
 
-Der Haushalt enthält einen „globalen Minderaufwand“, für 2027 3,9 Mio. €. Das ist keine konkrete Einsparung. Es ist die rechtlich erlaubte Annahme, dass im Lauf des Jahres nicht alle eingeplanten Mittel ausgegeben werden. Die Diagramme zeigen das Jahresergebnis vor dieser Annahme und sagen das dazu; das Ergebnis danach steht daneben oder in der Tabelle. 2028 macht das einen Unterschied im Vorzeichen: vor der Annahme ein Fehlbetrag, danach ein Überschuss.
+Der Haushalt enthält einen „globalen Minderaufwand“, für 2027 3,9 Mio. €. Auf der Startseite heißt er „pauschaler Abzug“. Das ist keine konkrete Einsparung. Es ist die rechtlich erlaubte Annahme, dass im Lauf des Jahres nicht alle eingeplanten Mittel ausgegeben werden. Die Diagramme zeigen das Jahresergebnis vor dieser Annahme und sagen das dazu; das Ergebnis danach steht daneben oder in der Tabelle. 2028 macht das einen Unterschied im Vorzeichen: vor der Annahme ein Fehlbetrag, danach ein Überschuss.
 
 ## Eigenkapital und Rücklagen
 

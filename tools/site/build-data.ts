@@ -212,7 +212,7 @@ export function buildSiteData(): SiteData {
       id,
       type: 'abweichung',
       title: `Die Bereiche ${y} sind vorläufige Zahlen`,
-      explanation: `Für ${y} liegt für die Stadt insgesamt der Jahresabschluss vor, für die einzelnen Bereiche aber nur das vorläufige Ergebnis aus dem ${docTitle(docYearOf(docId)!)}. Zusammengezählt weichen die Bereiche deshalb vom Jahresabschluss ab: bei den Aufwendungen um ${eur(diff('17'))}, bei den Erträgen um ${eur(diff('10'))}.`,
+      explanation: `Für ${y} liegt für die Stadt insgesamt der Jahresabschluss vor, für die einzelnen Bereiche aber nur das vorläufige Ergebnis aus dem ${docTitle(docYearOf(docId)!)}. Zusammengezählt weichen die Bereiche deshalb vom Jahresabschluss ab: bei den Ausgaben (Aufwendungen) um ${eur(diff('17'))}, bei den Einnahmen (Erträgen) um ${eur(diff('10'))}.`,
       sources: [areas[0].eSrc[y], gesamt.eSrc[y]].map(({ doc, page }) => ({ doc, page })),
     };
     for (const a of areas) a.flags.push({ flag: id, kind: 'e', year: y });

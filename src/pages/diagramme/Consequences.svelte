@@ -101,7 +101,7 @@
     <div class="copy">
       <h2 id="t5">{shrinks ? 'Das Eigenkapital sinkt' : 'Das Eigenkapital hält'}{grows ? ', die Kredite für laufende Zahlungen steigen' : ''}</h2>
       <p class="lede">
-        Fehlbeträge zehren am <Term term="Eigenkapital">Vermögen minus Schulden: ein rechnerischer Wert, kein Geld auf dem Konto. Jeder Fehlbetrag wird davon abgezogen.</Term>, und für laufende Zahlungen leiht sich die Stadt Geld, die <Term term="Liquiditätskredite">Kurzfristige Kredite, mit denen die Stadt laufende Zahlungen leistet, wenn das Geld auf dem Konto nicht reicht, ähnlich wie ein Dispokredit.</Term>.
+        Jedes Minus wird vom <Term term="Eigenkapital">Vermögen minus Schulden: ein rechnerischer Wert, kein Geld auf dem Konto. Jedes Minus wird davon abgezogen.</Term> abgezogen. Für laufende Zahlungen leiht sich die Stadt außerdem Geld, die <Term term="Kassenkredite">Kurzfristige Kredite, mit denen die Stadt laufende Zahlungen leistet, wenn das Geld auf dem Konto nicht reicht, ähnlich wie ein Dispokredit. Im Haushalt heißen sie Liquiditätskredite.</Term>.
       </p>
     </div>
 
@@ -110,10 +110,10 @@
         <p class="cap" id="c5a">Eigenkapital am Jahresende</p>
         <p class="fig">
           <span class="num">−{mio(drop, 0)}</span>
-          <span class="fig-l">von {peak.year} bis {lastEq.year}, laut Übersicht</span>
+          <span class="fig-l">von {peak.year} bis {lastEq.year}, laut Übersicht im Haushalt</span>
           {#if dropCarry !== null}
             <span class="num alt">−{mio(dropCarry, 0)}</span>
-            <span class="fig-l">mit Verlustvortrag <FlagNote flags={flagObjects(lastEq.flags)} compact /></span>
+            <span class="fig-l">mit dem Minus, das die Stadt in spätere Jahre schiebt <FlagNote flags={flagObjects(lastEq.flags)} compact /></span>
           {/if}
         </p>
         <div bind:clientWidth={w1}>
@@ -141,24 +141,24 @@
         <ul class="legend">
           <li><span class="sw teal"></span>Eigenkapital</li>
 
-          {#if lastEq.verlustvortrag}<li><span class="sw red"></span>{lastEq.year} mit Verlustvortrag: {mio(lastEq.total + lastEq.verlustvortrag)}</li>{/if}
+          {#if lastEq.verlustvortrag}<li><span class="sw red"></span>{lastEq.year} mit dem verschobenen Minus: {mio(lastEq.total + lastEq.verlustvortrag)}</li>{/if}
         </ul>
         <p class="reserve">
-          Die <Term term="Ausgleichsrücklage">Der Teil des Eigenkapitals, mit dem Fehlbeträge ohne Folgen ausgeglichen werden dürfen. Im Haushalt: „{reserve.verbatim}“</Term>
-          ist Anfang {YEAR} leer. Der geplante Überschuss {refillYear} nach globalem Minderaufwand füllt sie mit rd. {refill.values[refillYear].printed} wieder auf, {emptyYear} ist sie wieder aufgebraucht.
+          Die <Term term="Ausgleichsrücklage">Ein Polster im Eigenkapital für Jahre mit Minus. Solange es reicht, gilt der Haushalt trotz Minus als ausgeglichen. Im Haushalt: „{reserve.verbatim}“</Term>
+          ist Anfang {YEAR} leer. Das geplante Plus {refillYear} nach dem pauschalen Abzug füllt sie mit rund {refill.values[refillYear].printed} wieder auf, {emptyYear} ist sie wieder aufgebraucht.
           <SourceLink src={reserve.ref} form="short" />
         </p>
         <FlagLines items={eq.flatMap((p) => flagObjects(p.flags).map((flag) => ({ years: [p.year], flag })))} />
       </figure>
 
       <figure class="chart" aria-labelledby="c5b">
-        <p class="cap" id="c5b">Liquiditätskredite</p>
+        <p class="cap" id="c5b">Kassenkredite (Liquiditätskredite)</p>
         <p class="fig">
           <span class="num">{mio(lastFirm.liquiditaetskredite, 0)}</span>
           <span class="fig-l">{lastFirm.label}</span>
         </p>
         <div bind:clientWidth={w2}>
-          <svg width={dW} height={H} role="img" aria-label="Liquiditätskredite {dbt[0].label} bis {dbt.at(-1)?.label}, Höchstbeträge {limRuns.map((r) => `${r.l.key}: ${r.l.printed}`).join(', ')}">
+          <svg width={dW} height={H} role="img" aria-label="Kassenkredite {dbt[0].label} bis {dbt.at(-1)?.label}, Höchstbeträge {limRuns.map((r) => `${r.l.key}: ${r.l.printed}`).join(', ')}">
             {#each dTicks as v (v)}
               <line x1={dL} x2={dW} y1={T + ph - dy(v)} y2={T + ph - dy(v)} stroke={v === 0 ? 'var(--ink)' : 'var(--grid)'} />
               <text x={dL - 6} y={T + ph - dy(v) + 4} text-anchor="end" class="tk">{integer(v / MIO)}</text>
@@ -186,7 +186,7 @@
           </svg>
         </div>
         <p class="src">
-          Rote Linie: Höchstbetrag des jeweiligen Jahres, {#each limRefs as r, k (`${r.doc}:${r.page}`)}<SourceLink src={r} form="short" />{k < limRefs.length - 1 ? ', ' : ''}{/each}.
+          Rote Linie: so viel Kassenkredit durfte die Stadt im jeweiligen Jahr höchstens aufnehmen, {#each limRefs as r, k (`${r.doc}:${r.page}`)}<SourceLink src={r} form="short" />{k < limRefs.length - 1 ? ', ' : ''}{/each}.
           {dbt.at(-1)!.label} ist nur ein Platzhalter.
         </p>
         <FlagLines items={dbt.flatMap((d) => flagObjects(d.flags).map((flag) => ({ years: [d.label], flag })))} />
@@ -198,7 +198,7 @@
   <Fold label="Als Tabelle" kind="table">
     <table>
       <caption>Eigenkapital am Jahresende</caption>
-      <thead><tr><th>Jahr</th><th class="n">Summe Eigenkapital</th><th class="n">Verlustvortrag</th><th>Art</th><th>Quelle</th></tr></thead>
+      <thead><tr><th>Jahr</th><th class="n">Eigenkapital</th><th class="n">verschobenes Minus (Verlustvortrag)</th><th>Art</th><th>Quelle</th></tr></thead>
       <tbody>
         {#each eq as p (p.year)}
           <tr>
@@ -212,8 +212,8 @@
       </tbody>
     </table>
     <table>
-      <caption>Kredite am Stichtag</caption>
-      <thead><tr><th>Stichtag</th><th class="n">Liquiditätskredite</th><th class="n">Investitionskredite</th><th>Art</th><th>Quelle</th></tr></thead>
+      <caption>Kredite an den Stichtagen</caption>
+      <thead><tr><th>Stichtag</th><th class="n">Kassenkredite (Liquiditätskredite)</th><th class="n">Kredite für Investitionen</th><th>Art</th><th>Quelle</th></tr></thead>
       <tbody>
         {#each dbt as d (d.date)}
           <tr>

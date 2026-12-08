@@ -85,7 +85,7 @@
     <div class="copy">
       <h2 id="t6">{YEAR} will die Stadt {mio(total, 0).replace(/ /g, '\u00a0')} investieren</h2>
       <p class="lede">
-        Der größte Posten ist „{top.name}“. <Term term="Investitionen">Geld für Dinge, die lange halten, etwa Gebäude, Straßen und Fahrzeuge. In den Aufwendungen erscheint davon nur der jährliche Wertverlust.</Term> stehen im Finanzplan und zählen nicht zu den Aufwendungen.
+        Der größte Posten ist „{top.name}“. <Term term="Investitionen">Geld für Dinge, die lange halten, etwa Gebäude, Straßen und Fahrzeuge. In den Ausgaben weiter oben erscheint davon nur der jährliche Wertverlust.</Term> zählen nicht zu den Ausgaben weiter oben, sie stehen in einem eigenen Plan, dem Finanzplan.
       </p>
       <div class="credit" aria-label="Investitionen und Kredite">
         <div class="cr-row">
@@ -94,11 +94,11 @@
           <span class="cr-v">{mio(total)}</span>
         </div>
         <div class="cr-row">
-          <span class="cr-l">Kreditermächtigung</span>
+          <span class="cr-l">Kreditrahmen</span>
           <span class="cr-bar"><span class="mk" data-status="entwurf" style:--c="var(--gap)" style:width="{bar(creditVal.cents)}%"></span></span>
           <span class="cr-v">{mio(creditVal.cents)}</span>
         </div>
-        <p class="cr-src">Kreditermächtigung laut Haushaltssatzung (§ 2), wie der Vorbericht sie nennt: <SourceLink src={credit.ref} form="short" /></p>
+        <p class="cr-src">Bis zu diesem Betrag darf die Stadt neue Kredite für Investitionen aufnehmen (Kreditermächtigung, § 2 der Haushaltssatzung). Betrag laut Vorbericht: <SourceLink src={credit.ref} form="short" /></p>
       </div>
     </div>
 
@@ -122,7 +122,7 @@
           {#each narrowFlags as l (l.t.key)}<li><span class="dot" aria-hidden="true"></span>{l.t.label} <FlagNote flags={flagsOf(l.t.m!)} compact /></li>{/each}
         </ul>
       {/if}
-      <p class="hint">In Mio. €, Fläche entspricht dem Betrag. Antippen für Details. Alle Maßnahmen: <StatusTag status={top.s} /></p>
+      <p class="hint">In Mio. €, jede Fläche ist so groß wie ihr Betrag. Tippen Sie auf eine Fläche für Details. Alle Maßnahmen: <StatusTag status={top.s} /></p>
 
       <div class="detail" aria-live="polite">
         {#if picked.m}
@@ -130,7 +130,7 @@
           <p class="d-name">{m.name}</p>
           <p class="d-num"><span class="num">{mio(out(m))}</span> in {YEAR} <SourceLink src={m.ref} form="short" /> {#if m.flags.length}<FlagNote flags={flagsOf(m)} compact />{/if}</p>
           {#if isSchool(m)}
-            {#if inn(m) > 0}<p class="d-in">Einzahlungen {YEAR}, etwa Zuschüsse: {amount(inn(m))}</p>{/if}
+            {#if inn(m) > 0}<p class="d-in">Geld, das {YEAR} dafür hereinkommt, etwa Zuschüsse: {amount(inn(m))}</p>{/if}
             <SpotSchule inline />
           {:else}
             <dl class="d-years">
@@ -138,13 +138,13 @@
                 <div><dt>{y}</dt><dd>{out(m, y) ? amount(out(m, y)) : '–'}</dd></div>
               {/each}
             </dl>
-            {#if inn(m) > 0}<p class="d-in">Einzahlungen {YEAR}, etwa Zuschüsse: {amount(inn(m))}</p>{/if}
+            {#if inn(m) > 0}<p class="d-in">Geld, das {YEAR} dafür hereinkommt, etwa Zuschüsse: {amount(inn(m))}</p>{/if}
             {#each m.reading as topic (topic)}<Fold label="Weiterlesen"><ReadingList {topic} /></Fold>{/each}
           {/if}
         {:else}
           <p class="d-name">{picked.label}</p>
           <p class="d-num"><span class="num">{mio(picked.v)}</span> zusammen</p>
-          <p class="d-in">Jede einzelne liegt unter {mio(out(named.at(-1)!))}; alle stehen in der Tabelle.</p>
+          <p class="d-in">Jede einzelne liegt unter {mio(out(named.at(-1)!))}. Alle stehen in der Tabelle.</p>
         {/if}
       </div>
     </figure>
@@ -153,9 +153,9 @@
   <Fold label="Als Tabelle: alle {integer(ms.length)} Positionen der Investitionsliste" kind="table">
     <table>
       <caption>
-        Investitionsliste des Entwurfs {YEAR}, sortiert nach Auszahlungen {YEAR}{#if onlyIn || empty}; darunter {onlyIn ? `${integer(onlyIn)} nur mit Einzahlungen` : ''}{onlyIn && empty ? ' und ' : ''}{empty ? `${integer(empty)} ohne Beträge` : ''}{/if}
+        Investitionsliste des Entwurfs {YEAR}, sortiert nach den Zahlungen {YEAR}{#if onlyIn || empty}; darunter {onlyIn ? `${integer(onlyIn)} nur mit Geld, das hereinkommt` : ''}{onlyIn && empty ? ' und ' : ''}{empty ? `${integer(empty)} ohne Beträge` : ''}{/if}
       </caption>
-      <thead><tr><th>Maßnahme</th>{#each laterYears as y (y)}<th class="n">{y}</th>{/each}<th class="n">Einzahlungen {YEAR}</th><th>Art</th><th>Quelle</th></tr></thead>
+      <thead><tr><th>Maßnahme</th>{#each laterYears as y (y)}<th class="n">{y}</th>{/each}<th class="n">Geld, das {YEAR} hereinkommt</th><th>Art</th><th>Quelle</th></tr></thead>
       <tbody>
         {#each [...ms].sort((a, b) => out(b) - out(a)) as m, i (m.produkt + m.name + i)}
           <tr>

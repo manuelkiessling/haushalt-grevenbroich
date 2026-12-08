@@ -29,8 +29,8 @@
   const [y1, v1] = Object.entries(q1.values)[0];
   const [span2, v2] = Object.entries(q2.values)[0];
   const plans = [
-    { when: `Haushalt ${y1}`, what: 'Ursprungsplanung, Kostenumfang ca.', printed: v1.printed, src: q1.ref },
-    { when: span2.replace('-', '–'), what: 'in Summe veranschlagt', printed: v2.printed, src: q2.ref },
+    { when: `Haushalt ${y1}`, what: 'erste Planung, Kosten etwa', printed: v1.printed, src: q1.ref },
+    { when: span2.replace('-', '–'), what: 'insgesamt eingeplant', printed: v2.printed, src: q2.ref },
   ];
   const payments = payYears.map((y) => ({ label: String(y), v: out(school, y), hue: 'out' as const, status: school.s }));
 </script>

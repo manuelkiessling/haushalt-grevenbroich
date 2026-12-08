@@ -45,12 +45,12 @@
   const span = (list: number[]) => (list.length === 1 ? String(list[0]) : `${list[0]} bis ${list.at(-1)}`);
   const lastYear = rows.at(-1)!.year;
   const headline = (() => {
-    if (runStart === null) return 'Mal Überschuss, mal Fehlbetrag';
+    if (runStart === null) return 'Mal Plus, mal Minus';
     const st = rows.find((r) => r.year === runStart)!.status;
-    const tail = 'decken die Erträge die Aufwendungen nicht';
+    const tail = 'reichen die Einnahmen nicht für die Ausgaben';
     if (isPlan(st)) return `In allen Plänen ab ${runStart} ${tail}`;
     if (st === 'ist-vorlaeufig') return `${runStart} (vorläufig) und in allen Plänen bis ${lastYear} ${tail}`;
-    return `Seit ${runStart} ${tail} mehr, auch in den Plänen bis ${lastYear}`;
+    return `Seit ${runStart} reichen die Einnahmen nicht mehr für die Ausgaben, auch in den Plänen bis ${lastYear}`;
   })();
   /** years whose sign flips with the globaler Minderaufwand: the chart shows the result before it, so they are named */
   const flips = rows.filter((r) => r.nachGMA && Math.sign(r.nachGMA.v) !== Math.sign(r.ergebnis.v) && r.nachGMA.v !== 0);
@@ -219,36 +219,36 @@
   <div class="stage">
     <div class="copy">
       {#if phase === 'guess'}
-        <h2 id="t4">Überschuss oder Minus: Wie geht es ab {GUESS_FROM} weiter?</h2>
+        <h2 id="t4">Plus oder Minus: Wie geht es ab {GUESS_FROM} weiter?</h2>
         <p class="lede">Zeichnen Sie Ihre Schätzung ein, indem Sie für jedes Jahr in die Grafik tippen.</p>
       {:else}
         <h2 id="t4">{headline}</h2>
         <p class="lede">
           {#if guessed.length}Sie haben {guessedMinus} von {guessYears.length} Jahren im Minus geschätzt. {realText}{/if}
-          Gezeigt ist das Jahresergebnis vor globalem Minderaufwand{#if flips.length}; danach steht {flips.map((r) => `${r.year} bei ${signed(r.nachGMA!.v)}`).join(', ')}{/if}.
-          {view === 'ergebnis' ? 'Wie entsteht der Fehlbetrag?' : 'Die Lücke zwischen den Linien ist das Jahresergebnis.'}
+          Gezeigt ist das Ergebnis vor dem <Term term="pauschalen Abzug">Die Stadt darf annehmen, dass im Lauf des Jahres nicht alles ausgegeben wird, was eingeplant ist, und diesen Betrag vorab abziehen. Wo gespart wird, steht nicht fest. Im Haushalt heißt das globaler Minderaufwand.</Term>{#if flips.length}. Mit dem Abzug steht {flips.map((r) => `${r.year} bei ${signed(r.nachGMA!.v)}`).join(', ')}{/if}.
+          {view === 'ergebnis' ? 'Wie entsteht das Minus?' : 'Die Lücke zwischen den Linien ist das Ergebnis.'}
         </p>
         <Seg
           label="Ansicht"
           options={[
             { id: 'ergebnis', label: 'Ergebnis' },
-            { id: 'schere', label: 'Erträge und Aufwendungen' },
+            { id: 'schere', label: 'Einnahmen und Ausgaben' },
           ]}
           bind:value={view}
         />
         {#if view === 'schere'}
           <dl class="growth">
             <div>
-              <dt><span class="key-line out"></span>Aufwendungen {first.year}–{YEAR}</dt>
+              <dt><span class="key-line out"></span>Ausgaben {first.year}–{YEAR}</dt>
               <dd class="num">{gOut >= 0 ? '+' : '−'}{percent(Math.abs(gOut), 0)}</dd>
             </div>
             <div>
-              <dt><span class="key-line in"></span>Erträge {first.year}–{YEAR}</dt>
+              <dt><span class="key-line in"></span>Einnahmen {first.year}–{YEAR}</dt>
               <dd class="num">{gIn >= 0 ? '+' : '−'}{percent(Math.abs(gIn), 0)}</dd>
             </div>
           </dl>
           <p class="small">
-            Die Werte sind nicht inflationsbereinigt und enthalten ab {SERIES_BREAK} die Stadtbetriebe <FlagNote flags={breakFlags} compact />; die Achse beginnt hier bei {mio(B0, 0)}.
+            Die Werte sind ohne Ausgleich der Inflation. Ab {SERIES_BREAK} enthalten sie die Stadtbetriebe <FlagNote flags={breakFlags} compact />. Die Achse beginnt hier bei {mio(B0, 0)}.
           </p>
         {:else}
           <button type="button" class="toggle" aria-pressed={showPlans} onclick={() => (showPlans = !showPlans)}>
@@ -266,7 +266,7 @@
           height={H}
           viewBox="0 0 {W} {H}"
           role="group"
-          aria-label={phase === 'guess' ? `Jahresergebnis ${ys[0]}–${ys.at(-1)}. Ab ${GUESS_FROM} Ihre Schätzung.` : `Jahresergebnis ${ys[0]}–${ys.at(-1)}. Werte in der Tabelle unter der Grafik.`}
+          aria-label={phase === 'guess' ? `Ergebnis ${ys[0]}–${ys.at(-1)}. Ab ${GUESS_FROM} Ihre Schätzung.` : `Ergebnis ${ys[0]}–${ys.at(-1)}. Werte in der Tabelle unter der Grafik.`}
           class:drawing={phase === 'guess'}
           onpointerdown={(e) => {
             drawing = true;
@@ -375,8 +375,8 @@
                 <circle cx={xOf(i)} cy={yB(r.aufwendungen.v)} r="4" fill="var(--out)" stroke="#fff" stroke-width="1.5" />
                 <circle cx={xOf(i)} cy={yB(r.ertraege.v)} r="4" fill="var(--in)" stroke="#fff" stroke-width="1.5" />
               {/each}
-              <text x={xOf(0) - 4} y={yB(Math.max(rows[0].ertraege.v, rows[0].aufwendungen.v)) - 14} class="lname">{rows[0].ertraege.v > rows[0].aufwendungen.v ? 'Erträge' : 'Aufwendungen'}</text>
-              <text x={xOf(0) - 4} y={yB(Math.min(rows[0].ertraege.v, rows[0].aufwendungen.v)) + 24} class="lname">{rows[0].ertraege.v > rows[0].aufwendungen.v ? 'Aufwendungen' : 'Erträge'}</text>
+              <text x={xOf(0) - 4} y={yB(Math.max(rows[0].ertraege.v, rows[0].aufwendungen.v)) - 14} class="lname">{rows[0].ertraege.v > rows[0].aufwendungen.v ? 'Einnahmen' : 'Ausgaben'}</text>
+              <text x={xOf(0) - 4} y={yB(Math.min(rows[0].ertraege.v, rows[0].aufwendungen.v)) + 24} class="lname">{rows[0].ertraege.v > rows[0].aufwendungen.v ? 'Ausgaben' : 'Einnahmen'}</text>
             </g>
           {/if}
 
@@ -422,13 +422,13 @@
           <p class="r-year"><span class="num">{sel}</span> <StatusTag status={selRow.status} /></p>
           <dl>
             <div class="r-main">
-              <dt>{selRow.ergebnis.v < 0 ? 'Fehlbetrag' : 'Überschuss'} vor globalem Minderaufwand</dt>
+              <dt>{selRow.ergebnis.v < 0 ? 'Minus' : 'Plus'} vor dem pauschalen Abzug</dt>
               <dd><span class="num big">{signed(selRow.ergebnis.v)}</span>{#if selRow.ergebnis.flags.length}<FlagNote flags={selRow.ergebnis.flags} compact />{/if}</dd>
             </div>
-            <div><dt><span class="key-line in"></span>Erträge</dt><dd><Amount value={selRow.ertraege} /></dd></div>
-            <div><dt><span class="key-line out"></span>Aufwendungen</dt><dd><Amount value={selRow.aufwendungen} /></dd></div>
+            <div><dt><span class="key-line in"></span>Einnahmen</dt><dd><Amount value={selRow.ertraege} /></dd></div>
+            <div><dt><span class="key-line out"></span>Ausgaben</dt><dd><Amount value={selRow.aufwendungen} /></dd></div>
             {#if selRow.gma && selRow.gma.v !== 0 && selRow.nachGMA}
-              <div><dt>Nach <Term term="globalem Minderaufwand">Die erlaubte Annahme, dass im Lauf des Jahres nicht alles ausgegeben wird, was eingeplant ist.</Term></dt><dd><Amount value={selRow.nachGMA} format={(c) => signed(c)} /></dd></div>
+              <div><dt>Nach dem pauschalen Abzug</dt><dd><Amount value={selRow.nachGMA} format={(c) => signed(c)} /></dd></div>
             {/if}
             {#if showPlans && view === 'ergebnis'}
               {#each plansFor(sel) as x (x.p.budget)}
@@ -460,9 +460,9 @@
 
   <Fold label="Als Tabelle" kind="table">
     <table>
-      <caption>Gesamtergebnisplan: Erträge, Aufwendungen und Jahresergebnis</caption>
+      <caption>Einnahmen, Ausgaben und Ergebnis je Jahr (im Haushalt: Gesamtergebnisplan)</caption>
       <thead>
-        <tr><th>Jahr</th><th class="n">Erträge</th><th class="n">Aufwendungen</th><th class="n">Jahresergebnis vor glob. Minderaufwand</th><th class="n">nach glob. Minderaufwand</th><th>Art</th><th>Quelle</th></tr>
+        <tr><th>Jahr</th><th class="n">Einnahmen (Erträge)</th><th class="n">Ausgaben (Aufwendungen)</th><th class="n">Ergebnis vor dem pauschalen Abzug</th><th class="n">nach dem Abzug (globaler Minderaufwand)</th><th>Art</th><th>Quelle</th></tr>
       </thead>
       <tbody>
         {#each rows as r (r.year)}
@@ -479,7 +479,7 @@
       </tbody>
     </table>
     <table>
-      <caption>Was frühere Haushalte für das Jahresergebnis (vor globalem Minderaufwand) geplant hatten</caption>
+      <caption>Was frühere Haushalte für das Ergebnis (vor dem pauschalen Abzug) geplant hatten</caption>
       <thead><tr><th>Haushalt</th>{#each ys.filter((y) => plans.some((p) => p.points.some((x) => x.year === y))) as y (y)}<th class="n">{y}</th>{/each}<th>Quelle</th></tr></thead>
       <tbody>
         {#each plans as p (p.budget)}

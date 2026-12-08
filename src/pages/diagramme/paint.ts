@@ -33,10 +33,10 @@ export function paint(s: Status, hue: Hue, sw = 2): Record<string, string | numb
 
 /** a short word for small labels */
 export const STATUS_SHORT: Record<Status, string> = {
-  ist: 'Ist',
+  ist: 'abgerechnet',
   'ist-vorlaeufig': 'vorläufig',
   stichtag: 'Stichtag',
   beschlossen: 'beschlossen',
   entwurf: 'Entwurf',
-  planung: 'Planung',
+  planung: 'Vorausschau',
 };

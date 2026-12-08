@@ -42,11 +42,11 @@
     {/if}
   {/snippet}
   {#snippet chart()}
-    <p class="cap">{name} (Produkt {PRODUCT}): Aufwendungen je Jahr, nicht inflationsbereinigt</p>
-    <MiniCols points={history} hue="out" label="{name}: Aufwendungen je Jahr" />
+    <p class="cap">{name} (Produkt {PRODUCT}): Ausgaben je Jahr, ohne Ausgleich der Inflation</p>
+    <MiniCols points={history} hue="out" label="{name}: Ausgaben je Jahr" />
     <p class="said">
-      Laut Verwaltung stiegen die <strong>Zahlungen</strong> von {a.printed} ({y0}) auf {b.printed} ({y1}). <SourceLink src={q.ref} form="short" />
-      Das sind Zahlungen, nicht die Aufwendungen des Produkts im Diagramm; die Beträge weichen deshalb voneinander ab.
+      Laut Verwaltung stieg das <strong>ausgezahlte Geld</strong> von {a.printed} ({y0}) auf {b.printed} ({y1}). <SourceLink src={q.ref} form="short" />
+      Das Diagramm zeigt dagegen die Ausgaben im Haushalt (Aufwendungen). Sie werden anders abgegrenzt, deshalb weichen die Beträge voneinander ab.
     </p>
   {/snippet}
   {#snippet more()}

@@ -170,21 +170,21 @@ export function sourceUrl(ref: Ref | { doc: string }): string {
 }
 
 export const STATUS_LABEL: Record<Status, string> = {
-  ist: 'Ist',
-  'ist-vorlaeufig': 'Ist, vorläufig',
+  ist: 'abgerechnet',
+  'ist-vorlaeufig': 'vorläufig abgerechnet',
   stichtag: 'Stand am Stichtag',
   beschlossen: 'beschlossen',
   entwurf: 'Entwurf',
-  planung: 'Planung',
+  planung: 'Vorausschau',
 };
 
 export const STATUS_HELP: Record<Status, string> = {
-  ist: 'tatsächlich eingenommen und ausgegeben, laut Jahresabschluss',
-  'ist-vorlaeufig': 'abgerechnet, aber der Jahresabschluss ist noch nicht festgestellt oder nicht veröffentlicht',
+  ist: 'tatsächlich eingenommen und ausgegeben, laut Jahresabschluss (im Haushalt: Ist)',
+  'ist-vorlaeufig': 'abgerechnet, aber der Jahresabschluss ist noch nicht geprüft oder nicht veröffentlicht',
   stichtag: 'Stand an einem Tag im laufenden Jahr: kein Wert zum Jahresende und nicht abgerechnet',
   beschlossen: 'vom Rat für dieses Jahr beschlossen',
   entwurf: 'Vorschlag der Verwaltung, noch nicht beschlossen',
-  planung: 'mittelfristige Vorausschau der Verwaltung, kein Beschluss',
+  planung: 'Planung der Verwaltung für die folgenden Jahre, kein Beschluss',
 };
 
 /** the year of a structural break that comparisons across must mention (Stadtbetriebe) */

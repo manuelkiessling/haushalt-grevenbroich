@@ -41,12 +41,12 @@
     </div>
     {#if row}
       <p class="fig">
-        <b>{signed(row.ergebnis.v)}</b><span>Jahresergebnis {year} mit Verkauf, vor globalem Minderaufwand <SourceLink src={row.ergebnis.src} form="short" />
+        <b>{signed(row.ergebnis.v)}</b><span>Ergebnis {year} mit Verkauf, vor dem pauschalen Abzug <SourceLink src={row.ergebnis.src} form="short" />
           {#if row.ergebnis.flags.length}<FlagNote flags={row.ergebnis.flags} compact />{/if}</span>
       </p>
       {#if row.nachGMA}
         <p class="fig">
-          <b>{signed(row.nachGMA.v)}</b><span>nach globalem Minderaufwand <SourceLink src={row.nachGMA.src} form="short" />
+          <b>{signed(row.nachGMA.v)}</b><span>nach dem pauschalen Abzug <SourceLink src={row.nachGMA.src} form="short" />
             {#if row.nachGMA.flags.length}<FlagNote flags={row.nachGMA.flags} compact />{/if}</span>
         </p>
       {/if}
@@ -61,7 +61,7 @@
   {/snippet}
   {#snippet more()}
     <p>Im Entwurf heißt es: „{q.verbatim}“ <SourceLink src={q.ref} form="short" /></p>
-    <p>Der Buchwert der verkauften Flächen steht zugleich als Aufwand im Plan. Deshalb zeigen wir kein Ergebnis „ohne Verkauf“.</p>
+    <p>Was die verkauften Flächen in den Büchern der Stadt wert sind, steht zugleich als Ausgabe im Plan. Deshalb zeigen wir kein Ergebnis „ohne Verkauf“.</p>
     <FlagNote flags={all} />
     <ReadingList topic="rechenzentrum" />
   {/snippet}
