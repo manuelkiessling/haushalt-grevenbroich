@@ -7,14 +7,19 @@
   import SourceLink from '../../lib/SourceLink.svelte';
   import FlagNote from '../../lib/FlagNote.svelte';
   import ReadingList from '../../lib/ReadingList.svelte';
-  import { signed } from '../../lib/format.ts';
+  import { signed, mio } from '../../lib/format.ts';
   import { quote, years, allMeasures, out, inn, flagObjects, uniqFlags } from './data.ts';
   import Spotlight from './Spotlight.svelte';
   import HBars from './HBars.svelte';
   import StatusKey from './StatusKey.svelte';
+  import GuessBar from './GuessBar.svelte';
 
   const q = quote('rechenzentrum-grundstuecke-2028');
   const year = Number(Object.keys(q.values)[0]);
+  // the mini quiz: the reader guesses the planned sale in whole Mio. €, then sees it (the sale figure and the bars stay hidden until then)
+  const saleMio = q.values[String(year)].cents / 100 / 1e6;
+  const fmt = (n: number) => mio(n * 100 * 1e6, Number.isInteger(n) ? 0 : 1);
+  let entry = $state<{ guess: number | null; revealed: boolean }>({ guess: null, revealed: false });
   const ms = allMeasures().filter((m) => m.reading.includes('rechenzentrum'));
   const sale = ms.find((m) => inn(m, year) > 0);
   const buy = ms.find((m) => out(m, year) > 0);
@@ -30,7 +35,10 @@
 
 <Spotlight id="spot-rz" art="rechenzentrum" title="{year} rechnet mit einem einmaligen Grundstücksverkauf">
   {#snippet figures()}
-    <p class="fig"><b>{q.values[String(year)].printed}</b><span>Verkauf für das Rechenzentrum „Am Gasthausbusch“ <SourceLink src={q.ref} form="short" /></span></p>
+    <div class="quiz">
+      {#if !entry.revealed}<p class="question">Was schätzen Sie: Wie viel will die Stadt {year} mit dem Verkauf der Grundstücke für das Rechenzentrum einnehmen?</p>{/if}
+      <GuessBar id="g-rz" label="Geplanter Verkaufserlös in Millionen Euro" max={100} step={1} actual={saleMio} format={fmt} bind:entry />
+    </div>
     {#if row}
       <p class="fig">
         <b>{signed(row.ergebnis.v)}</b><span>Jahresergebnis {year} mit Verkauf, vor globalem Minderaufwand <SourceLink src={row.ergebnis.src} form="short" />
@@ -45,8 +53,10 @@
     {/if}
   {/snippet}
   {#snippet chart()}
+    {#if entry.revealed}
     <HBars label="Grundstücke für das Rechenzentrum {year}" {items} />
     <StatusKey used={[...new Set(items.map((i) => i.status))]} hue="ink" />
+    {/if}
     <p class="cond">Der Kaufvertrag steht unter Vorbehalt, unter anderem des Bebauungsplans. <FlagNote flags={flag} compact /></p>
   {/snippet}
   {#snippet more()}
@@ -58,6 +68,15 @@
 </Spotlight>
 
 <style>
+  .quiz {
+    flex-basis: 100%;
+    max-width: 640px;
+  }
+  .question {
+    margin: 0 0 0.6rem;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
   .cond {
     margin: 0.7rem 0 0;
     font-size: 0.95rem;
