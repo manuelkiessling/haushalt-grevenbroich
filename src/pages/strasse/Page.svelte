@@ -46,7 +46,6 @@
     ratesBefore,
     equityValues,
     qAusgleich,
-    incomeGroups,
     debtKnown,
     debtEstimate,
     liquidity,
@@ -186,7 +185,7 @@
   });
 
   const legendFor = (s: StepState) => {
-    if (s.income) return incomeGroups.map((g, i) => ({ look: `inc${i}` as Look, text: g.label }));
+    if (s.income) return [{ look: 'inc0' as Look, text: `1 Kästchen = ${mio(UNIT, 0)}` }];
     const l: Array<{ look: Look; text: string }> = [{ look: 'lit', text: 'gedeckt' }];
     if (s.mode === 'gap') l.push({ look: 'dark', text: 'nicht gedeckt' });
     if (s.mode === 'split') l.push({ look: 'gma', text: 'Minderaufwand' }, { look: 'res', text: 'zulasten Eigenkapital' });

@@ -282,12 +282,12 @@ const incomeSplit = apportion(
 export const incomeRows = incomeBase.map((r, i) => ({ ...r, units: incomeSplit.counts[i] }));
 
 /** the kinds of income the street shows as bands of the income column (the rest of the kinds together) */
-const GROUP_ROWS: Array<{ key: string; label: string; rows: string[] }> = [
-  { key: 'steuern', label: 'Steuern', rows: ['1'] },
-  { key: 'zuwendungen', label: 'Zuwendungen', rows: ['2'] },
-  { key: 'gebuehren', label: 'Gebühren', rows: ['4'] },
+const GROUP_ROWS: Array<{ key: string; label: string; short: string; rows: string[] }> = [
+  { key: 'steuern', label: 'Steuern', short: 'Steuern', rows: ['1'] },
+  { key: 'zuwendungen', label: 'Zuwendungen', short: 'Zuwendungen', rows: ['2'] },
+  { key: 'gebuehren', label: 'Gebühren', short: 'Gebühren', rows: ['4'] },
 ];
-const GROUPS = [...GROUP_ROWS, { key: 'uebrige', label: 'Übrige Erträge', rows: INCOME_KIND_ROWS.filter((r) => !GROUP_ROWS.some((g) => g.rows.includes(r))) }];
+const GROUPS = [...GROUP_ROWS, { key: 'uebrige', label: 'Übrige Erträge', short: 'Übrige', rows: INCOME_KIND_ROWS.filter((r) => !GROUP_ROWS.some((g) => g.rows.includes(r))) }];
 const groupValue = (rows: string[], y: number) => sumValues(rows.map((r) => value('gesamt', 'e', r, y)), y);
 /** income of the budget year in these groups, with their row labels */
 export const incomeGroups = GROUPS.map((g) => ({ ...g, value: groupValue(g.rows, YEAR)!, rowLabels: g.rows.map((r) => site.rowLabels.gesamtE[r]) }));

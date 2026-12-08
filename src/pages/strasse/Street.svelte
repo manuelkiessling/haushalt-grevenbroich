@@ -6,7 +6,7 @@
   import { onMount, untrack } from 'svelte';
   import { houses, years, HOUSE_YEARS, UNIT, incomeUnits, incomeGroups, type House } from './model.ts';
   import { unitsOf } from '../../lib/scale.ts';
-  import { itemsFor, layout, draw, cameraFor, itemRect, hash, keyHash, incomeBands, incomeFloors, INCOME_KEY, LOOK, type HouseGeom, type Layout, type Scene, type WindowAnim, type Camera } from './street.ts';
+  import { itemsFor, layout, draw, cameraFor, itemRect, hash, keyHash, incomeBands, incomeFloors, houseRows, COLORS, INCOME_KEY, INCOME_GUTTER, LOOK, type HouseGeom, type Layout, type Scene, type WindowAnim, type Camera } from './street.ts';
 
   export type Mode = 'all' | 'gap' | 'split';
 
@@ -68,12 +68,12 @@
   let started = $state(untrack(() => !intro));
   const FONT = '"Martian Mono Variable", "Martian Mono", ui-monospace, monospace';
 
-  /** the income column: as many unit columns as it takes to stay about as tall as the tallest house */
+  /** the income column: as few box columns as keep it, in every year, at most as tall as the tallest house with its roof */
   function incomeGeom(hs: HouseGeom[]) {
-    const tallest = Math.max(...hs.map((h) => Math.max(h.floors, Math.ceil(h.bays / h.wc))), 1);
+    const tallest = Math.max(...hs.map((h) => houseRows(Math.max(h.floors, Math.ceil(h.bays / h.wc))) + 2), 1);
     const most = (wc: number) => Math.max(...HOUSE_YEARS.map((y) => incomeFloors(wc, incomeUnits[y])));
-    let wc = 9;
-    while (wc < 40 && most(wc) > tallest + 1) wc++;
+    let wc = 4;
+    while (wc < 60 && most(wc) > tallest) wc++;
     return { wc, floors: most(wc) };
   }
   const items = untrack(() => {
@@ -141,10 +141,15 @@
     income: incomeUnits[year],
   });
 
+  /** px above focused items kept free for their labels (with a count: two lines) */
+  const TAG_ROOM = 52;
   function camFor(): Camera {
-    const c = cameraFor(L!, focus ? new Set(focus) : null, W, H - padTop, scene());
-    return { ...c, y: c.y + padTop };
+    const room = focus?.length ? TAG_ROOM : 0;
+    const c = cameraFor(L!, focus ? new Set(focus) : null, W, H - padTop - room, scene());
+    return { ...c, y: c.y + padTop + room };
   }
+  /** labels must not reach into the strip at the top that belongs to the key figure */
+  const underFigure = (top: number) => top < padTop;
 
   function relayout() {
     if (!W) return;
@@ -275,6 +280,23 @@
     return w >= longest * 7.4 + 12 && w >= (h.short.length * 7.4) / 2 + 12 ? h.short : h.key === 'ue' ? 'Üb.' : h.key;
   };
   const dimmed = (k: string) => !!focus && focus.length > 0 && !focus.includes(k);
+
+  /** labels of the income bands, right of the column: "Steuern 137"; only where the gutter is wide enough, pushed apart so they never overlap */
+  const bandLabels = $derived.by(() => {
+    const l = L;
+    const it = l?.items.find((i) => i.key === INCOME_KEY);
+    // about 6.6 px per character of the narrow mono label, plus the colour square
+    const need = Math.max(...incomeGroups.map((g, i) => `${g.short} ${incomeUnits[year][i]}`.length)) * 6.6 + 20;
+    if (!l || !it || (INCOME_GUTTER - 1) * l.cw * cam.s < need) return [];
+    const x = cam.x + (it.x + incomeWc + 1) * l.cw * cam.s;
+    const out = incomeBands(incomeWc, incomeUnits[year])
+      .map((b, i) => ({ i, n: b.n, y: cam.y + (it.y - 1 - (b.k0 + (b.rows - 1) / 2) + 0.5) * l.ch * cam.s - 11 }))
+      .filter((b) => b.n)
+      .sort((a, b) => b.y - a.y);
+    // bottom band first; each label at least one label height above the one below
+    for (let k = 1; k < out.length; k++) out[k].y = Math.min(out[k].y, out[k - 1].y - 24);
+    return out.map((b) => ({ ...b, x, text: `${incomeGroups[b.i].short} ${b.n}` }));
+  });
 </script>
 
 <div class="street" class:fill={fit === 'fill'} bind:this={box} style:height={fit === 'width' && H ? `${H}px` : null}>
@@ -297,25 +319,24 @@
           aria-label="Ins Haus schauen: {h.name}, {n} Fenster im Jahr {year}"
           onclick={() => onopen?.(h.key)}
         >
-          <span class="tag" class:hidden={tags === 'focus' && !focus?.includes(h.key)} aria-hidden="true" style:max-width="{Math.max(r.w + 16, 44)}px"
+          <span class="tag" class:hidden={(tags === 'focus' && !focus?.includes(h.key)) || underFigure(r.y - (tagCounts && focus?.includes(h.key) ? 50 : 40))} aria-hidden="true" style:max-width="{Math.max(r.w + 16, 44)}px"
             >{tagFor(h.key, r.w)}{#if tagCounts && focus?.includes(h.key)}<b class="cnt">{n}</b>{/if}</span
           >
         </button>
       {:else}
-        <span class="tag inc" class:dim={dimmed(INCOME_KEY)} aria-hidden="true" style:left="{r.x}px" style:top="{r.y - 26}px"
-          >Erträge {year}{#if tagCounts && focus?.includes(INCOME_KEY)}<b class="cnt">{incomeUnits[year].reduce((a, b) => a + b, 0)}</b>{/if}</span
+        {@const withCount = tagCounts && !!focus?.includes(INCOME_KEY)}
+        <span
+          class="tag inc"
+          class:dim={dimmed(INCOME_KEY)}
+          class:hidden={underFigure(r.y - (withCount ? 50 : 26))}
+          aria-hidden="true"
+          style:left="{r.x}px"
+          style:top="{r.y - (withCount ? 50 : 26)}px"
+          >Erträge {year}{#if withCount}<b class="cnt">{incomeUnits[year].reduce((a, b) => a + b, 0)}</b>{/if}</span
         >
-        {#if focus?.includes(INCOME_KEY) && L}
-          {@const l = L}
-          {#each incomeBands(incomeWc, incomeUnits[year]) as b, i (i)}
-            <!-- only where the band is tall enough for its label; the legend names the colours anyway -->
-            {#if b.n && 2 * b.rows * l.ch * cam.s >= 30}
-              <span class="tag inc band" aria-hidden="true" style:left="{r.x + 4}px" style:top="{cam.y + (r.it.y - 2 - 2 * (b.k0 + (b.rows - 1) / 2) + 0.5) * l.ch * cam.s - 11}px"
-                >{incomeGroups[i].label}</span
-              >
-            {/if}
-          {/each}
-        {/if}
+        {#each bandLabels as b (b.i)}
+          <span class="tag inc kind" class:dim={dimmed(INCOME_KEY)} class:hidden={underFigure(b.y)} aria-hidden="true" style:left="{b.x}px" style:top="{b.y}px"><i class="sw" style:background={COLORS.inc[b.i]}></i>{b.text}</span>
+        {/each}
       {/if}
     {/each}
   {/if}
@@ -380,8 +401,15 @@
     position: absolute;
     pointer-events: none;
   }
-  .tag.band {
-    background: rgba(23, 32, 47, 0.9);
+  .tag.kind {
+    background: transparent;
+    padding-left: 0;
+  }
+  .sw {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 5px;
   }
   .tag.hidden {
     display: none;

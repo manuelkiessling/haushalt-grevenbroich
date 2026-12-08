@@ -42,9 +42,12 @@ export interface HouseGeom {
 export interface IncomeGeom {
   /** unit columns */
   wc: number;
-  /** most unit rows in any year shown */
+  /** most unit rows in any year shown (bands and the empty rows between them) */
   floors: number;
 }
+
+/** cells to the right of the income column kept free for the labels of its bands */
+export const INCOME_GUTTER = 16;
 
 export interface Item {
   key: string;
@@ -74,18 +77,20 @@ export interface Layout {
   streets: Array<{ y: number; x0: number; x1: number }>;
 }
 
-/* ---------- the income column: the Erträge in the same units as the windows, by kind ---------- */
+/* ---------- the income column: the Erträge, one box per unit, by kind ---------- */
+// Unlike the windows (one per window bay), the boxes stand close together, one per cell, so the column stays about as
+// tall as the houses; the boxes themselves are drawn like the window panes.
 
-/** unit rows per group: each kind of income starts on a new row, so the bands read apart; the units are exact */
+/** unit rows per kind: each kind starts on a new row, with an empty row between kinds; the units are exact */
 export function incomeBands(wc: number, counts: number[]) {
   let k = 0;
   return counts.map((n) => {
     const b = { k0: k, rows: Math.ceil(n / wc), n };
-    k += b.rows;
+    if (n) k += b.rows + 1;
     return b;
   });
 }
-export const incomeFloors = (wc: number, counts: number[]) => incomeBands(wc, counts).reduce((t, b) => t + b.rows, 0);
+export const incomeFloors = (wc: number, counts: number[]) => Math.max(0, ...incomeBands(wc, counts).filter((b) => b.n).map((b) => b.k0 + b.rows));
 
 /** share of sky cells with a star */
 const STARS = 1 / 80;
@@ -99,7 +104,7 @@ export function houseRows(floors: number) {
 export const INCOME_KEY = 'ertraege';
 
 export function itemsFor(houses: HouseGeom[], income: IncomeGeom): Item[] {
-  const inc: Item = { key: INCOME_KEY, kind: 'income', w: 2 * income.wc + 1, h: houseRows(income.floors) + 1, income };
+  const inc: Item = { key: INCOME_KEY, kind: 'income', w: income.wc + 1 + INCOME_GUTTER, h: income.floors + 2, income };
   return [
     inc,
     ...houses.map((h) => {
@@ -200,7 +205,7 @@ export interface Camera {
 /** item rectangle in layout px (relative to the grid origin), using the current number of floors */
 export function itemRect(L: Layout, it: Placed, scene?: Scene) {
   let h = it.h;
-  if (it.income && scene) h = houseRows(incomeFloors(it.income.wc, scene.income)) + 1;
+  if (it.income && scene) h = incomeFloors(it.income.wc, scene.income) + 2;
   if (it.house && scene) {
     const n = scene.counts[it.key] ?? 0;
     const floors = Math.ceil(n / it.house.wc);
@@ -284,19 +289,16 @@ function drawIncome(g: Ctx, it: Placed, scene: Scene) {
   const { c, L } = g;
   const wc = it.income!.wc;
   const bottom = it.y;
-  // a plain plinth; the units stand on it in bands, bottom-up, left to right
-  for (let x = it.x; x < it.x + it.w; x++) glyph(g, '=', x, bottom, COLORS.line);
+  // a plain plinth; the boxes stand on it in bands, bottom-up, left to right
+  for (let x = it.x; x < it.x + wc; x++) glyph(g, '=', x, bottom, COLORS.line);
   const f = Math.max(0.75, L.cw * 0.12);
   incomeBands(wc, scene.income).forEach((b, gi) => {
+    c.fillStyle = COLORS.inc[gi] ?? COLORS.inc.at(-1)!;
     for (let j = 0; j < b.n; j++) {
       const k = b.k0 + Math.floor(j / wc);
-      const i = j % wc;
-      const px = (it.x + 1 + 2 * i) * L.cw;
-      const py = (bottom - 2 - 2 * k) * L.ch;
-      c.fillStyle = COLORS.off;
-      c.fillRect(px - Math.max(0.5, L.cw * 0.08), py - Math.max(0.5, L.ch * 0.1), L.cw * 1.16, L.ch * 1.2);
-      c.fillStyle = COLORS.inc[gi] ?? COLORS.inc.at(-1)!;
-      c.fillRect(px + f * 0.4, py + f * 0.4, L.cw - f * 0.8, L.ch - f * 0.8);
+      const px = (it.x + (j % wc)) * L.cw;
+      const py = (bottom - 1 - k) * L.ch;
+      c.fillRect(px + f, py + f, L.cw - 2 * f, L.ch - 2 * f);
     }
   });
 }
