@@ -93,6 +93,7 @@ export interface KeyFigures {
 }
 
 import type { EquityTable, LiabilitiesTable } from './balance.ts';
+import type { TaxTable, KeyAllocation } from './revenue.ts';
 export type { EquityTable, LiabilitiesTable };
 
 export interface BudgetDocument {
@@ -107,4 +108,6 @@ export interface BudgetDocument {
   keyFigures: KeyFigures[]; // as stated in the Vorbericht – used to cross-check the plans
   equity: EquityTable | null; // Übersicht über die Entwicklung des Eigenkapitals
   liabilities: LiabilitiesTable | null; // Stand der voraussichtlichen Verbindlichkeiten
+  taxes: TaxTable | null; // Vorbericht, Berichtsposition 1: the taxes one by one
+  keyAllocation: KeyAllocation | null; // Schlüsselzuweisungen of the Land (notes on product 16011)
 }

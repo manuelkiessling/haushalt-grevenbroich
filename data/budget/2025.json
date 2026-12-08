@@ -130246,5 +130246,60 @@
    "ob und in welcher Höhe derartige Kredite in 2025 aufgenommen werden müssen, wurde der Wert zum 31.12.2025 mit einen Mittelwert der",
    "letzten drei Jahre angesetzt."
   ]
+ },
+ "taxes": {
+  "page": 31,
+  "headerYear": 2025,
+  "items": [
+   {
+    "label": "Grundsteuer A",
+    "amount": 24100000
+   },
+   {
+    "label": "Grundsteuer B",
+    "amount": 1599413000
+   },
+   {
+    "label": "Gewerbesteuer",
+    "amount": 4251379000
+   },
+   {
+    "label": "Gemeindeanteil an der Einkommensteuer",
+    "amount": 4428985400
+   },
+   {
+    "label": "Gemeindeanteil an der Umsatzsteuer",
+    "amount": 721224700
+   },
+   {
+    "label": "Vergnügungssteuer für Tanzveranstaltungen",
+    "amount": 37500
+   },
+   {
+    "label": "Vergnügungssteuer für Spielgeräte",
+    "amount": 63500000
+   },
+   {
+    "label": "Wettbürosteuer",
+    "amount": 0
+   },
+   {
+    "label": "Hundesteuer",
+    "amount": 57000000
+   },
+   {
+    "label": "Zweitwohnungssteuer",
+    "amount": 1621500
+   },
+   {
+    "label": "Kompensationsleistungen (§§ 20, 21 GFG)",
+    "amount": 427345300
+   }
+  ]
+ },
+ "keyAllocation": {
+  "page": 664,
+  "amount": 1720764400,
+  "previous": 2907102700
  }
 }

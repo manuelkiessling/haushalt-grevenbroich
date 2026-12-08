@@ -24,7 +24,8 @@ export type Affected =
   | { scope: 'plan'; kind: 'ergebnisplan' | 'finanzplan'; unit: string; column: string; rows?: string[] }
   | { scope: 'investment'; produkt: string; name: string }
   | { scope: 'equity'; column: string }
-  | { scope: 'liabilities'; column: string };
+  | { scope: 'liabilities'; column: string }
+  | { scope: 'taxes' };
 export interface Known {
   /** stable id, referenced by the site's flags */
   id: string;
@@ -46,6 +47,7 @@ function unresolved(doc: BudgetDocument, a: Affected): string | null {
   }
   if (a.scope === 'equity') return doc.equity?.columns.some((c) => String(c.year) === a.column) ? null : `Eigenkapital-Spalte ${a.column} fehlt`;
   if (a.scope === 'liabilities') return doc.liabilities?.columns.some((c) => c.key === a.column) ? null : `Verbindlichkeiten-Spalte ${a.column} fehlt`;
+  if (a.scope === 'taxes') return doc.taxes ? null : 'Steuertabelle fehlt';
   const u = doc.units.find((x) => x.id === a.unit);
   const t = u?.[a.kind];
   if (!t) return `${a.kind} von ${a.unit} fehlt`;

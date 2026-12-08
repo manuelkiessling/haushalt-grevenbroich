@@ -1339,5 +1339,22 @@
     "text": "Vorbericht 2027 (S. 27) Saldo lfd. Verwaltung: erwartet -14.919.415,00, gefunden -14.928.415,00 (Differenz -9.000,00)"
    }
   ]
+ },
+ {
+  "id": "2024-steuerarten-spaltenkopf",
+  "year": 2024,
+  "title": "Haushalt 2024: Steuertabelle mit „Ansatz 2023“ überschrieben",
+  "explanation": "Im Vorbericht des Haushalts 2024 (S. 29) ist die Tabelle der Steuerarten mit „Ansatz 2023“ überschrieben. Ihre Summe ergibt aber auf den Cent die Steuern des Ansatzes 2024 im Gesamtergebnisplan, nicht die des Ansatzes 2023. Wir lesen die Tabelle deshalb als Ansatz 2024 und halten den Spaltenkopf für einen Druckfehler.",
+  "affects": [
+   {
+    "scope": "taxes"
+   }
+  ],
+  "failures": [
+   {
+    "check": "steuerarten",
+    "text": "Steuerarten (S. 29): Spaltenkopf „Ansatz 2023“ im Haushalt 2024"
+   }
+  ]
  }
 ]

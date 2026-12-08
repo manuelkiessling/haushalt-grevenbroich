@@ -1,5 +1,5 @@
 {
- "comparisons": 116064,
+ "comparisons": 116099,
  "years": [
   {
    "year": 2027,
@@ -10,7 +10,7 @@
     "title": "Haushaltsentwurf 2027 (eingebracht in der Ratssitzung am 03.12.2026)",
     "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Entwurf_Haushalt_2027.pdf"
    },
-   "comparisons": 31608,
+   "comparisons": 31617,
    "checks": [
     {
      "id": "struktur",
@@ -202,10 +202,24 @@
      ]
     },
     {
+     "id": "steuerarten",
+     "group": "Erträge im Einzelnen",
+     "description": "Die Steuerarten im Vorbericht ergeben zusammen die Steuern im Gesamtergebnisplan; die Tabelle gilt für das Haushaltsjahr",
+     "comparisons": 7,
+     "failures": []
+    },
+    {
+     "id": "schluesselzuweisungen",
+     "group": "Erträge im Einzelnen",
+     "description": "Die Schlüsselzuweisungen sind Teil der Zuwendungen von Produkt 16011",
+     "comparisons": 1,
+     "failures": []
+    },
+    {
      "id": "fortschreibung",
      "group": "Konsistenz zwischen Haushalten",
      "description": "Der Ansatz 2026, den der Haushalt 2027 zum Vergleich abdruckt, ist derselbe wie im Haushalt 2026",
-     "comparisons": 7504,
+     "comparisons": 7505,
      "failures": [
       {
        "text": "06022 ergebnisplan Zeile 13 Ansatz 2026: Haushalt 2026 1.469.999,00, Haushalt 2027 1.455.302,00 (Differenz -14.697,00)",
@@ -304,7 +318,7 @@
     "title": "Haushaltsplan 2026 (beschlossen)",
     "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Haushaltsplan_2026.pdf"
    },
-   "comparisons": 31320,
+   "comparisons": 31329,
    "checks": [
     {
      "id": "struktur",
@@ -673,10 +687,24 @@
      ]
     },
     {
+     "id": "steuerarten",
+     "group": "Erträge im Einzelnen",
+     "description": "Die Steuerarten im Vorbericht ergeben zusammen die Steuern im Gesamtergebnisplan; die Tabelle gilt für das Haushaltsjahr",
+     "comparisons": 7,
+     "failures": []
+    },
+    {
+     "id": "schluesselzuweisungen",
+     "group": "Erträge im Einzelnen",
+     "description": "Die Schlüsselzuweisungen sind Teil der Zuwendungen von Produkt 16011",
+     "comparisons": 1,
+     "failures": []
+    },
+    {
      "id": "fortschreibung",
      "group": "Konsistenz zwischen Haushalten",
      "description": "Der Ansatz 2025, den der Haushalt 2026 zum Vergleich abdruckt, ist derselbe wie im Haushalt 2025",
-     "comparisons": 7504,
+     "comparisons": 7505,
      "failures": [
       {
        "text": "gesamt finanzplan Zeile 15 Ansatz 2025: Haushalt 2025 33.634.505,00, Haushalt 2026 33.585.455,00 (Differenz -49.050,00)",
@@ -851,7 +879,7 @@
     "title": "Haushalt 2025 (beschlossen)",
     "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Haushalt_2025.pdf"
    },
-   "comparisons": 30117,
+   "comparisons": 30126,
    "checks": [
     {
      "id": "struktur",
@@ -1006,10 +1034,24 @@
      ]
     },
     {
+     "id": "steuerarten",
+     "group": "Erträge im Einzelnen",
+     "description": "Die Steuerarten im Vorbericht ergeben zusammen die Steuern im Gesamtergebnisplan; die Tabelle gilt für das Haushaltsjahr",
+     "comparisons": 7,
+     "failures": []
+    },
+    {
+     "id": "schluesselzuweisungen",
+     "group": "Erträge im Einzelnen",
+     "description": "Die Schlüsselzuweisungen sind Teil der Zuwendungen von Produkt 16011",
+     "comparisons": 1,
+     "failures": []
+    },
+    {
      "id": "fortschreibung",
      "group": "Konsistenz zwischen Haushalten",
      "description": "Der Ansatz 2024, den der Haushalt 2025 zum Vergleich abdruckt, ist derselbe wie im Haushalt 2024",
-     "comparisons": 7504,
+     "comparisons": 7505,
      "failures": [
       {
        "text": "gesamt ergebnisplan Zeile 16 Ansatz 2024: Haushalt 2024 22.646.473,00, Haushalt 2025 22.646.423,00 (Differenz -50,00)",
@@ -1124,7 +1166,7 @@
     "title": "Haushalt 2024 (beschlossen)",
     "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Haushalt_2024_web.pdf"
    },
-   "comparisons": 22611,
+   "comparisons": 22619,
    "checks": [
     {
      "id": "struktur",
@@ -1431,6 +1473,26 @@
      "group": "Rücklagen und Schulden",
      "description": "Die Übersicht der voraussichtlichen Verbindlichkeiten ergibt in jeder Spalte ihre Summen",
      "comparisons": 18,
+     "failures": []
+    },
+    {
+     "id": "steuerarten",
+     "group": "Erträge im Einzelnen",
+     "description": "Die Steuerarten im Vorbericht ergeben zusammen die Steuern im Gesamtergebnisplan; die Tabelle gilt für das Haushaltsjahr",
+     "comparisons": 7,
+     "failures": [
+      {
+       "text": "Steuerarten (S. 29): Spaltenkopf „Ansatz 2023“ im Haushalt 2024",
+       "known": "2024-steuerarten-spaltenkopf",
+       "explanation": "Im Vorbericht des Haushalts 2024 (S. 29) ist die Tabelle der Steuerarten mit „Ansatz 2023“ überschrieben. Ihre Summe ergibt aber auf den Cent die Steuern des Ansatzes 2024 im Gesamtergebnisplan, nicht die des Ansatzes 2023. Wir lesen die Tabelle deshalb als Ansatz 2024 und halten den Spaltenkopf für einen Druckfehler."
+      }
+     ]
+    },
+    {
+     "id": "schluesselzuweisungen",
+     "group": "Erträge im Einzelnen",
+     "description": "Die Schlüsselzuweisungen sind Teil der Zuwendungen von Produkt 16011",
+     "comparisons": 1,
      "failures": []
     }
    ]
@@ -3465,6 +3527,23 @@
     {
      "check": "vorbericht",
      "text": "Vorbericht 2027 (S. 27) Saldo lfd. Verwaltung: erwartet -14.919.415,00, gefunden -14.928.415,00 (Differenz -9.000,00)"
+    }
+   ]
+  },
+  {
+   "id": "2024-steuerarten-spaltenkopf",
+   "year": 2024,
+   "title": "Haushalt 2024: Steuertabelle mit „Ansatz 2023“ überschrieben",
+   "explanation": "Im Vorbericht des Haushalts 2024 (S. 29) ist die Tabelle der Steuerarten mit „Ansatz 2023“ überschrieben. Ihre Summe ergibt aber auf den Cent die Steuern des Ansatzes 2024 im Gesamtergebnisplan, nicht die des Ansatzes 2023. Wir lesen die Tabelle deshalb als Ansatz 2024 und halten den Spaltenkopf für einen Druckfehler.",
+   "affects": [
+    {
+     "scope": "taxes"
+    }
+   ],
+   "failures": [
+    {
+     "check": "steuerarten",
+     "text": "Steuerarten (S. 29): Spaltenkopf „Ansatz 2023“ im Haushalt 2024"
     }
    ]
   }

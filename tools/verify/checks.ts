@@ -439,6 +439,34 @@ export function runChecks(doc: BudgetDocument): CheckResult[] {
     }),
   );
 
+  // 11. the taxes one by one (Vorbericht) add up to row 1 of the Gesamtergebnisplan
+  if (doc.taxes) results.push(
+    check('steuerarten', 'Erträge im Einzelnen', 'Die Steuerarten im Vorbericht ergeben zusammen die Steuern im Gesamtergebnisplan; die Tabelle gilt für das Haushaltsjahr', (fail, count) => {
+      const t = doc.taxes!;
+      const Y = String(doc.budgetYear);
+      equal(fail, count, `Steuerarten (S. ${t.page}) Summe = Gesamtergebnisplan Zeile 1 Ansatz ${Y}`, cell(gesamt.ergebnisplan!, '1', Y), t.items.reduce((x, i) => x + i.amount, 0));
+      count();
+      if (t.headerYear !== doc.budgetYear) fail(`Steuerarten (S. ${t.page}): Spaltenkopf „Ansatz ${t.headerYear}“ im Haushalt ${doc.budgetYear}`);
+      for (const label of ['Grundsteuer A', 'Grundsteuer B', 'Gewerbesteuer', 'Gemeindeanteil an der Einkommensteuer', 'Gemeindeanteil an der Umsatzsteuer']) {
+        count();
+        if (!t.items.some((i) => i.label === label)) fail(`Steuerarten (S. ${t.page}): Zeile „${label}“ fehlt`);
+      }
+    }),
+  );
+
+  // 12. the Schlüsselzuweisungen are part of row 2 (Zuwendungen) of product 16011
+  if (doc.keyAllocation) results.push(
+    check('schluesselzuweisungen', 'Erträge im Einzelnen', 'Die Schlüsselzuweisungen sind Teil der Zuwendungen von Produkt 16011', (fail, count) => {
+      const k = doc.keyAllocation!;
+      const p = products.find((u) => u.id === '16011');
+      if (!p?.ergebnisplan) throw new Error('Produkt 16011 fehlt');
+      const Y = String(doc.budgetYear);
+      const row2 = cell(p.ergebnisplan, '2', Y);
+      count();
+      if (k.amount <= 0 || k.amount > row2) fail(`Schlüsselzuweisungen (S. ${k.page}) ${eur(k.amount)} passen nicht in die Zuwendungen von 16011 (${eur(row2)})`);
+    }),
+  );
+
   return results;
 }
 
@@ -472,6 +500,11 @@ export function checkCarryOver(prev: BudgetDocument, doc: BudgetDocument): Check
           failures.push(`${u.id} ${kind} Zeile ${k} Ansatz ${Y}: Haushalt ${prev.budgetYear} ${eur(here)}, Haushalt ${doc.budgetYear} ${eur(there)} (Differenz ${eur(there - here)})`);
       }
     }
+  }
+  if (prev.keyAllocation && doc.keyAllocation?.previous != null) {
+    comparisons++;
+    if (prev.keyAllocation.amount !== doc.keyAllocation.previous)
+      failures.push(`Schlüsselzuweisungen ${Y}: Haushalt ${prev.budgetYear} ${eur(prev.keyAllocation.amount)}, Haushalt ${doc.budgetYear} (Vorjahr) ${eur(doc.keyAllocation.previous)}`);
   }
   return {
     id: 'fortschreibung',

@@ -12,6 +12,7 @@ import { loadPages, isAmount, parseCents, joinItems, type Page, type Line, type 
 import { findHeader, parseRows } from './plan-table.ts';
 import { parseInvestmentOverview } from './investments.ts';
 import { parseEquity, parseLiabilities } from './balance.ts';
+import { parseTaxes, parseKeyAllocation } from './revenue.ts';
 import { writePageText } from './page-text.ts';
 import type {
   BudgetDocument,
@@ -450,6 +451,8 @@ const doc: BudgetDocument = {
   keyFigures,
   equity: parseEquity(pages),
   liabilities: parseLiabilities(pages),
+  taxes: parseTaxes(pages),
+  keyAllocation: parseKeyAllocation(pages),
 };
 return doc;
 }

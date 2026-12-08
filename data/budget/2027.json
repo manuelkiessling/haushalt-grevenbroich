@@ -135147,5 +135147,60 @@
    "Der Wert bei den Verbindlichkeiten aus Krediten für Investitionen ergibt sich aus dem Wert 31.12.2026 mit Stichtag 16.11.2026 inkl. der",
    "geplanten Kreditaufnahmen in 2027 (39,5 Mio. Euro aus der Haushaltssatzung abzgl. der geplanten Tilgungen im Haushalt 2027 (KG 79))."
   ]
+ },
+ "taxes": {
+  "page": 37,
+  "headerYear": 2027,
+  "items": [
+   {
+    "label": "Grundsteuer A",
+    "amount": 23000000
+   },
+   {
+    "label": "Grundsteuer B",
+    "amount": 1836600000
+   },
+   {
+    "label": "Gewerbesteuer",
+    "amount": 5366458900
+   },
+   {
+    "label": "Gemeindeanteil an der Einkommensteuer",
+    "amount": 4845465100
+   },
+   {
+    "label": "Gemeindeanteil an der Umsatzsteuer",
+    "amount": 1052742900
+   },
+   {
+    "label": "Vergnügungssteuer für Tanzveranstaltungen",
+    "amount": 0
+   },
+   {
+    "label": "Vergnügungssteuer für Spielgeräte",
+    "amount": 65520000
+   },
+   {
+    "label": "Wettbürosteuer",
+    "amount": 0
+   },
+   {
+    "label": "Hundesteuer",
+    "amount": 59200000
+   },
+   {
+    "label": "Zweitwohnungssteuer",
+    "amount": 1600000
+   },
+   {
+    "label": "Kompensationsleistungen (§§ 20, 21 GFG)",
+    "amount": 445594300
+   }
+  ]
+ },
+ "keyAllocation": {
+  "page": 626,
+  "amount": 1790478600,
+  "previous": 2677872600
  }
 }

@@ -60,6 +60,23 @@ describe('site.json', () => {
     expect(checked).toBeGreaterThan(30000);
   });
 
+  it('takes the taxes one by one and the Schlüsselzuweisungen from the cited page, as an Ansatz that adds up to row 1', () => {
+    expect(data.taxes.map((t) => t.year)).toEqual([2024, 2025, 2026, 2027]);
+    for (const t of data.taxes) {
+      const doc = docs.get(t.src.doc)!;
+      expect(doc.budgetYear).toBe(t.year);
+      expect(t.src.page).toBe(doc.taxes!.page);
+      expect(t.src.s).toBe(doc.draft ? 'entwurf' : 'beschlossen');
+      expect(t.items.map((i) => i.v)).toEqual(doc.taxes!.items.map((i) => i.amount));
+      const gesamt = doc.units.find((u) => u.id === 'gesamt')!.ergebnisplan!;
+      expect(t.items.reduce((x, i) => x + i.v, 0)).toBe(gesamt.rows.find((r) => r.nr === '1')!.values[String(t.year)]);
+    }
+    for (const k of data.keyAllocation) {
+      const doc = docs.get(k.src.doc)!;
+      expect([doc.budgetYear, doc.keyAllocation!.page, doc.keyAllocation!.amount]).toEqual([k.year, k.src.page, k.v]);
+    }
+  });
+
   it('uses audited results wherever a Jahresabschluss exists', () => {
     for (const a of accounts) expect(data.series.gesamt.eSrc[a.year]).toMatchObject({ doc: a.source.id, s: 'ist' });
   });

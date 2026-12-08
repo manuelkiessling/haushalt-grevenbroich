@@ -53,6 +53,15 @@ Die Bereiche „verrechnen“ auch untereinander Leistungen (interne Leistungsbe
 
 Ein besonderer Bereich ist „Allgemeine Finanzwirtschaft“. Dort stehen die großen Steuern, die Schlüsselzuweisungen des Landes und die Kreisumlage. Er „kostet“ nicht, er finanziert die anderen. Wir zeigen ihn deshalb getrennt.
 
+## Woher die Erträge im Einzelnen kommen
+
+Der Ergebnisplan nennt nur Gruppen, zum Beispiel „Steuern und ähnliche Abgaben“. Welche Steuern darin stecken, steht im Vorbericht jedes Haushalts: Gewerbesteuer, Grundsteuer, die Anteile der Stadt an Einkommen- und Umsatzsteuer, die kleineren Steuern und die Kompensationsleistungen des Landes. Die Schlüsselzuweisungen des Landes nennt der Haushalt in den Erläuterungen zum Produkt 16011.
+
+- **Es sind geplante Werte.** Jeder Haushalt nennt die Steuerarten nur für sein eigenes Jahr, als Ansatz. Für vergangene Jahre zeigen wir deshalb, was geplant war, nicht was tatsächlich hereinkam. Wir vergleichen sie nur mit anderen geplanten Werten.
+- **Die Summe wird geprüft.** Die Steuerarten ergeben zusammen auf den Cent die Steuern im Gesamtergebnisplan. Die Schlüsselzuweisungen müssen in die Zuwendungen des Produkts 16011 passen, und jeder Haushalt nennt die Schlüsselzuweisung des Vorjahres so, wie der vorige Haushalt sie geplant hatte.
+- **Ein Druckfehler 2024.** Im Haushalt 2024 ist die Tabelle mit „Ansatz 2023“ überschrieben. Ihre Summe passt aber genau zum Ansatz 2024. Wir lesen sie als 2024 und markieren die Stelle.
+- **Wer zahlt.** Wo wir zeigen, von wem eine Steuer stammt (Grundbesitz, Unternehmen, Lohn- und Einkommensteuer), beschreiben wir, wie die Steuer allgemein erhoben wird. Wer sie im Einzelfall wirtschaftlich trägt, etwa Mieter über die Nebenkosten, sagt der Haushalt nicht.
+
 ## Der globale Minderaufwand
 
 Der Haushalt enthält einen „globalen Minderaufwand“, für 2027 3,9 Mio. €. Das ist keine konkrete Einsparung. Es ist die rechtlich erlaubte Annahme, dass im Lauf des Jahres nicht alle eingeplanten Mittel ausgegeben werden. Wir zeigen das Jahresergebnis deshalb immer vor und nach dieser Annahme. Der Unterschied wird erklärt.
@@ -116,6 +125,7 @@ Bei jeder neuen Fassung dieser Website prüft ein Programm die Zahlen gegeneinan
 - **Fortschreibung:** Ein Haushalt druckt den Ansatz des Vorjahres genauso ab, wie er beschlossen wurde.
 - **Jahresabschlüsse:** Sie sind in sich stimmig, und jeder übernimmt die Vorjahreswerte des vorigen.
 - **Eigenkapital und Schulden:** Beide Übersichten sind in sich stimmig.
+- **Steuerarten und Schlüsselzuweisungen:** Die einzelnen Steuern ergeben die Steuern im Gesamtplan; die Schlüsselzuweisungen passen zu Produkt 16011 und zum Vorjahreshaushalt.
 - **Zitate:** Zahlen, die wir aus dem Fließtext eines Dokuments zitieren, stehen wörtlich auf der angegebenen Seite.
 - **Weiterführende Quellen:** Jeder Hinweis verweist auf eine Maßnahme, die es im Haushalt wirklich gibt.
 

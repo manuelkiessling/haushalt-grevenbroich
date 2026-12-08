@@ -3,9 +3,9 @@
  * Pages must not contain amounts of their own – tests/honesty.test.ts checks that.
  */
 import raw from '../generated/site.json';
-import type { SiteData, Series, Provenance, Flag, Status, Ref, Measure } from './types.ts';
+import type { SiteData, Series, Provenance, Flag, Status, Ref, Measure, TaxKey } from './types.ts';
 
-export type { SiteData, Series, Provenance, Flag, Status, Ref, Measure };
+export type { SiteData, Series, Provenance, Flag, Status, Ref, Measure, TaxKey };
 import type { EquityPoint, DebtPoint } from './types.ts';
 export type { EquityPoint, DebtPoint };
 export const site = raw as unknown as SiteData;
@@ -120,6 +120,30 @@ export function population(year: number): { value: number; year: number; latest:
   const last = site.population.at(-1)!;
   if (year < site.population[0].year) throw new Error(`no population for ${year}`);
   return { value: last.value, year: last.year, latest: true };
+}
+
+/**
+ * The taxes one by one for a year, as the budget of that year planned them (Ansatz – compare them with Ansatz
+ * totals, not with an Ist). Every item carries the table's provenance and flags. null if no budget has the table.
+ */
+export function taxes(year: number) {
+  const t = site.taxes.find((x) => x.year === year);
+  if (!t) return null;
+  const flags = flagObjects(t.flags);
+  note({ flags });
+  return {
+    year,
+    src: t.src,
+    flags,
+    items: t.items.map((i) => ({ key: i.key, label: i.label, value: { v: i.v, year, src: t.src, flags } as Value })),
+  };
+}
+export const taxYears = () => site.taxes.map((t) => t.year);
+
+/** Schlüsselzuweisungen of the Land for a year (Ansatz of that year's budget) */
+export function keyAllocation(year: number): Value | null {
+  const k = site.keyAllocation.find((x) => x.year === year);
+  return k ? note({ v: k.v, year, src: k.src, flags: flagObjects(k.flags) }) : null;
 }
 
 /** cents per inhabitant, in cents */

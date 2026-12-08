@@ -130150,5 +130150,60 @@
    "ob und in welcher Höhe derartige Kredite in 2024 aufgenommen werden müssen, wurde der Wert zum 31.12.2024 mit einen Mittelwert der",
    "letzten drei Jahre angesetzt."
   ]
+ },
+ "taxes": {
+  "page": 29,
+  "headerYear": 2023,
+  "items": [
+   {
+    "label": "Grundsteuer A",
+    "amount": 24300000
+   },
+   {
+    "label": "Grundsteuer B",
+    "amount": 1607642700
+   },
+   {
+    "label": "Gewerbesteuer",
+    "amount": 4263045700
+   },
+   {
+    "label": "Gemeindeanteil an der Einkommensteuer",
+    "amount": 3848581900
+   },
+   {
+    "label": "Gemeindeanteil an der Umsatzsteuer",
+    "amount": 713154900
+   },
+   {
+    "label": "Vergnügungssteuer für Tanzveranstaltungen",
+    "amount": 37500
+   },
+   {
+    "label": "Vergnügungssteuer für Spielgeräte",
+    "amount": 62930000
+   },
+   {
+    "label": "Wettbürosteuer",
+    "amount": 0
+   },
+   {
+    "label": "Hundesteuer",
+    "amount": 57200000
+   },
+   {
+    "label": "Zweitwohnungssteuer",
+    "amount": 1558000
+   },
+   {
+    "label": "Kompensationsleistungen (§§ 20, 21 GFG)",
+    "amount": 402870800
+   }
+  ]
+ },
+ "keyAllocation": {
+  "page": 636,
+  "amount": 2907102700,
+  "previous": null
  }
 }

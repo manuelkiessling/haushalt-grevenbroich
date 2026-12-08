@@ -17,7 +17,7 @@ import type { AnnualAccount } from '../extract/annual-accounts.ts';
 import type { FurtherReading } from '../verify/context.ts';
 import type { Affected, Known } from '../verify/run.ts';
 import { parsePrinted, type Quote } from '../verify/quotes.ts';
-import type { SiteData, Series, Provenance, Status, Flag, FlagUse, Measure, EquityPoint, DebtPoint } from '../../src/data/types.ts';
+import type { SiteData, Series, Provenance, Status, Flag, FlagUse, Measure, EquityPoint, DebtPoint, TaxBreakdown, TaxKey } from '../../src/data/types.ts';
 
 interface Caveat {
   id: string;
@@ -335,6 +335,40 @@ export function buildSiteData(): SiteData {
     })
     .sort((a, b) => a.year - b.year);
 
+  // --- revenue in detail: taxes one by one, Schlüsselzuweisungen – each budget for its own year (an Ansatz) --------
+  const TAX_KEYS: Array<[RegExp, TaxKey]> = [
+    [/^Grundsteuer A$/, 'grundsteuerA'],
+    [/^Grundsteuer B$/, 'grundsteuerB'],
+    [/^Gewerbesteuer$/, 'gewerbesteuer'],
+    [/^Gemeindeanteil an der Einkommensteuer$/, 'einkommensteuer'],
+    [/^Gemeindeanteil an der Umsatzsteuer$/, 'umsatzsteuer'],
+    [/^Kompensationsleistungen/, 'kompensation'],
+    [/^Vergnügungssteuer für Tanz/, 'vergnuegungTanz'],
+    [/^Vergnügungssteuer für Spiel/, 'vergnuegungSpiel'],
+    [/^Wettbürosteuer$/, 'wettbuero'],
+    [/^Hundesteuer$/, 'hundesteuer'],
+    [/^Zweitwohnungssteuer$/, 'zweitwohnung'],
+  ];
+  const statusOfOwn = (d: BudgetDocument): Status => (d.draft ? 'entwurf' : 'beschlossen');
+  const docFlags = (d: BudgetDocument, scope: string) => entries.filter((e) => e.year === d.budgetYear && e.affects.some((a) => a.scope === scope)).map((e) => e.id);
+  const taxes: TaxBreakdown[] = docs
+    .filter((d) => d.taxes)
+    .map((d) => ({
+      year: d.budgetYear,
+      src: { doc: d.source.id, page: d.taxes!.page, s: statusOfOwn(d) },
+      flags: docFlags(d, 'taxes'),
+      items: d.taxes!.items.map((i) => {
+        const key = TAX_KEYS.find(([re]) => re.test(i.label))?.[1];
+        if (!key) throw new Error(`Haushalt ${d.budgetYear}: unbekannte Steuerart „${i.label}“`);
+        return { key, label: i.label, v: i.amount };
+      }),
+    }))
+    .sort((a, b) => a.year - b.year);
+  const keyAllocation = docs
+    .filter((d) => d.keyAllocation)
+    .map((d) => ({ year: d.budgetYear, v: d.keyAllocation!.amount, src: { doc: d.source.id, page: d.keyAllocation!.page, s: statusOfOwn(d) }, flags: [] as string[] }))
+    .sort((a, b) => a.year - b.year);
+
   // --- population (Open Data) -------------------------------------------------------------------------------------
   const popSrc = sourcesRaw.find((s) => s.id === 'grevenbroich-bevoelkerungsentwicklung')!;
   const population = readFileSync(`data/raw/${popSrc.file}`, 'utf8')
@@ -376,6 +410,8 @@ export function buildSiteData(): SiteData {
     equityPlannedThen,
     debt,
     taxRates,
+    taxes,
+    keyAllocation,
     population,
     quotes: Object.fromEntries(
       read<Quote[]>('data/quotes.json').map((q) => [

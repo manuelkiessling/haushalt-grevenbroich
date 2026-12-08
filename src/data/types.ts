@@ -101,6 +101,28 @@ export interface ReadingLink {
   summary: string;
 }
 
+export type TaxKey =
+  | 'grundsteuerA'
+  | 'grundsteuerB'
+  | 'gewerbesteuer'
+  | 'einkommensteuer'
+  | 'umsatzsteuer'
+  | 'kompensation'
+  | 'vergnuegungTanz'
+  | 'vergnuegungSpiel'
+  | 'wettbuero'
+  | 'hundesteuer'
+  | 'zweitwohnung';
+
+export interface TaxBreakdown {
+  year: number;
+  /** always an Ansatz (beschlossen or entwurf), never an Ist */
+  src: Provenance;
+  flags: string[];
+  /** label as printed; v in cents */
+  items: Array<{ key: TaxKey; label: string; v: number }>;
+}
+
 export interface SiteData {
   generatedFrom: Array<{ id: string; sha256: string }>;
   budgetYear: number;
@@ -115,6 +137,10 @@ export interface SiteData {
   equityPlannedThen: Record<number, { ref: Ref; total: Record<number, number> }>;
   debt: DebtPoint[];
   taxRates: Array<{ year: number; grundsteuerA: number; grundsteuerB: number; gewerbesteuer: number; src: Provenance }>;
+  /** the taxes one by one, as each budget planned them for its own year (Vorbericht, Berichtsposition 1) */
+  taxes: TaxBreakdown[];
+  /** Schlüsselzuweisungen of the Land, as each budget planned them for its own year (notes on product 16011) */
+  keyAllocation: Array<{ year: number; v: number; src: Provenance; flags: string[] }>;
   population: Array<{ year: number; value: number; ref: { doc: string } }>;
   /** figures quoted from the running text of a document, verified to appear there verbatim (data/quotes.json) */
   quotes: Record<string, { ref: Ref; verbatim: string; values: Record<string, { cents: number; printed: string }> }>;
