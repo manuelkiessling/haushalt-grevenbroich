@@ -3,7 +3,7 @@
  * - every page carries the Content-Security-Policy (no connections, no third-party resources)
  * - no HTML/CSS/JS loads anything from another origin (links to sources are navigation, not loading)
  * - no code touches cookies, Web Storage, IndexedDB, the Cache API or the network
- * - .htaccess sends the same policy as HTTP headers (for Apache webspaces)
+ * - .htaccess sends the same policy as HTTP headers and redirects http to https (for Apache webspaces)
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -25,7 +25,7 @@ for (const f of all.filter((f) => f.endsWith('.css'))) {
 }
 const ht = join(OUT, '.htaccess');
 if (!all.includes(ht)) problems.push(`${ht} fehlt`);
-else if (readFileSync(ht, 'utf8') !== HTACCESS || !HTACCESS.includes(`Content-Security-Policy "${CSP}; frame-ancestors 'none'"`)) problems.push(`${ht}: weicht von vite.config.ts ab`);
+else if (readFileSync(ht, 'utf8') !== HTACCESS || !HTACCESS.includes(`Content-Security-Policy "${CSP}; frame-ancestors 'none'"`) || !HTACCESS.includes('RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]')) problems.push(`${ht}: weicht von vite.config.ts ab`);
 
 const FORBIDDEN = /\b(document\.cookie|localStorage|sessionStorage|indexedDB|caches\.open|navigator\.sendBeacon|serviceWorker\.register|new WebSocket|new EventSource|XMLHttpRequest)\b|\bfetch\(/;
 for (const f of all.filter((f) => f.endsWith('.js'))) {

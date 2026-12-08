@@ -70,8 +70,9 @@ Die Seite verwendet nur relative Pfade, lädt nichts von fremden Servern und set
 
 Das erzwingt der Browser über eine Content-Security-Policy, die in jeder Seite steht. Auf Apache-Webspaces (z. B. IONOS)
 schickt die `.htaccess` dieselbe Richtlinie zusätzlich als HTTP-Header, dazu `frame-ancestors 'none'`, `nosniff`,
-`no-referrer` und Cache-Regeln. GitHub Pages wertet `.htaccess` nicht aus; dort gilt nur die Richtlinie in den Seiten. Sie wird beim Build aus `vite.config.ts` erzeugt; `tools/check-dist.ts` prüft nach
-jedem Build, dass Seiten, Skripte und `.htaccess` dazu passen.
+`no-referrer` und Cache-Regeln; außerdem leitet sie `http://` auf `https://` um. GitHub Pages wertet `.htaccess` nicht
+aus; dort gilt nur die Richtlinie in den Seiten. Die `.htaccess` wird beim Build aus `vite.config.ts` erzeugt;
+`tools/check-dist.ts` prüft nach jedem Build, dass Seiten, Skripte und `.htaccess` dazu passen.
 
 ## Lizenz
 
