@@ -1,0 +1,206 @@
+/*
+  "Die Zahlen": bright paper, navy ink, three data hues that each do one job.
+  in  = Erträge (teal), out = Aufwendungen (violet), gap = Fehlbetrag (red); validated with the dataviz palette
+  validator (all pairs, light surface #ffffff): CVD ΔE ≥ 12, normal-vision ΔE ≥ 27, contrast ≥ 3:1.
+*/
+:root {
+  --paper: #ffffff;
+  --mist: #eef3f7;
+  --mist-2: #e1e9f0;
+  --ink: #10243e;
+  --ink-soft: #4b5b70;
+  --rule: #d3dbe4;
+  --grid: #e6ebf0;
+  --in: #0a8a73;
+  --out: #5b3fd1;
+  --gap: #e5352c;
+  --in-tint: #d9f0eb;
+  --out-tint: #e7e1fa;
+  --gap-tint: #fbe0de;
+  --focus: #10243e;
+  --display: 'Bricolage Grotesque Variable', 'Instrument Sans Variable', system-ui, sans-serif;
+  --sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --flag-fg: var(--ink);
+  --flag-bg: #fff;
+  --flag-panel-bg: #fff;
+  --flag-panel-fg: var(--ink);
+  --flag-size: 0.78em;
+  --source-fg: var(--ink-soft);
+  --status-size: 0.8em;
+  --footer-link: var(--ink);
+  --reading-link: var(--ink);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--ink);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* an open flag explains itself in a sheet at the bottom of the screen, so it never squeezes or overflows a chart */
+.flag[open] > .body {
+  position: fixed;
+  z-index: 50;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  max-height: 60dvh;
+  overflow: auto;
+  margin: 0;
+  max-width: none;
+  box-shadow: 0 0.6rem 2.4rem rgb(16 36 62 / 0.28);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--ink);
+}
+@media (min-width: 760px) {
+  .flag[open] > .body {
+    left: auto;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 30rem;
+  }
+}
+.flag summary {
+  min-height: 1.75em;
+  background: #fff;
+}
+/* small markers keep their size but get a 44 px hit area */
+.flag summary,
+a.source.compact {
+  position: relative;
+}
+.flag summary::after,
+a.source.compact::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
+/* the status convention of paint.ts for HTML marks: set --c to the job's colour */
+.mk {
+  --c: var(--ink);
+  display: block;
+  border-radius: 0 4px 4px 0;
+}
+.mk[data-status='ist'] {
+  background: var(--c);
+}
+.mk[data-status='ist-vorlaeufig'] {
+  background: color-mix(in srgb, var(--c) 55%, #fff);
+}
+.mk[data-status='beschlossen'] {
+  background: repeating-linear-gradient(-45deg, var(--c) 0 2.2px, color-mix(in srgb, var(--c) 12%, #fff) 2.2px 7px);
+  box-shadow: inset 0 0 0 2px var(--c);
+}
+.mk[data-status='entwurf'] {
+  background: color-mix(in srgb, var(--c) 24%, #fff);
+  box-shadow: inset 0 0 0 2px var(--c);
+}
+.mk[data-status='planung'] {
+  background: #fff;
+  outline: 2px dashed var(--c);
+  outline-offset: -2px;
+}
+.mk.in {
+  --c: var(--in);
+}
+.mk.out {
+  --c: var(--out);
+}
+.mk.gap {
+  --c: var(--gap);
+}
+
+/* ---------- page frame ---------- */
+.beat {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 6.5rem) clamp(1rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+.beat h2 {
+  font-family: var(--display);
+  font-variation-settings: 'opsz' 72;
+  font-weight: 760;
+  font-size: clamp(1.9rem, 4.2vw, 3.3rem);
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+  margin: 0 0 0.8rem;
+  max-width: 17ch;
+  text-wrap: balance;
+}
+.lede {
+  font-size: 1.2rem;
+  line-height: 1.45;
+  max-width: 32ch;
+  margin: 0 0 1.2rem;
+}
+.stage {
+  display: grid;
+  gap: 1.6rem 3.5rem;
+  margin-bottom: 1.5rem;
+}
+@media (min-width: 1000px) {
+  .stage {
+    grid-template-columns: minmax(17rem, 1fr) minmax(0, 2.1fr);
+    align-items: start;
+  }
+  .stage > .copy {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+.chart {
+  margin: 0;
+  min-width: 0;
+}
+.num {
+  font-family: var(--display);
+  font-variation-settings: 'opsz' 96, 'wdth' 85;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}

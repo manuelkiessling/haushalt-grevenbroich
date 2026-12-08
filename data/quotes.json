@@ -1,0 +1,117 @@
+[
+  {
+    "id": "liquiditaetskredite-hoechstbetrag-2027",
+    "doc": "Entwurf_Haushalt_2027",
+    "page": 77,
+    "verbatim": "In der Haushaltssatzung 2027 wird der Höchstbetrag auf 170 Mio. € festgesetzt.",
+    "values": [
+      {
+        "key": "2027",
+        "printed": "170 Mio. €"
+      }
+    ]
+  },
+  {
+    "id": "liquiditaetskredite-hoechstbetrag-bisher",
+    "doc": "Entwurf_Haushalt_2027",
+    "page": 77,
+    "verbatim": "Der Höchstbetrag war in den Jahren von 2015 bis 2021 auf 75 Mio. € festgesetzt.",
+    "values": [
+      {
+        "key": "2015-2021",
+        "printed": "75 Mio. €"
+      }
+    ]
+  },
+  {
+    "id": "kreisumlage",
+    "doc": "Entwurf_Haushalt_2027",
+    "page": 77,
+    "verbatim": "Rechnungsergebnis 2024 von rd. 39,1 Mio. € auf 48,8 Mio. € in 2026 und auf 50,5 Mio. €",
+    "values": [
+      {
+        "key": "2024",
+        "printed": "39,1 Mio. €"
+      },
+      {
+        "key": "2026",
+        "printed": "48,8 Mio. €"
+      },
+      {
+        "key": "2027",
+        "printed": "50,5 Mio. €"
+      }
+    ]
+  },
+  {
+    "id": "hilfen-zur-erziehung",
+    "doc": "Entwurf_Haushalt_2027",
+    "page": 77,
+    "verbatim": "Alleine im Vergleich zwischen 2024 zu 2025 um rd. 31% von 14 Mio. € auf 18,3 Mio. €.",
+    "values": [
+      {
+        "key": "2024",
+        "printed": "14 Mio. €"
+      },
+      {
+        "key": "2025",
+        "printed": "18,3 Mio. €"
+      }
+    ]
+  },
+  {
+    "id": "rechenzentrum-grundstuecke-2028",
+    "doc": "Entwurf_Haushalt_2027",
+    "page": 44,
+    "verbatim": "Veräußerung von Grundstücken im Zusammenhang mit der Umsetzung des Rechenzentrums „Am Gasthausbusch“ eingeplant sind (rd. 32,7 Mio. €).",
+    "values": [
+      {
+        "key": "2028",
+        "printed": "32,7 Mio. €"
+      }
+    ]
+  },
+  {
+    "id": "gesamtschule-ursprungsplanung",
+    "doc": "Entwurf_Haushalt_2027",
+    "page": 62,
+    "verbatim": "Kostenumfang von ca. 33 Mio. € vor.",
+    "values": [
+      {
+        "key": "2021",
+        "printed": "33 Mio. €"
+      }
+    ]
+  },
+  {
+    "id": "gesamtschule-haushalt-2024",
+    "doc": "Entwurf_Haushalt_2027",
+    "page": 62,
+    "verbatim": "2024-2027 in Summe 45 Mio. € veranschlagt.",
+    "values": [
+      {
+        "key": "2024",
+        "printed": "45 Mio. €"
+      }
+    ]
+  },
+  {
+    "id": "investitionskredite-2027",
+    "doc": "Entwurf_Haushalt_2027",
+    "page": 101,
+    "verbatim": "geplanten Kreditaufnahmen in 2027 (39,5 Mio. Euro aus der Haushaltssatzung",
+    "values": [
+      {
+        "key": "2027",
+        "printed": "39,5 Mio. Euro"
+      }
+    ]
+  },
+  {
+    "id": "ausgleichsruecklage-2027",
+    "doc": "Entwurf_Haushalt_2027",
+    "page": 59,
+    "verbatim": "Zum 01.01.2027 besteht keine Ausgleichsrücklage mehr in der städt. Bilanz. Daher ist eine Beanspruchung der Allgemeinen Rücklage erforderlich.",
+    "values": []
+  }
+]

@@ -1,0 +1,156 @@
+[
+  {
+    "id": "Entwurf_Haushalt_2027",
+    "file": "2027/Entwurf_Haushalt_2027.pdf",
+    "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Entwurf_Haushalt_2027.pdf",
+    "landingPage": "https://www.grevenbroich.de/rathaus-buergerservice/finanzen",
+    "publisher": "Stadt Grevenbroich",
+    "title": "Haushaltsentwurf 2027 (eingebracht in der Ratssitzung am 03.12.2026)",
+    "retrieved": "2026-12-08",
+    "sha256": "2487f6d0ccaa634d9960279672d9ad4febe80962ac543549a26348d71bc7eb1b",
+    "license": null
+  },
+  {
+    "id": "Haushaltsrede_BM_12-2026",
+    "file": "2027/Haushaltsrede_BM_12-2026.pdf",
+    "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Haushaltsrede_BM_12-2026.pdf",
+    "landingPage": "https://www.grevenbroich.de/detail/news/4395-haushalt-2027-eingebracht-grevenbroich-will-finanzielle-handlungsfaehigkeit-bewahren/",
+    "publisher": "Stadt Grevenbroich",
+    "title": "Haushaltsrede des Bürgermeisters, 03.12.2026",
+    "retrieved": "2026-12-08",
+    "sha256": "479fde94eb750ccceb1cb2325ba8a9af76860723a1aa37728e5c183a54d2f746",
+    "license": null
+  },
+  {
+    "id": "Rede_Stadtkaemmerer_Haushaltseinbringung_12-2026",
+    "file": "2027/Rede_Stadtkaemmerer_Haushaltseinbringung_12-2026.pdf",
+    "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Rede_Stadtkaemmerer_Haushaltseinbringung_12-2026.pdf",
+    "landingPage": "https://www.grevenbroich.de/detail/news/4395-haushalt-2027-eingebracht-grevenbroich-will-finanzielle-handlungsfaehigkeit-bewahren/",
+    "publisher": "Stadt Grevenbroich",
+    "title": "Rede des Stadtkämmerers zur Haushaltseinbringung, 03.12.2026",
+    "retrieved": "2026-12-08",
+    "sha256": "457e64674ed1c90f4132fe001f1e54efad850ff70c2a97288a0052d6bb8abaa2",
+    "license": null
+  },
+  {
+    "id": "Praesentation_Stadtkaemmerer_Haushaltseinbringung_12-2026",
+    "file": "2027/Praesentation_Stadtkaemmerer_Haushaltseinbringung_12-2026.pdf",
+    "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Praesentation_Stadtkaemmerer_Haushaltseinbringung_12-2026.pdf",
+    "landingPage": "https://www.grevenbroich.de/detail/news/4395-haushalt-2027-eingebracht-grevenbroich-will-finanzielle-handlungsfaehigkeit-bewahren/",
+    "publisher": "Stadt Grevenbroich",
+    "title": "Präsentation des Stadtkämmerers zur Haushaltseinbringung, 03.12.2026",
+    "retrieved": "2026-12-08",
+    "sha256": "7274d57b5d70af98b106c96e76624e58b107b2663bb089b5dbcf64040bc8b18c",
+    "license": null
+  },
+  {
+    "id": "grevenbroich-bevoelkerungsentwicklung",
+    "file": "opendata/grevenbroich-bevoelkerungsentwicklung.csv",
+    "url": "https://opendata.rhein-kreis-neuss.de/api/explore/v2.1/catalog/datasets/grevenbroich-bevoelkerungsentwicklung/exports/csv?delimiter=%3B",
+    "landingPage": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-bevoelkerungsentwicklung/",
+    "publisher": "Stadt Grevenbroich (Open Data Rhein-Kreis Neuss, CC0)",
+    "title": "Grevenbroich: Bevölkerungsentwicklung",
+    "retrieved": "2026-12-08",
+    "sha256": "9e2642cc598bdd7e9dcdbf89d14e1301b5fc9a91f9ccaef5f127fc3a5bcc3808",
+    "license": "Creative Commons CC Zero License (cc-zero)"
+  },
+  {
+    "id": "gv-bevoelkerungsdaten_31-12-2025",
+    "file": "opendata/gv-bevoelkerungsdaten_31-12-2025.csv",
+    "url": "https://opendata.rhein-kreis-neuss.de/api/explore/v2.1/catalog/datasets/gv-bevoelkerungsdaten_31-12-2025/exports/csv?delimiter=%3B",
+    "landingPage": "https://opendata.rhein-kreis-neuss.de/explore/dataset/gv-bevoelkerungsdaten_31-12-2025/",
+    "publisher": "Stadt Grevenbroich (Open Data Rhein-Kreis Neuss, CC0)",
+    "title": "Grevenbroich: Bevölkerungsdaten 31.12.2025 (nach statistischen Bezirken)",
+    "retrieved": "2026-12-08",
+    "sha256": "a017a878846c2b1a6c57b14b202226ff0de931cf463dce2bb23638bb4689057a",
+    "license": "Creative Commons CC Zero License (cc-zero)"
+  },
+  {
+    "id": "stadtteile_grevenbroich",
+    "file": "opendata/stadtteile_grevenbroich.csv",
+    "url": "https://opendata.rhein-kreis-neuss.de/api/explore/v2.1/catalog/datasets/stadtteile_grevenbroich/exports/csv?delimiter=%3B",
+    "landingPage": "https://opendata.rhein-kreis-neuss.de/explore/dataset/stadtteile_grevenbroich/",
+    "publisher": "Rhein-Kreis Neuss (Open Data)",
+    "title": "Grevenbroich: Stadtteile (Geometrien)",
+    "retrieved": "2026-12-08",
+    "sha256": "8fdd3c772f72f1ef972ee3418be8f336719b24c42c290f87c62e4ff253db087c",
+    "license": "Datenlizenz Deutschland – Zero – Version 2.0"
+  },
+  {
+    "id": "Haushaltsplan_2026",
+    "file": "history/Haushaltsplan_2026.pdf",
+    "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Haushaltsplan_2026.pdf",
+    "landingPage": "https://www.grevenbroich.de/rathaus-buergerservice/finanzen",
+    "publisher": "Stadt Grevenbroich",
+    "title": "Haushaltsplan 2026 (beschlossen)",
+    "retrieved": "2026-12-08",
+    "sha256": "4dc9724aa0d6c1b4190540f2d23983f574b9abfddc4c456ae6443b7720d5f2de",
+    "license": null
+  },
+  {
+    "id": "Haushalt_2025",
+    "file": "history/Haushalt_2025.pdf",
+    "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Haushalt_2025.pdf",
+    "landingPage": "https://www.grevenbroich.de/rathaus-buergerservice/finanzen",
+    "publisher": "Stadt Grevenbroich",
+    "title": "Haushalt 2025 (beschlossen)",
+    "retrieved": "2026-12-08",
+    "sha256": "7335f8c87b937be62487e40aa32e012b7ede857f6d65423259763e0622698e7b",
+    "license": null
+  },
+  {
+    "id": "Haushalt_2024_web",
+    "file": "history/Haushalt_2024_web.pdf",
+    "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Haushalt_2024_web.pdf",
+    "landingPage": "https://www.grevenbroich.de/rathaus-buergerservice/finanzen",
+    "publisher": "Stadt Grevenbroich",
+    "title": "Haushalt 2024 (beschlossen)",
+    "retrieved": "2026-12-08",
+    "sha256": "5911fd86e2f2d2c19424c5f9f9d9581b17355af6088d1527365790b46a44daed",
+    "license": null
+  },
+  {
+    "id": "Jahresabschluss_2023",
+    "file": "history/Jahresabschluss_2023.pdf",
+    "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Jahresabschluss_2023.pdf",
+    "landingPage": "https://www.grevenbroich.de/rathaus-buergerservice/finanzen",
+    "publisher": "Stadt Grevenbroich",
+    "title": "Jahresabschluss 2023",
+    "retrieved": "2026-12-08",
+    "sha256": "e73d29fa430cdad54a024f1a4e767de2acc9e55485afae5daa50c050220f8de1",
+    "license": null
+  },
+  {
+    "id": "Jahresabschluss_2022",
+    "file": "history/Jahresabschluss_2022.pdf",
+    "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Jahresabschluss_2022.pdf",
+    "landingPage": "https://www.grevenbroich.de/rathaus-buergerservice/finanzen",
+    "publisher": "Stadt Grevenbroich",
+    "title": "Jahresabschluss 2022",
+    "retrieved": "2026-12-08",
+    "sha256": "3e0aebc95c157cb3d4c7b9cd85e91c0bc6ef149c7389ccda737a38360dc540c9",
+    "license": null
+  },
+  {
+    "id": "Jahresabschluss_2020",
+    "file": "history/Jahresabschluss_2020.pdf",
+    "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Jahresabschluss_2020.pdf",
+    "landingPage": "https://www.grevenbroich.de/rathaus-buergerservice/finanzen",
+    "publisher": "Stadt Grevenbroich",
+    "title": "Jahresabschluss 2020",
+    "retrieved": "2026-12-08",
+    "sha256": "05153e02767ec6e168d74183f28258b838af931d56ebe5c357c955010f2b578a",
+    "license": null
+  },
+  {
+    "id": "Jahresabschluss_2021",
+    "file": "history/Jahresabschluss_2021.pdf",
+    "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Jahresabschluss_2021.pdf",
+    "landingPage": "https://www.grevenbroich.de/rathaus-buergerservice/finanzen",
+    "publisher": "Stadt Grevenbroich",
+    "title": "Jahresabschluss 2021",
+    "retrieved": "2026-12-08",
+    "sha256": "61cf352d6744bfa3443c5beacb75df18845de822475b0131026092dbb4dffff3",
+    "license": null
+  }
+]

@@ -1,0 +1,1618 @@
+[
+ {
+  "year": 2020,
+  "source": {
+   "id": "Jahresabschluss_2020",
+   "sha256": "05153e02767ec6e168d74183f28258b838af931d56ebe5c357c955010f2b578a",
+   "title": "Jahresabschluss 2020",
+   "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Jahresabschluss_2020.pdf"
+  },
+  "page": 7,
+  "rows": [
+   {
+    "section": "",
+    "nr": "1",
+    "label": "Steuern und ähnliche Abgaben",
+    "values": {
+     "vorjahr": 11648865182,
+     "ansatz": 9775731800,
+     "davonEUe": null,
+     "ist": 8181024147,
+     "vergleich": -1594707653,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "2",
+    "label": "Zuwendungen und allgemeine Umlagen",
+    "values": {
+     "vorjahr": 2843678056,
+     "ansatz": 1993270400,
+     "davonEUe": null,
+     "ist": 5277692367,
+     "vergleich": 3284421967,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "3",
+    "label": "Sonstige Transfererträge",
+    "values": {
+     "vorjahr": 218058348,
+     "ansatz": 134520000,
+     "davonEUe": null,
+     "ist": 205121561,
+     "vergleich": 70601561,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "4",
+    "label": "Öffentlich-rechtliche Leistungsentgelte",
+    "values": {
+     "vorjahr": 1676230389,
+     "ansatz": 1557317300,
+     "davonEUe": null,
+     "ist": 1526025503,
+     "vergleich": -31291797,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "5",
+    "label": "Privatrechtliche Leistungsentgelte",
+    "values": {
+     "vorjahr": 89551613,
+     "ansatz": 94510000,
+     "davonEUe": null,
+     "ist": 55432636,
+     "vergleich": -39077364,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "6",
+    "label": "Kostenerstattungen und Kostenumlagen",
+    "values": {
+     "vorjahr": 353401793,
+     "ansatz": 514521400,
+     "davonEUe": null,
+     "ist": 458949534,
+     "vergleich": -55571866,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "7",
+    "label": "Sonstige ordentliche Erträge",
+    "values": {
+     "vorjahr": 1559698823,
+     "ansatz": 561860800,
+     "davonEUe": null,
+     "ist": 1219941615,
+     "vergleich": 658080815,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "8",
+    "label": "Aktivierte Eigenleistungen",
+    "values": {
+     "vorjahr": 2732040,
+     "ansatz": null,
+     "davonEUe": null,
+     "ist": null,
+     "vergleich": null,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "9",
+    "label": "Bestandsveränderungen",
+    "values": {
+     "vorjahr": null,
+     "ansatz": null,
+     "davonEUe": null,
+     "ist": null,
+     "vergleich": null,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "10",
+    "label": "Ordentliche Erträge",
+    "values": {
+     "vorjahr": 18392216244,
+     "ansatz": 14631731700,
+     "davonEUe": null,
+     "ist": 16924187363,
+     "vergleich": 2292455663,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "11",
+    "label": "Personalaufwendungen",
+    "values": {
+     "vorjahr": 3324679754,
+     "ansatz": 3349999700,
+     "davonEUe": null,
+     "ist": 3629726828,
+     "vergleich": 279727128,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "12",
+    "label": "Versorgungsaufwendungen",
+    "values": {
+     "vorjahr": 334385170,
+     "ansatz": 343200000,
+     "davonEUe": null,
+     "ist": 362570986,
+     "vergleich": 19370986,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "13",
+    "label": "Aufwendungen für Sach- und Dienstleistungen",
+    "values": {
+     "vorjahr": 3618919180,
+     "ansatz": 1506080700,
+     "davonEUe": null,
+     "ist": 3525369549,
+     "vergleich": 2019288849,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "14",
+    "label": "Bilanzielle Abschreibungen",
+    "values": {
+     "vorjahr": 1048014826,
+     "ansatz": 1030000000,
+     "davonEUe": null,
+     "ist": 1046389298,
+     "vergleich": 16389298,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "15",
+    "label": "Transferaufwendungen",
+    "values": {
+     "vorjahr": 6704111374,
+     "ansatz": 9248027600,
+     "davonEUe": null,
+     "ist": 6829645546,
+     "vergleich": -2418382054,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "16",
+    "label": "Sonstige ordentliche Aufwendungen",
+    "values": {
+     "vorjahr": 1675959621,
+     "ansatz": 1716762200,
+     "davonEUe": null,
+     "ist": 1763108766,
+     "vergleich": 46346566,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "17",
+    "label": "Ordentliche Aufwendungen",
+    "values": {
+     "vorjahr": 16706069925,
+     "ansatz": 17194070200,
+     "davonEUe": null,
+     "ist": 17156810973,
+     "vergleich": -37259227,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "18",
+    "label": "Ordentliches Ergebnis (= Zeilen 10 und 17)",
+    "values": {
+     "vorjahr": 1686146319,
+     "ansatz": -2562338500,
+     "davonEUe": null,
+     "ist": -232623610,
+     "vergleich": 2329714890,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "19",
+    "label": "Finanzerträge",
+    "values": {
+     "vorjahr": 62701409,
+     "ansatz": 69097600,
+     "davonEUe": null,
+     "ist": 78200367,
+     "vergleich": 9102767,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "20",
+    "label": "Zinsen und sonstige Finanzaufwendungen",
+    "values": {
+     "vorjahr": 577875009,
+     "ansatz": 120932600,
+     "davonEUe": null,
+     "ist": 118221409,
+     "vergleich": -2711191,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "21",
+    "label": "Finanzergebnis (= Zeilen 19 und 20)",
+    "values": {
+     "vorjahr": -515173600,
+     "ansatz": -51835000,
+     "davonEUe": null,
+     "ist": -40021042,
+     "vergleich": 11813958,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "22",
+    "label": "Ergebnis der laufenden Verwaltungstätigkeit (= Zeilen 18 und 21)",
+    "values": {
+     "vorjahr": 1170972719,
+     "ansatz": -2614173500,
+     "davonEUe": null,
+     "ist": -272644652,
+     "vergleich": 2341528848,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "23",
+    "label": "Außerordentliche Erträge",
+    "values": {
+     "vorjahr": null,
+     "ansatz": null,
+     "davonEUe": null,
+     "ist": null,
+     "vergleich": null,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "24",
+    "label": "Außerordentliche Aufwendungen",
+    "values": {
+     "vorjahr": null,
+     "ansatz": null,
+     "davonEUe": null,
+     "ist": null,
+     "vergleich": null,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "25",
+    "label": "Außerordentliches Ergebnis ( = Zeilen 23 und 24)",
+    "values": {
+     "vorjahr": null,
+     "ansatz": null,
+     "davonEUe": null,
+     "ist": null,
+     "vergleich": null,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "26",
+    "label": "Jahresergebnis (= Zeilen 22 und 25)",
+    "values": {
+     "vorjahr": 1170972719,
+     "ansatz": -2614173500,
+     "davonEUe": null,
+     "ist": -272644652,
+     "vergleich": 2341528848,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "27",
+    "label": "Globaler Minderaufwand",
+    "values": {
+     "vorjahr": null,
+     "ansatz": null,
+     "davonEUe": null,
+     "ist": null,
+     "vergleich": null,
+     "euFolgejahr": null
+    },
+    "page": 7
+   },
+   {
+    "section": "",
+    "nr": "28",
+    "label": "Jahresergebnis nach Abzug globaler Minderaufwand (=Zeilen 26 und 27)",
+    "values": {
+     "vorjahr": 1170972719,
+     "ansatz": -2614173500,
+     "davonEUe": null,
+     "ist": -272644652,
+     "vergleich": 2341528848,
+     "euFolgejahr": null
+    },
+    "page": 7
+   }
+  ]
+ },
+ {
+  "year": 2021,
+  "source": {
+   "id": "Jahresabschluss_2021",
+   "sha256": "61cf352d6744bfa3443c5beacb75df18845de822475b0131026092dbb4dffff3",
+   "title": "Jahresabschluss 2021",
+   "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Jahresabschluss_2021.pdf"
+  },
+  "page": 8,
+  "rows": [
+   {
+    "section": "",
+    "nr": "1",
+    "label": "Steuern und ähnliche Abgaben",
+    "values": {
+     "vorjahr": 8181024147,
+     "ansatz": 9115511000,
+     "davonEUe": 0,
+     "ist": 9839291755,
+     "vergleich": 723780755,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "2",
+    "label": "Zuwendungen und allgemeine Umlagen",
+    "values": {
+     "vorjahr": 5277692367,
+     "ansatz": 3382717700,
+     "davonEUe": 0,
+     "ist": 3825489245,
+     "vergleich": 442771545,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "3",
+    "label": "Sonstige Transfererträge",
+    "values": {
+     "vorjahr": 205121561,
+     "ansatz": 120120000,
+     "davonEUe": 0,
+     "ist": 135214211,
+     "vergleich": 15094211,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "4",
+    "label": "Öffentlich-rechtliche Leistungsentgelte",
+    "values": {
+     "vorjahr": 1526025503,
+     "ansatz": 1651567600,
+     "davonEUe": 0,
+     "ist": 1465155888,
+     "vergleich": -186411712,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "5",
+    "label": "Privatrechtliche Leistungsentgelte",
+    "values": {
+     "vorjahr": 55432636,
+     "ansatz": 94500000,
+     "davonEUe": 0,
+     "ist": 103621673,
+     "vergleich": 9121673,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "6",
+    "label": "Kostenerstattungen und Kostenumlagen",
+    "values": {
+     "vorjahr": 458949534,
+     "ansatz": 451734300,
+     "davonEUe": 0,
+     "ist": 406998793,
+     "vergleich": -44735507,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "7",
+    "label": "Sonstige ordentliche Erträge",
+    "values": {
+     "vorjahr": 1219941615,
+     "ansatz": 1055470400,
+     "davonEUe": 0,
+     "ist": 941541850,
+     "vergleich": -113928550,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "8",
+    "label": "Aktivierte Eigenleistungen",
+    "values": {
+     "vorjahr": 0,
+     "ansatz": 0,
+     "davonEUe": 0,
+     "ist": 43200,
+     "vergleich": 43200,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "9",
+    "label": "Bestandsveränderungen",
+    "values": {
+     "vorjahr": 0,
+     "ansatz": 0,
+     "davonEUe": 0,
+     "ist": 0,
+     "vergleich": 0,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "10",
+    "label": "Ordentliche Erträge",
+    "values": {
+     "vorjahr": 16924187363,
+     "ansatz": 15871621000,
+     "davonEUe": 0,
+     "ist": 16717356615,
+     "vergleich": 845735615,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "11",
+    "label": "Personalaufwendungen",
+    "values": {
+     "vorjahr": 3629726828,
+     "ansatz": 3776027200,
+     "davonEUe": 0,
+     "ist": 3672640648,
+     "vergleich": -103386552,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "12",
+    "label": "Versorgungsaufwendungen",
+    "values": {
+     "vorjahr": 362570986,
+     "ansatz": 382570000,
+     "davonEUe": 0,
+     "ist": 255976956,
+     "vergleich": -126593044,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "13",
+    "label": "Aufwendungen für Sach- und Dienstleistungen",
+    "values": {
+     "vorjahr": 3525369549,
+     "ansatz": 3870102500,
+     "davonEUe": 0,
+     "ist": 3820041778,
+     "vergleich": -50060722,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "14",
+    "label": "Bilanzielle Abschreibungen",
+    "values": {
+     "vorjahr": 1046389298,
+     "ansatz": 1020000000,
+     "davonEUe": 0,
+     "ist": 1043689282,
+     "vergleich": 23689282,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "15",
+    "label": "Transferaufwendungen",
+    "values": {
+     "vorjahr": 6829645546,
+     "ansatz": 6983432800,
+     "davonEUe": 0,
+     "ist": 6922214756,
+     "vergleich": -61218044,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "16",
+    "label": "Sonstige ordentliche Aufwendungen",
+    "values": {
+     "vorjahr": 1763108766,
+     "ansatz": 1732061900,
+     "davonEUe": 0,
+     "ist": 1775321428,
+     "vergleich": 43259528,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "17",
+    "label": "Ordentliche Aufwendungen",
+    "values": {
+     "vorjahr": 17156810973,
+     "ansatz": 17764194400,
+     "davonEUe": 0,
+     "ist": 17489884848,
+     "vergleich": -274309552,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "18",
+    "label": "Ordentliches Ergebnis (= Zeilen 10 und 17)",
+    "values": {
+     "vorjahr": -232623610,
+     "ansatz": -1892573400,
+     "davonEUe": 0,
+     "ist": -772528233,
+     "vergleich": 1120045167,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "19",
+    "label": "Finanzerträge",
+    "values": {
+     "vorjahr": 78200367,
+     "ansatz": 324097600,
+     "davonEUe": 0,
+     "ist": 336088635,
+     "vergleich": 11991035,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "20",
+    "label": "Zinsen und sonstige Finanzaufwendungen",
+    "values": {
+     "vorjahr": 118221409,
+     "ansatz": 134533400,
+     "davonEUe": 0,
+     "ist": 87267387,
+     "vergleich": -47266013,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "21",
+    "label": "Finanzergebnis (= Zeilen 19 und 20)",
+    "values": {
+     "vorjahr": -40021042,
+     "ansatz": 189564200,
+     "davonEUe": 0,
+     "ist": 248821248,
+     "vergleich": 59257048,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "22",
+    "label": "Ergebnis der laufenden Verwaltungstätigkeit (= Zeilen 18 und 21)",
+    "values": {
+     "vorjahr": -272644652,
+     "ansatz": -1703009200,
+     "davonEUe": 0,
+     "ist": -523706985,
+     "vergleich": 1179302215,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "23",
+    "label": "Außerordentliche Erträge",
+    "values": {
+     "vorjahr": 0,
+     "ansatz": 1360466900,
+     "davonEUe": 0,
+     "ist": 1029243426,
+     "vergleich": -331223474,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "24",
+    "label": "Außerordentliche Aufwendungen",
+    "values": {
+     "vorjahr": 0,
+     "ansatz": 0,
+     "davonEUe": 0,
+     "ist": 0,
+     "vergleich": 0,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "25",
+    "label": "Außerordentliches Ergebnis ( = Zeilen 23 und 24)",
+    "values": {
+     "vorjahr": 0,
+     "ansatz": 1360466900,
+     "davonEUe": 0,
+     "ist": 1029243426,
+     "vergleich": -331223474,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "26",
+    "label": "Jahresergebnis (= Zeilen 22 und 25)",
+    "values": {
+     "vorjahr": -272644652,
+     "ansatz": -342542300,
+     "davonEUe": 0,
+     "ist": 505536441,
+     "vergleich": 848078741,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "27",
+    "label": "Globaler Minderaufwand",
+    "values": {
+     "vorjahr": 0,
+     "ansatz": 0,
+     "davonEUe": 0,
+     "ist": 0,
+     "vergleich": 0,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "28",
+    "label": "Jahresergebnis nach Abzug globaler Minderaufwand (=Zeilen 26 und 27)",
+    "values": {
+     "vorjahr": -272644652,
+     "ansatz": -342542300,
+     "davonEUe": 0,
+     "ist": 505536441,
+     "vergleich": 848078741,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   }
+  ]
+ },
+ {
+  "year": 2022,
+  "source": {
+   "id": "Jahresabschluss_2022",
+   "sha256": "3e0aebc95c157cb3d4c7b9cd85e91c0bc6ef149c7389ccda737a38360dc540c9",
+   "title": "Jahresabschluss 2022",
+   "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Jahresabschluss_2022.pdf"
+  },
+  "page": 8,
+  "rows": [
+   {
+    "section": "",
+    "nr": "1",
+    "label": "Steuern und ähnliche Abgaben",
+    "values": {
+     "vorjahr": 9839291755,
+     "ansatz": 9441545200,
+     "davonEUe": 0,
+     "ist": 10249306225,
+     "vergleich": 807761025,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "2",
+    "label": "Zuwendungen und allgemeine Umlagen",
+    "values": {
+     "vorjahr": 3825489245,
+     "ansatz": 3280791300,
+     "davonEUe": 0,
+     "ist": 3812251454,
+     "vergleich": 531460154,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "3",
+    "label": "Sonstige Transfererträge",
+    "values": {
+     "vorjahr": 135214211,
+     "ansatz": 118270000,
+     "davonEUe": 0,
+     "ist": 177635144,
+     "vergleich": 59365144,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "4",
+    "label": "Öffentlich-rechtliche Leistungsentgelte",
+    "values": {
+     "vorjahr": 1465155888,
+     "ansatz": 1712396700,
+     "davonEUe": 0,
+     "ist": 1702182587,
+     "vergleich": -10214113,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "5",
+    "label": "Privatrechtliche Leistungsentgelte",
+    "values": {
+     "vorjahr": 103621673,
+     "ansatz": 109130000,
+     "davonEUe": 0,
+     "ist": 132071773,
+     "vergleich": 22941773,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "6",
+    "label": "Kostenerstattungen und Kostenumlagen",
+    "values": {
+     "vorjahr": 406998793,
+     "ansatz": 443657500,
+     "davonEUe": 0,
+     "ist": 360310011,
+     "vergleich": -83347489,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "7",
+    "label": "Sonstige ordentliche Erträge",
+    "values": {
+     "vorjahr": 941541850,
+     "ansatz": 760518300,
+     "davonEUe": 0,
+     "ist": 1139661168,
+     "vergleich": 379142868,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "8",
+    "label": "Aktivierte Eigenleistungen",
+    "values": {
+     "vorjahr": 43200,
+     "ansatz": 0,
+     "davonEUe": 0,
+     "ist": 0,
+     "vergleich": 0,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "9",
+    "label": "Bestandsveränderungen",
+    "values": {
+     "vorjahr": 0,
+     "ansatz": 0,
+     "davonEUe": 0,
+     "ist": 0,
+     "vergleich": 0,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "10",
+    "label": "Ordentliche Erträge",
+    "values": {
+     "vorjahr": 16717356615,
+     "ansatz": 15866309000,
+     "davonEUe": 0,
+     "ist": 17573418362,
+     "vergleich": 1707109362,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "11",
+    "label": "Personalaufwendungen",
+    "values": {
+     "vorjahr": 3672640648,
+     "ansatz": 3904630200,
+     "davonEUe": 0,
+     "ist": 4000587464,
+     "vergleich": 95957264,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "12",
+    "label": "Versorgungsaufwendungen",
+    "values": {
+     "vorjahr": 255976956,
+     "ansatz": 395776800,
+     "davonEUe": 0,
+     "ist": 431661068,
+     "vergleich": 35884268,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "13",
+    "label": "Aufwendungen für Sach- und Dienstleistungen",
+    "values": {
+     "vorjahr": 3820041778,
+     "ansatz": 4017642700,
+     "davonEUe": 0,
+     "ist": 4365786224,
+     "vergleich": 348143524,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "14",
+    "label": "Bilanzielle Abschreibungen",
+    "values": {
+     "vorjahr": 1043689282,
+     "ansatz": 1047166600,
+     "davonEUe": 0,
+     "ist": 1037036171,
+     "vergleich": -10130429,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "15",
+    "label": "Transferaufwendungen",
+    "values": {
+     "vorjahr": 6922214756,
+     "ansatz": 6950622200,
+     "davonEUe": 0,
+     "ist": 7170784819,
+     "vergleich": 220162619,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "16",
+    "label": "Sonstige ordentliche Aufwendungen",
+    "values": {
+     "vorjahr": 1775321428,
+     "ansatz": 1780540600,
+     "davonEUe": 0,
+     "ist": 2212271277,
+     "vergleich": 431730677,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "17",
+    "label": "Ordentliche Aufwendungen",
+    "values": {
+     "vorjahr": 17489884848,
+     "ansatz": 18096379100,
+     "davonEUe": 0,
+     "ist": 19218127023,
+     "vergleich": 1121747923,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "18",
+    "label": "Ordentliches Ergebnis (= Zeilen 10 und 17)",
+    "values": {
+     "vorjahr": -772528233,
+     "ansatz": -2230070100,
+     "davonEUe": 0,
+     "ist": -1644708661,
+     "vergleich": 585361439,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "19",
+    "label": "Finanzerträge",
+    "values": {
+     "vorjahr": 336088635,
+     "ansatz": 415597600,
+     "davonEUe": 0,
+     "ist": 419439874,
+     "vergleich": 3842274,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "20",
+    "label": "Zinsen und sonstige Finanzaufwendungen",
+    "values": {
+     "vorjahr": 87267387,
+     "ansatz": 125966600,
+     "davonEUe": 0,
+     "ist": 107620863,
+     "vergleich": -18345737,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "21",
+    "label": "Finanzergebnis (= Zeilen 19 und 20)",
+    "values": {
+     "vorjahr": 248821248,
+     "ansatz": 289631000,
+     "davonEUe": 0,
+     "ist": 311819011,
+     "vergleich": 22188011,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "22",
+    "label": "Ergebnis der laufenden Verwaltungstätigkeit (= Zeilen 18 und 21)",
+    "values": {
+     "vorjahr": -523706985,
+     "ansatz": -1940439100,
+     "davonEUe": 0,
+     "ist": -1332889650,
+     "vergleich": 607549450,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "23",
+    "label": "Außerordentliche Erträge",
+    "values": {
+     "vorjahr": 1029243426,
+     "ansatz": 1656599200,
+     "davonEUe": 0,
+     "ist": 945559206,
+     "vergleich": -711039994,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "24",
+    "label": "Außerordentliche Aufwendungen",
+    "values": {
+     "vorjahr": 0,
+     "ansatz": 0,
+     "davonEUe": 0,
+     "ist": 0,
+     "vergleich": 0,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "25",
+    "label": "Außerordentliches Ergebnis ( = Zeilen 23 und 24)",
+    "values": {
+     "vorjahr": 1029243426,
+     "ansatz": 1656599200,
+     "davonEUe": 0,
+     "ist": 945559206,
+     "vergleich": -711039994,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "26",
+    "label": "Jahresergebnis (= Zeilen 22 und 25)",
+    "values": {
+     "vorjahr": 505536441,
+     "ansatz": -283839900,
+     "davonEUe": 0,
+     "ist": -387330444,
+     "vergleich": -103490544,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "27",
+    "label": "Globaler Minderaufwand",
+    "values": {
+     "vorjahr": 0,
+     "ansatz": 0,
+     "davonEUe": 0,
+     "ist": 0,
+     "vergleich": 0,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "28",
+    "label": "Jahresergebnis nach Abzug globaler Minderaufwand (=Zeilen 26 und 27)",
+    "values": {
+     "vorjahr": 505536441,
+     "ansatz": -283839900,
+     "davonEUe": 0,
+     "ist": -387330444,
+     "vergleich": -103490544,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   }
+  ]
+ },
+ {
+  "year": 2023,
+  "source": {
+   "id": "Jahresabschluss_2023",
+   "sha256": "e73d29fa430cdad54a024f1a4e767de2acc9e55485afae5daa50c050220f8de1",
+   "title": "Jahresabschluss 2023",
+   "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Jahresabschluss_2023.pdf"
+  },
+  "page": 8,
+  "rows": [
+   {
+    "section": "",
+    "nr": "1",
+    "label": "Steuern und ähnliche Abgaben",
+    "values": {
+     "vorjahr": 10249306225,
+     "ansatz": 11334886600,
+     "davonEUe": 0,
+     "ist": 11561290428,
+     "vergleich": 226403828,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "2",
+    "label": "Zuwendungen und allgemeine Umlagen",
+    "values": {
+     "vorjahr": 3812251454,
+     "ansatz": 6174594800,
+     "davonEUe": 0,
+     "ist": 6526787363,
+     "vergleich": 352192563,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "3",
+    "label": "Sonstige Transfererträge",
+    "values": {
+     "vorjahr": 177635144,
+     "ansatz": 125176000,
+     "davonEUe": 0,
+     "ist": 161956406,
+     "vergleich": 36780406,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "4",
+    "label": "Öffentlich-rechtliche Leistungsentgelte",
+    "values": {
+     "vorjahr": 1702182587,
+     "ansatz": 1714041800,
+     "davonEUe": 0,
+     "ist": 1757007213,
+     "vergleich": 42965413,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "5",
+    "label": "Privatrechtliche Leistungsentgelte",
+    "values": {
+     "vorjahr": 132071773,
+     "ansatz": 145351600,
+     "davonEUe": 0,
+     "ist": 60288742,
+     "vergleich": -85062858,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "6",
+    "label": "Kostenerstattungen und Kostenumlagen",
+    "values": {
+     "vorjahr": 360310011,
+     "ansatz": 442060100,
+     "davonEUe": 0,
+     "ist": 350343335,
+     "vergleich": -91716765,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "7",
+    "label": "Sonstige ordentliche Erträge",
+    "values": {
+     "vorjahr": 1139661168,
+     "ansatz": 757710300,
+     "davonEUe": 0,
+     "ist": 774835027,
+     "vergleich": 17124727,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "8",
+    "label": "Aktivierte Eigenleistungen",
+    "values": {
+     "vorjahr": 0,
+     "ansatz": 0,
+     "davonEUe": 0,
+     "ist": 0,
+     "vergleich": 0,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "9",
+    "label": "Bestandsveränderungen",
+    "values": {
+     "vorjahr": 0,
+     "ansatz": 0,
+     "davonEUe": 0,
+     "ist": 0,
+     "vergleich": 0,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "10",
+    "label": "Ordentliche Erträge",
+    "values": {
+     "vorjahr": 17573418362,
+     "ansatz": 20693821200,
+     "davonEUe": 0,
+     "ist": 21192508514,
+     "vergleich": 498687314,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "11",
+    "label": "Personalaufwendungen",
+    "values": {
+     "vorjahr": 4000587464,
+     "ansatz": 4205483400,
+     "davonEUe": 0,
+     "ist": 3922809398,
+     "vergleich": -282674002,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "12",
+    "label": "Versorgungsaufwendungen",
+    "values": {
+     "vorjahr": 431661068,
+     "ansatz": 461233400,
+     "davonEUe": 0,
+     "ist": 222453375,
+     "vergleich": -238780025,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "13",
+    "label": "Aufwendungen für Sach- und Dienstleistungen",
+    "values": {
+     "vorjahr": 4365786224,
+     "ansatz": 5376492400,
+     "davonEUe": 0,
+     "ist": 4815094614,
+     "vergleich": -561397786,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "14",
+    "label": "Bilanzielle Abschreibungen",
+    "values": {
+     "vorjahr": 1037036171,
+     "ansatz": 1061057700,
+     "davonEUe": 0,
+     "ist": 1019886137,
+     "vergleich": -41171563,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "15",
+    "label": "Transferaufwendungen",
+    "values": {
+     "vorjahr": 7170784819,
+     "ansatz": 7769296700,
+     "davonEUe": 0,
+     "ist": 7902084817,
+     "vergleich": 132788117,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "16",
+    "label": "Sonstige ordentliche Aufwendungen",
+    "values": {
+     "vorjahr": 2212271277,
+     "ansatz": 2447523500,
+     "davonEUe": 0,
+     "ist": 2942585605,
+     "vergleich": 495062105,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "17",
+    "label": "Ordentliche Aufwendungen",
+    "values": {
+     "vorjahr": 19218127023,
+     "ansatz": 21321087100,
+     "davonEUe": 0,
+     "ist": 20824913946,
+     "vergleich": -496173154,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "18",
+    "label": "Ordentliches Ergebnis (= Zeilen 10 und 17)",
+    "values": {
+     "vorjahr": -1644708661,
+     "ansatz": -627265900,
+     "davonEUe": 0,
+     "ist": 367594568,
+     "vergleich": 994860468,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "19",
+    "label": "Finanzerträge",
+    "values": {
+     "vorjahr": 419439874,
+     "ansatz": 72997600,
+     "davonEUe": 0,
+     "ist": 139725698,
+     "vergleich": 66728098,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "20",
+    "label": "Zinsen und sonstige Finanzaufwendungen",
+    "values": {
+     "vorjahr": 107620863,
+     "ansatz": 180974700,
+     "davonEUe": 0,
+     "ist": 214522670,
+     "vergleich": 33547970,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "21",
+    "label": "Finanzergebnis (= Zeilen 19 und 20)",
+    "values": {
+     "vorjahr": 311819011,
+     "ansatz": -107977100,
+     "davonEUe": 0,
+     "ist": -74796972,
+     "vergleich": 33180128,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "22",
+    "label": "Ergebnis der laufenden Verwaltungstätigkeit (= Zeilen 18 und 21)",
+    "values": {
+     "vorjahr": -1332889650,
+     "ansatz": -735243000,
+     "davonEUe": 0,
+     "ist": 292797596,
+     "vergleich": 1028040596,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "23",
+    "label": "Außerordentliche Erträge",
+    "values": {
+     "vorjahr": 945559206,
+     "ansatz": 1263482000,
+     "davonEUe": 0,
+     "ist": 1515706293,
+     "vergleich": 252224293,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "24",
+    "label": "Außerordentliche Aufwendungen",
+    "values": {
+     "vorjahr": 0,
+     "ansatz": 0,
+     "davonEUe": 0,
+     "ist": 0,
+     "vergleich": 0,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "25",
+    "label": "Außerordentliches Ergebnis ( = Zeilen 23 und 24)",
+    "values": {
+     "vorjahr": 945559206,
+     "ansatz": 1263482000,
+     "davonEUe": 0,
+     "ist": 1515706293,
+     "vergleich": 252224293,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "26",
+    "label": "Jahresergebnis (= Zeilen 22 und 25)",
+    "values": {
+     "vorjahr": -387330444,
+     "ansatz": 528239000,
+     "davonEUe": 0,
+     "ist": 1808503889,
+     "vergleich": 1280264889,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "27",
+    "label": "Globaler Minderaufwand",
+    "values": {
+     "vorjahr": 0,
+     "ansatz": 0,
+     "davonEUe": 0,
+     "ist": 0,
+     "vergleich": 0,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   },
+   {
+    "section": "",
+    "nr": "28",
+    "label": "Jahresergebnis nach Abzug globaler Minderaufwand (=Zeilen 26 und 27)",
+    "values": {
+     "vorjahr": -387330444,
+     "ansatz": 528239000,
+     "davonEUe": 0,
+     "ist": 1808503889,
+     "vergleich": 1280264889,
+     "euFolgejahr": 0
+    },
+    "page": 8
+   }
+  ]
+ }
+]

@@ -1,0 +1,1343 @@
+[
+ {
+  "id": "2027-pb05-finanz-ist2025",
+  "year": 2027,
+  "title": "Soziale Leistungen 2025: Teilplan und Produkte zahlen unterschiedlich",
+  "explanation": "Betrifft nur das vorläufige Rechnungsergebnis 2025 der Finanzrechnung (Ist), nicht die Planwerte 2026–2030. Der Haushaltsquerschnitt weist für Produktbereich 05 zusätzlich die Produktgruppe 0510 „Sonderhaushalt deligierte Sozialhilfe“ aus, für die es keine Produktseite gibt (alle Planwerte 0). Vermutlich enthält der Teilfinanzplan 05 für 2025 deren Zahlungen, die Produktseiten und der Gesamtfinanzplan dagegen nicht. Diese Website verwendet für 2025 die Werte des Gesamtfinanzplans bzw. der Produktseiten.",
+  "affects": [
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "05",
+    "column": "2025"
+   }
+  ],
+  "failures": [
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.3 2025: erwartet 1.140.375,33, gefunden 898.489,03 (Differenz -241.886,30)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.4 2025: erwartet 3.638.004,73, gefunden 2.815.063,52 (Differenz -822.941,21)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.6 2025: erwartet 13.547.993,74, gefunden 4.050.799,66 (Differenz -9.497.194,08)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.9 2025: erwartet 19.942.046,06, gefunden 9.380.024,47 (Differenz -10.562.021,59)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.12 2025: erwartet 5.462.722,44, gefunden 5.224.007,41 (Differenz -238.715,03)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.14 2025: erwartet 17.314.407,99, gefunden 6.991.051,53 (Differenz -10.323.356,46)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.16 2025: erwartet 26.252.295,74, gefunden 15.690.224,25 (Differenz -10.562.071,49)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.17 2025: erwartet -6.310.249,68, gefunden -6.310.199,78 (Differenz 49,90)"
+   }
+  ]
+ },
+ {
+  "id": "2027-gesamt-finanz-ist2025",
+  "year": 2027,
+  "title": "Finanzrechnung 2025: Gesamtplan und Bereiche weichen ab",
+  "explanation": "Betrifft nur das vorläufige Rechnungsergebnis 2025 der Finanzrechnung (Ist), nicht die Planwerte. Ein Teil der Differenz entspricht der Abweichung im Teilfinanzplan 05 (siehe dort). Zusätzlich weichen „Sonstige Einzahlungen“ (−671.970,04 €) und „Sonstige Auszahlungen“ (−592.160,08 €) des Gesamtfinanzplans von der Summe der Produktbereiche ab; die Ursache ist aus dem Dokument nicht erkennbar (denkbar sind Verrechnungen, die nur im Gesamtfinanzplan konsolidiert werden). Rückfrage bei der Kämmerei ist vorgesehen.",
+  "affects": [
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "gesamt",
+    "column": "2025"
+   }
+  ],
+  "failures": [
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 3 2025: erwartet 1.314.483,37, gefunden 1.556.369,67 (Differenz 241.886,30)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 4 2025: erwartet 16.248.752,41, gefunden 17.071.693,62 (Differenz 822.941,21)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 6 2025: erwartet 9.694.130,52, gefunden 19.191.324,60 (Differenz 9.497.194,08)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 7 2025: erwartet 6.476.349,67, gefunden 5.804.379,63 (Differenz -671.970,04)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 9 2025: erwartet 215.365.722,36, gefunden 225.255.773,91 (Differenz 9.890.051,55)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 12 2025: erwartet 60.077.639,28, gefunden 60.316.354,31 (Differenz 238.715,03)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 14 2025: erwartet 97.932.574,67, gefunden 108.255.931,13 (Differenz 10.323.356,46)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 15 2025: erwartet 21.132.975,63, gefunden 20.540.815,55 (Differenz -592.160,08)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 16 2025: erwartet 230.624.789,41, gefunden 240.594.700,82 (Differenz 9.969.911,41)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 17 2025: erwartet -15.259.067,05, gefunden -15.338.926,91 (Differenz -79.859,86)"
+   }
+  ]
+ },
+ {
+  "id": "2027-anlage1-hyperscaler",
+  "year": 2027,
+  "title": "Grundstückskauf Rechenzentrum: 2028 oder 2029?",
+  "explanation": "Anlage 1 fasst zwei Grundstückskäufe 2027 (850.000 € und 500.000 €) zusammen und führt den Erwerb „Umsetzung Hyperscaler“ (25,3 Mio. €) unter 2029. Investitionsliste (S. 647) und Teilfinanzplan des Produkts 01121 führen ihn unter 2028. Diese Website folgt dem Teilfinanzplan.",
+  "affects": [
+   {
+    "scope": "investment",
+    "produkt": "01121",
+    "name": "Erwerb von Grundstücken und Gebäuden Umsetzung Hyperscaler"
+   }
+  ],
+  "failures": [
+   {
+    "check": "anlage1",
+    "text": "Anlage 1 (S. 89) \"Erwerb von Grundstücken und Gebäuden\" (01121): keine Maßnahme mit diesen Beträgen in der Investitionsliste"
+   }
+  ]
+ },
+ {
+  "id": "2027-anlage1-moerikestrasse",
+  "year": 2027,
+  "title": "Obdachlosenunterkunft Mörikestraße: Beträge nur in Anlage 1",
+  "explanation": "Anlage 1 nennt 750.000 € (2027), 2,2 Mio. € (2028) und 300.000 € (2029). In der Investitionsliste (S. 647) steht die Maßnahme ohne Beträge, und auch der Teilfinanzplan des Produkts 01122 enthält sie nicht. Diese Website folgt dem Teilfinanzplan und weist auf die Abweichung hin.",
+  "affects": [
+   {
+    "scope": "investment",
+    "produkt": "01122",
+    "name": "Neubau Obdachlosenunterkunft Mörikestr."
+   }
+  ],
+  "failures": [
+   {
+    "check": "anlage1",
+    "text": "Anlage 1 (S. 89) \"Neubau Obdachlosenunterkunft Mörikestr.\" (01122): keine Maßnahme mit diesen Beträgen in der Investitionsliste"
+   }
+  ]
+ },
+ {
+  "id": "2027-anlage1-baubetriebshof",
+  "year": 2027,
+  "title": "Fahrzeuge Baubetriebshof: zwei verschiedene Produkte",
+  "explanation": "Anlage 1 ordnet die Maßnahme dem Produkt 01122 (Hochbau) zu; Investitionsliste (S. 648) und Teilfinanzplan führen sie mit denselben Beträgen im Produkt 01124 (Bauhof und Werkstatt). Diese Website folgt dem Teilfinanzplan.",
+  "affects": [
+   {
+    "scope": "investment",
+    "produkt": "01124",
+    "name": "Fahrzeugbeschaffung Baubetriebshof"
+   }
+  ],
+  "failures": [
+   {
+    "check": "anlage1",
+    "text": "Anlage 1 (S. 89) \"Fahrzeugbeschaffung Baubetriebshof\" (01122): keine Maßnahme mit diesen Beträgen in der Investitionsliste"
+   }
+  ]
+ },
+ {
+  "id": "2027-anlage1-turnhalle-neukirchen",
+  "year": 2027,
+  "title": "Turnhalle Neukirchen: 230.000 € für 2029 nur in Anlage 1",
+  "explanation": "Anlage 1 nennt zusätzlich 230.000 € für 2029; Investitionsliste (S. 648) und Teilfinanzplan des Produkts 08021 enthalten für 2029 nur 25.000 € (andere Maßnahme) und für diese Maßnahme nichts. Diese Website folgt dem Teilfinanzplan.",
+  "affects": [
+   {
+    "scope": "investment",
+    "produkt": "08021",
+    "name": "Neubau Turnhalle Neukirchen (ehem. Schwimmbad)"
+   }
+  ],
+  "failures": [
+   {
+    "check": "anlage1",
+    "text": "Anlage 1 (S. 89) \"Neubau Turnhalle Neukirchen (ehem. Schwimmbad)\" (08021): keine Maßnahme mit diesen Beträgen in der Investitionsliste"
+   }
+  ]
+ },
+ {
+  "id": "2027-fortschreibung-06022",
+  "year": 2027,
+  "title": "Hilfe zur Erziehung 2026: anderer Ansatz als im Haushalt 2026",
+  "explanation": "Der Entwurf 2027 druckt als Ansatz 2026 für Produkt 06022 „Hilfe zur Erziehung Minderjähriger“ 162.828 € weniger als die Produktseite im Haushalt 2026. Der Wert des Entwurfs passt zu Teilplan 06, Querschnitt und Gesamtplan des Haushalts 2026; die Produktseite im Haushalt 2026 weicht von diesen ab (siehe dort).",
+  "affects": [
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "06022",
+    "column": "2026"
+   },
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "06022",
+    "column": "2026"
+   }
+  ],
+  "failures": [
+   {
+    "check": "fortschreibung",
+    "text": "06022 ergebnisplan Zeile 13 Ansatz 2026: Haushalt 2026 1.469.999,00, Haushalt 2027 1.455.302,00 (Differenz -14.697,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "06022 ergebnisplan Zeile 15 Ansatz 2026: Haushalt 2026 14.793.918,00, Haushalt 2027 14.645.987,00 (Differenz -147.931,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "06022 ergebnisplan Zeile 16 Ansatz 2026: Haushalt 2026 20.079,00, Haushalt 2027 19.879,00 (Differenz -200,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "06022 ergebnisplan Zeile 17 Ansatz 2026: Haushalt 2026 17.949.387,00, Haushalt 2027 17.786.559,00 (Differenz -162.828,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "06022 ergebnisplan Zeile 18 Ansatz 2026: Haushalt 2026 -15.670.061,00, Haushalt 2027 -15.507.233,00 (Differenz 162.828,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "06022 ergebnisplan Zeile 22 Ansatz 2026: Haushalt 2026 -15.670.061,00, Haushalt 2027 -15.507.233,00 (Differenz 162.828,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "06022 ergebnisplan Zeile 26 Ansatz 2026: Haushalt 2026 -15.670.061,00, Haushalt 2027 -15.507.233,00 (Differenz 162.828,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "06022 ergebnisplan Zeile 29 Ansatz 2026: Haushalt 2026 -15.816.110,00, Haushalt 2027 -15.653.282,00 (Differenz 162.828,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "06022 ergebnisplan Zeile 31 Ansatz 2026: Haushalt 2026 -15.422.000,00, Haushalt 2027 -15.259.172,00 (Differenz 162.828,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "06022 finanzplan Zeile lfd.12 Ansatz 2026: Haushalt 2026 1.469.999,00, Haushalt 2027 1.455.302,00 (Differenz -14.697,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "06022 finanzplan Zeile lfd.14 Ansatz 2026: Haushalt 2026 18.461.586,00, Haushalt 2027 18.313.655,00 (Differenz -147.931,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "06022 finanzplan Zeile lfd.15 Ansatz 2026: Haushalt 2026 20.079,00, Haushalt 2027 19.879,00 (Differenz -200,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "06022 finanzplan Zeile lfd.16 Ansatz 2026: Haushalt 2026 21.592.520,00, Haushalt 2027 21.429.692,00 (Differenz -162.828,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "06022 finanzplan Zeile lfd.17 Ansatz 2026: Haushalt 2026 -19.313.194,00, Haushalt 2027 -19.150.366,00 (Differenz 162.828,00)"
+   }
+  ]
+ },
+ {
+  "id": "2027-verbindlichkeiten-mittelwert",
+  "year": 2027,
+  "title": "Schulden Ende 2027: geschätzte Werte, Summe um einen Cent anders",
+  "explanation": "Die Spalte „voraussichtlicher Stand zum Ende des Haushaltsjahres“ ist keine Planung im engeren Sinn: Laut Fußnote sind die Liquiditätskredite und die Positionen 4 bis 9 als Mittelwert der letzten drei Jahre angesetzt. Durch das Runden dieser Mittelwerte ergibt die Summe einen Cent mehr als gedruckt. Die Werte dieser Spalte sind Schätzungen und werden auf dieser Website so gekennzeichnet.",
+  "affects": [
+   {
+    "scope": "liabilities",
+    "column": "endeHaushaltsjahr"
+   }
+  ],
+  "failures": [
+   {
+    "check": "verbindlichkeiten",
+    "text": "Verbindlichkeiten (S. 101) Ende des Haushaltsjahres Position 9: erwartet 215.330.206,43, gefunden 215.330.206,44 (Differenz 0,01)"
+   }
+  ]
+ },
+ {
+  "id": "2026-pb05-finanz-ist2024",
+  "year": 2026,
+  "title": "Soziale Leistungen 2024: Teilplan und Produkte zahlen unterschiedlich",
+  "explanation": "Betrifft nur das vorläufige Rechnungsergebnis 2024 der Finanzrechnung (Ist), das der Haushalt 2026 abdruckt, nicht seine Planwerte. Der Haushaltsquerschnitt weist für Produktbereich 05 zusätzlich die Produktgruppe 0510 „Sonderhaushalt deligierte Sozialhilfe“ aus, für die es keine Produktseite gibt. Vermutlich enthält der Teilfinanzplan 05 deren Zahlungen, die Produktseiten und der Gesamtfinanzplan dagegen nicht. Dieselbe Abweichung tritt in jedem der geprüften Haushalte auf.",
+  "affects": [
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "05",
+    "column": "2024"
+   }
+  ],
+  "failures": [
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.3 2024: erwartet 1.269.822,86, gefunden 1.029.556,32 (Differenz -240.266,54)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.4 2024: erwartet 4.102.922,20, gefunden 3.147.168,86 (Differenz -955.753,34)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.6 2024: erwartet 12.778.604,53, gefunden 2.256.434,93 (Differenz -10.522.169,60)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.9 2024: erwartet 21.943.757,90, gefunden 10.225.568,42 (Differenz -11.718.189,48)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.12 2024: erwartet 5.397.504,02, gefunden 5.136.129,87 (Differenz -261.374,15)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.14 2024: erwartet 18.028.626,59, gefunden 8.570.244,32 (Differenz -9.458.382,27)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.16 2024: erwartet 26.822.179,21, gefunden 17.102.422,79 (Differenz -9.719.756,42)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.17 2024: erwartet -4.878.421,31, gefunden -6.876.854,37 (Differenz -1.998.433,06)"
+   }
+  ]
+ },
+ {
+  "id": "2026-pb05-ergebnis-ist2024",
+  "year": 2026,
+  "title": "Soziale Leistungen 2024: Produkte ergeben nicht den Bereich",
+  "explanation": "Betrifft nur das vorläufige Rechnungsergebnis 2024 der Ergebnisrechnung (Ist), das der Haushalt 2026 abdruckt. Die Produktseiten des Produktbereichs 05 ergeben in den Zeilen 7 und 16 zusammen andere Werte als der Teilergebnisplan 05 (725,00 € bzw. 4.924,21 €). Der Teilergebnisplan stimmt mit dem Gesamtplan überein; welche Produktseite abweicht, ist nicht erkennbar.",
+  "affects": [
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "05",
+    "column": "2024"
+   }
+  ],
+  "failures": [
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 7 2024: erwartet 37.028,48, gefunden 36.303,48 (Differenz -725,00)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 10 2024: erwartet 10.172.677,07, gefunden 10.171.952,07 (Differenz -725,00)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 16 2024: erwartet 321.230,18, gefunden 326.154,39 (Differenz 4.924,21)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 17 2024: erwartet 17.822.167,00, gefunden 17.827.091,21 (Differenz 4.924,21)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 18 2024: erwartet -7.649.489,93, gefunden -7.655.139,14 (Differenz -5.649,21)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 22 2024: erwartet -7.649.489,93, gefunden -7.655.139,14 (Differenz -5.649,21)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 26 2024: erwartet -7.649.489,93, gefunden -7.655.139,14 (Differenz -5.649,21)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 29 2024: erwartet -7.921.882,52, gefunden -7.927.531,73 (Differenz -5.649,21)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 31 2024: erwartet -7.921.882,52, gefunden -7.927.531,73 (Differenz -5.649,21)"
+   }
+  ]
+ },
+ {
+  "id": "2026-produkt-06022-ansatz2026",
+  "year": 2026,
+  "title": "Hilfe zur Erziehung 2026: Produktseite nennt 162.828 € mehr",
+  "explanation": "Die Produktseite 06022 „Hilfe zur Erziehung Minderjähriger“ im Haushalt 2026 nennt für 2026 Aufwendungen, die um 162.828 € über dem liegen, was Teilplan 06, Haushaltsquerschnitt und Gesamtplan für dieses Produkt einrechnen (Transferaufwendungen +147.931 €, Sach- und Dienstleistungen +14.697 €, Sonstiges +200 €). Der Entwurf 2027 druckt als Ansatz 2026 für 06022 den niedrigeren, zu den anderen Ebenen passenden Wert. Vermutlich enthält der Haushalt 2026 an dieser Stelle eine ältere Fassung der Produktseite. Diese Website zeigt den Ansatz 2026 so, wie der Haushalt 2026 ihn druckt, und markiert ihn; die Summen von Bereich und Gesamtplan sind nicht betroffen.",
+  "affects": [
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "06022",
+    "column": "2026"
+   },
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "06022",
+    "column": "2026"
+   }
+  ],
+  "failures": [
+   {
+    "check": "produkte-bereich",
+    "text": "06 ergebnisplan Zeile 13 2026: erwartet 3.104.804,00, gefunden 3.119.501,00 (Differenz 14.697,00)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "06 ergebnisplan Zeile 15 2026: erwartet 40.108.240,00, gefunden 40.256.171,00 (Differenz 147.931,00)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "06 ergebnisplan Zeile 16 2026: erwartet 569.134,00, gefunden 569.334,00 (Differenz 200,00)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "06 ergebnisplan Zeile 17 2026: erwartet 61.952.152,00, gefunden 62.114.980,00 (Differenz 162.828,00)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "06 ergebnisplan Zeile 18 2026: erwartet -35.928.196,00, gefunden -36.091.024,00 (Differenz -162.828,00)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "06 ergebnisplan Zeile 22 2026: erwartet -35.928.196,00, gefunden -36.091.024,00 (Differenz -162.828,00)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "06 ergebnisplan Zeile 26 2026: erwartet -35.928.196,00, gefunden -36.091.024,00 (Differenz -162.828,00)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "06 ergebnisplan Zeile 29 2026: erwartet -36.571.300,00, gefunden -36.734.128,00 (Differenz -162.828,00)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "06 ergebnisplan Zeile 31 2026: erwartet -35.497.791,00, gefunden -35.660.619,00 (Differenz -162.828,00)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "06 finanzplan Zeile lfd.12 2026: erwartet 3.104.804,00, gefunden 3.119.501,00 (Differenz 14.697,00)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "06 finanzplan Zeile lfd.14 2026: erwartet 44.461.542,00, gefunden 44.609.473,00 (Differenz 147.931,00)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "06 finanzplan Zeile lfd.15 2026: erwartet 834.134,00, gefunden 834.334,00 (Differenz 200,00)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "06 finanzplan Zeile lfd.16 2026: erwartet 66.039.027,00, gefunden 66.201.855,00 (Differenz 162.828,00)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "06 finanzplan Zeile lfd.17 2026: erwartet -40.447.554,00, gefunden -40.610.382,00 (Differenz -162.828,00)"
+   },
+   {
+    "check": "querschnitt",
+    "text": "Querschnitt ergebnisplan 0602 Spalte ordentlicheAufwendungen: erwartet 23.833.331,00, gefunden 23.996.159,00 (Differenz 162.828,00)"
+   },
+   {
+    "check": "querschnitt",
+    "text": "Querschnitt ergebnisplan 0602 Spalte ordentlichesErgebnis: erwartet -19.656.692,00, gefunden -19.819.520,00 (Differenz -162.828,00)"
+   },
+   {
+    "check": "querschnitt",
+    "text": "Querschnitt ergebnisplan 0602 Spalte ergebnisLfdVerwaltung: erwartet -19.656.692,00, gefunden -19.819.520,00 (Differenz -162.828,00)"
+   },
+   {
+    "check": "querschnitt",
+    "text": "Querschnitt ergebnisplan 0602 Spalte ergebnisTeilhaushalt: erwartet -19.435.848,00, gefunden -19.598.676,00 (Differenz -162.828,00)"
+   },
+   {
+    "check": "querschnitt",
+    "text": "Querschnitt finanzplan 0602 Spalte auszahlungenLfd: erwartet 28.148.384,00, gefunden 28.311.212,00 (Differenz 162.828,00)"
+   },
+   {
+    "check": "querschnitt",
+    "text": "Querschnitt finanzplan 0602 Spalte saldoLfd: erwartet -23.971.745,00, gefunden -24.134.573,00 (Differenz -162.828,00)"
+   },
+   {
+    "check": "querschnitt",
+    "text": "Querschnitt finanzplan 0602 Spalte finanzmittelsaldo: erwartet -23.971.745,00, gefunden -24.134.573,00 (Differenz -162.828,00)"
+   }
+  ]
+ },
+ {
+  "id": "2026-fortschreibung-ansatz2025",
+  "year": 2026,
+  "title": "Ansatz 2025 im Haushalt 2026 anders abgedruckt",
+  "explanation": "Der Haushalt 2026 druckt den Ansatz 2025 an zwei Stellen anders ab als der beschlossene Haushalt 2025: bei Produkt 02102 (Sonstige ordentliche Aufwendungen, 1.000 € weniger) und bei Produkt 01061 (Sonstige Auszahlungen, 48.050 € weniger, nur im Finanzplan). Teilpläne, Gesamtfinanzplan und Vorbericht übernehmen diese Änderungen, der Gesamtergebnisplan nicht die 1.000 € – deshalb passt er nicht mehr zur Summe der Produktbereiche. Diese Website verwendet für den Ansatz 2025 die Werte des beschlossenen Haushalts 2025.",
+  "affects": [
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "02",
+    "column": "2025"
+   },
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "02102",
+    "column": "2025"
+   },
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "gesamt",
+    "column": "2025"
+   },
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "02",
+    "column": "2025"
+   },
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "02102",
+    "column": "2025"
+   },
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "01",
+    "column": "2025"
+   },
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "01061",
+    "column": "2025"
+   },
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "gesamt",
+    "column": "2025"
+   }
+  ],
+  "failures": [
+   {
+    "check": "bereiche-gesamt",
+    "text": "Ergebnisplan Zeile 16 2025: erwartet 23.149.628,00, gefunden 23.148.628,00 (Differenz -1.000,00)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Ergebnisplan Zeile 17 2025: erwartet 239.824.245,00, gefunden 239.823.245,00 (Differenz -1.000,00)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Ergebnisplan Zeile 18 2025: erwartet -39.421.798,00, gefunden -39.420.798,00 (Differenz 1.000,00)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Ergebnisplan Zeile 22 2025: erwartet -34.559.319,00, gefunden -34.558.319,00 (Differenz 1.000,00)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Ergebnisplan Zeile 26 2025: erwartet -34.559.319,00, gefunden -34.558.319,00 (Differenz 1.000,00)"
+   },
+   {
+    "check": "vorbericht",
+    "text": "Vorbericht 2025 (S. 28) Gesamtbetrag der Aufwendungen: erwartet 242.008.649,00, gefunden 242.007.649,00 (Differenz -1.000,00)"
+   },
+   {
+    "check": "vorbericht",
+    "text": "Vorbericht 2025 (S. 28) Jahresergebnis: erwartet -34.559.319,00, gefunden -34.558.319,00 (Differenz 1.000,00)"
+   },
+   {
+    "check": "vorbericht",
+    "text": "Vorbericht 2025 (S. 28) Jahresergebnis nach GMA: erwartet -30.897.516,00, gefunden -30.896.516,00 (Differenz 1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "gesamt finanzplan Zeile 15 Ansatz 2025: Haushalt 2025 33.634.505,00, Haushalt 2026 33.585.455,00 (Differenz -49.050,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "gesamt finanzplan Zeile 16 Ansatz 2025: Haushalt 2025 241.895.109,00, Haushalt 2026 241.846.059,00 (Differenz -49.050,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "gesamt finanzplan Zeile 17 Ansatz 2025: Haushalt 2025 -46.015.017,00, Haushalt 2026 -45.965.967,00 (Differenz 49.050,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "gesamt finanzplan Zeile 32 Ansatz 2025: Haushalt 2025 -68.371.673,00, Haushalt 2026 -68.322.623,00 (Differenz 49.050,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "gesamt finanzplan Zeile 38 Ansatz 2025: Haushalt 2025 -48.504.942,00, Haushalt 2026 -48.455.892,00 (Differenz 49.050,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "gesamt finanzplan Zeile 41 Ansatz 2025: Haushalt 2025 -40.111.763,00, Haushalt 2026 -40.062.713,00 (Differenz 49.050,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "01 finanzplan Zeile lfd.15 Ansatz 2025: Haushalt 2025 7.532.679,00, Haushalt 2026 7.484.629,00 (Differenz -48.050,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "01 finanzplan Zeile lfd.16 Ansatz 2025: Haushalt 2025 54.085.709,00, Haushalt 2026 54.037.659,00 (Differenz -48.050,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "01 finanzplan Zeile lfd.17 Ansatz 2025: Haushalt 2025 -47.325.283,00, Haushalt 2026 -47.277.233,00 (Differenz 48.050,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02 ergebnisplan Zeile 16 Ansatz 2025: Haushalt 2025 930.567,00, Haushalt 2026 929.567,00 (Differenz -1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02 ergebnisplan Zeile 17 Ansatz 2025: Haushalt 2025 10.963.855,00, Haushalt 2026 10.962.855,00 (Differenz -1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02 ergebnisplan Zeile 18 Ansatz 2025: Haushalt 2025 -8.157.286,00, Haushalt 2026 -8.156.286,00 (Differenz 1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02 ergebnisplan Zeile 22 Ansatz 2025: Haushalt 2025 -8.157.286,00, Haushalt 2026 -8.156.286,00 (Differenz 1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02 ergebnisplan Zeile 26 Ansatz 2025: Haushalt 2025 -8.157.286,00, Haushalt 2026 -8.156.286,00 (Differenz 1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02 ergebnisplan Zeile 29 Ansatz 2025: Haushalt 2025 -8.731.191,00, Haushalt 2026 -8.730.191,00 (Differenz 1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02 ergebnisplan Zeile 31 Ansatz 2025: Haushalt 2025 -8.675.246,00, Haushalt 2026 -8.674.246,00 (Differenz 1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02 finanzplan Zeile lfd.15 Ansatz 2025: Haushalt 2025 917.067,00, Haushalt 2026 916.067,00 (Differenz -1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02 finanzplan Zeile lfd.16 Ansatz 2025: Haushalt 2025 8.697.868,00, Haushalt 2026 8.696.868,00 (Differenz -1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02 finanzplan Zeile lfd.17 Ansatz 2025: Haushalt 2025 -6.623.496,00, Haushalt 2026 -6.622.496,00 (Differenz 1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "01061 finanzplan Zeile lfd.15 Ansatz 2025: Haushalt 2025 4.840.560,00, Haushalt 2026 4.792.510,00 (Differenz -48.050,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "01061 finanzplan Zeile lfd.16 Ansatz 2025: Haushalt 2025 6.566.402,00, Haushalt 2026 6.518.352,00 (Differenz -48.050,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "01061 finanzplan Zeile lfd.17 Ansatz 2025: Haushalt 2025 -6.566.402,00, Haushalt 2026 -6.518.352,00 (Differenz 48.050,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02102 ergebnisplan Zeile 16 Ansatz 2025: Haushalt 2025 26.700,00, Haushalt 2026 25.700,00 (Differenz -1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02102 ergebnisplan Zeile 17 Ansatz 2025: Haushalt 2025 901.938,00, Haushalt 2026 900.938,00 (Differenz -1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02102 ergebnisplan Zeile 18 Ansatz 2025: Haushalt 2025 -843.124,00, Haushalt 2026 -842.124,00 (Differenz 1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02102 ergebnisplan Zeile 22 Ansatz 2025: Haushalt 2025 -843.124,00, Haushalt 2026 -842.124,00 (Differenz 1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02102 ergebnisplan Zeile 26 Ansatz 2025: Haushalt 2025 -843.124,00, Haushalt 2026 -842.124,00 (Differenz 1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02102 ergebnisplan Zeile 29 Ansatz 2025: Haushalt 2025 -871.666,00, Haushalt 2026 -870.666,00 (Differenz 1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02102 ergebnisplan Zeile 31 Ansatz 2025: Haushalt 2025 -869.991,00, Haushalt 2026 -868.991,00 (Differenz 1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02102 finanzplan Zeile lfd.15 Ansatz 2025: Haushalt 2025 26.700,00, Haushalt 2026 25.700,00 (Differenz -1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02102 finanzplan Zeile lfd.16 Ansatz 2025: Haushalt 2025 672.540,00, Haushalt 2026 671.540,00 (Differenz -1.000,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "02102 finanzplan Zeile lfd.17 Ansatz 2025: Haushalt 2025 -617.540,00, Haushalt 2026 -616.540,00 (Differenz 1.000,00)"
+   }
+  ]
+ },
+ {
+  "id": "2026-gesamt-finanz-ist2024",
+  "year": 2026,
+  "title": "Finanzrechnung 2024: Gesamtplan und Bereiche weichen ab",
+  "explanation": "Betrifft nur das vorläufige Rechnungsergebnis 2024 der Finanzrechnung (Ist), das der Haushalt 2026 abdruckt. Ein Teil der Differenz entspricht der Abweichung im Teilfinanzplan 05 (Sonderhaushalt delegierte Sozialhilfe). Zusätzlich weichen „Sonstige Einzahlungen“ (Zeile 7) und „Sonstige Auszahlungen“ (Zeile 15) des Gesamtfinanzplans von der Summe der Produktbereiche ab; die Ursache ist aus dem Dokument nicht erkennbar (denkbar sind Verrechnungen, die nur im Gesamtfinanzplan konsolidiert werden).",
+  "affects": [
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "gesamt",
+    "column": "2024"
+   }
+  ],
+  "failures": [
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 3 2024: erwartet 2.665.612,74, gefunden 2.905.879,28 (Differenz 240.266,54)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 4 2024: erwartet 15.918.102,85, gefunden 16.873.856,19 (Differenz 955.753,34)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 6 2024: erwartet 5.713.341,91, gefunden 16.235.511,51 (Differenz 10.522.169,60)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 7 2024: erwartet 7.410.626,09, gefunden 7.203.685,18 (Differenz -206.940,91)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 9 2024: erwartet 215.615.089,06, gefunden 227.126.337,63 (Differenz 11.511.248,57)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 12 2024: erwartet 54.757.013,27, gefunden 55.018.387,42 (Differenz 261.374,15)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 14 2024: erwartet 89.096.160,72, gefunden 98.554.542,99 (Differenz 9.458.382,27)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 15 2024: erwartet 21.610.107,35, gefunden 20.497.901,46 (Differenz -1.112.205,89)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 16 2024: erwartet 212.327.441,71, gefunden 220.934.992,24 (Differenz 8.607.550,53)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 17 2024: erwartet 3.287.647,35, gefunden 6.191.345,39 (Differenz 2.903.698,04)"
+   }
+  ]
+ },
+ {
+  "id": "2026-verbindlichkeiten-mittelwert",
+  "year": 2026,
+  "title": "Schulden Ende 2026: geschätzte Werte, Summe um zwei Cent anders",
+  "explanation": "Die Spalte „voraussichtlicher Stand zum Ende des Haushaltsjahres“ ist keine Planung im engeren Sinn: Laut Fußnote sind die Liquiditätskredite und die Positionen 4 bis 9 als Mittelwert der letzten drei Jahre angesetzt. Durch das Runden dieser Mittelwerte ergibt die Summe zwei Cent mehr als gedruckt.",
+  "affects": [
+   {
+    "scope": "liabilities",
+    "column": "endeHaushaltsjahr"
+   }
+  ],
+  "failures": [
+   {
+    "check": "verbindlichkeiten",
+    "text": "Verbindlichkeiten (S. 93) Ende des Haushaltsjahres Position 9: erwartet 181.219.512,62, gefunden 181.219.512,64 (Differenz 0,02)"
+   }
+  ]
+ },
+ {
+  "id": "2026-eigenkapital-2024",
+  "year": 2026,
+  "title": "Eigenkapital 2024: Rücklage ändert sich ohne Jahresergebnis",
+  "explanation": "Die Allgemeine Rücklage steigt von Ende 2023 auf Ende 2024 um 23.671,70 €, ohne dass das Jahresergebnis dies erklärt. Wahrscheinlich sind das Buchungen, die das Haushaltsrecht direkt mit der Allgemeinen Rücklage verrechnet (etwa Gewinne oder Verluste aus dem Abgang von Vermögen); die Übersicht weist sie nicht gesondert aus. Der Entwurf 2027 nennt zudem als testiertes Eigenkapital Ende 2024 133.577.226,41 € statt der hier vorläufig angegebenen 133.135.780,67 €.",
+  "affects": [
+   {
+    "scope": "equity",
+    "column": "2024"
+   }
+  ],
+  "failures": [
+   {
+    "check": "eigenkapital",
+    "text": "Eigenkapital 2024 (S. 97) = Eigenkapital 2023 + Jahresergebnis 2024 − Verlustvortrag 2024: erwartet 133.135.780,67, gefunden 133.112.108,97 (Differenz -23.671,70)"
+   }
+  ]
+ },
+ {
+  "id": "2025-pb05-finanz-ist2023",
+  "year": 2025,
+  "title": "Soziale Leistungen 2023: Teilplan und Produkte zahlen unterschiedlich",
+  "explanation": "Betrifft nur das vorläufige Rechnungsergebnis 2023 der Finanzrechnung (Ist), das der Haushalt 2025 abdruckt, nicht seine Planwerte. Der Haushaltsquerschnitt weist für Produktbereich 05 zusätzlich die Produktgruppe 0510 „Sonderhaushalt deligierte Sozialhilfe“ aus, für die es keine Produktseite gibt. Vermutlich enthält der Teilfinanzplan 05 deren Zahlungen, die Produktseiten und der Gesamtfinanzplan dagegen nicht. Dieselbe Abweichung tritt in jedem der geprüften Haushalte auf.",
+  "affects": [
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "05",
+    "column": "2023"
+   }
+  ],
+  "failures": [
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.3 2023: erwartet 828.141,01, gefunden 650.524,85 (Differenz -177.616,16)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.4 2023: erwartet 2.787.301,64, gefunden 1.971.908,93 (Differenz -815.392,71)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.6 2023: erwartet 7.537.642,99, gefunden 1.822.809,81 (Differenz -5.714.833,18)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.9 2023: erwartet 13.941.731,29, gefunden 7.233.889,24 (Differenz -6.707.842,05)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.12 2023: erwartet 4.823.492,51, gefunden 4.692.688,65 (Differenz -130.803,86)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.14 2023: erwartet 15.847.749,00, gefunden 7.419.752,00 (Differenz -8.427.997,00)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.16 2023: erwartet 23.556.646,09, gefunden 14.997.845,23 (Differenz -8.558.800,86)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.17 2023: erwartet -9.614.914,80, gefunden -7.763.955,99 (Differenz 1.850.958,81)"
+   }
+  ]
+ },
+ {
+  "id": "2025-gesamt-finanz-ist2023",
+  "year": 2025,
+  "title": "Finanzrechnung 2023: Gesamtplan und Bereiche weichen ab",
+  "explanation": "Betrifft nur das vorläufige Rechnungsergebnis 2023 der Finanzrechnung (Ist), das der Haushalt 2025 abdruckt. Ein Teil der Differenz entspricht der Abweichung im Teilfinanzplan 05 (Sonderhaushalt delegierte Sozialhilfe). Zusätzlich weichen „Sonstige Einzahlungen“ (Zeile 7) und „Sonstige Auszahlungen“ (Zeile 15) des Gesamtfinanzplans von der Summe der Produktbereiche ab; die Ursache ist aus dem Dokument nicht erkennbar (denkbar sind Verrechnungen, die nur im Gesamtfinanzplan konsolidiert werden).",
+  "affects": [
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "gesamt",
+    "column": "2023"
+   }
+  ],
+  "failures": [
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 3 2023: erwartet 1.635.583,27, gefunden 1.813.199,43 (Differenz 177.616,16)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 4 2023: erwartet 16.591.324,18, gefunden 17.406.716,89 (Differenz 815.392,71)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 6 2023: erwartet 3.784.418,67, gefunden 9.499.251,85 (Differenz 5.714.833,18)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 7 2023: erwartet 5.413.851,20, gefunden 5.301.544,37 (Differenz -112.306,83)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 9 2023: erwartet 204.759.149,45, gefunden 211.354.684,67 (Differenz 6.595.535,22)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 12 2023: erwartet 55.162.807,63, gefunden 55.293.611,49 (Differenz 130.803,86)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 14 2023: erwartet 80.150.064,21, gefunden 88.578.061,21 (Differenz 8.427.997,00)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 15 2023: erwartet 32.530.748,12, gefunden 31.991.749,71 (Differenz -538.998,41)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 16 2023: erwartet 210.747.266,88, gefunden 218.767.069,33 (Differenz 8.019.802,45)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 17 2023: erwartet -5.988.117,43, gefunden -7.412.384,66 (Differenz -1.424.267,23)"
+   }
+  ]
+ },
+ {
+  "id": "2025-fortschreibung-ansatz2024",
+  "year": 2025,
+  "title": "Ansatz 2024 im Haushalt 2025 um 50 € anders",
+  "explanation": "Der Haushalt 2025 druckt den Ansatz 2024 für Produkt 05041 um 50 € niedriger ab als der beschlossene Haushalt 2024 (Sonstige ordentliche Aufwendungen); Produktbereich 05 und Gesamtplan übernehmen die Änderung. Diese Website verwendet für den Ansatz 2024 die Werte des beschlossenen Haushalts 2024.",
+  "affects": [
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "05041",
+    "column": "2024"
+   },
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "05",
+    "column": "2024"
+   },
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "gesamt",
+    "column": "2024"
+   }
+  ],
+  "failures": [
+   {
+    "check": "fortschreibung",
+    "text": "gesamt ergebnisplan Zeile 16 Ansatz 2024: Haushalt 2024 22.646.473,00, Haushalt 2025 22.646.423,00 (Differenz -50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "gesamt ergebnisplan Zeile 17 Ansatz 2024: Haushalt 2024 219.642.586,00, Haushalt 2025 219.642.536,00 (Differenz -50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "gesamt ergebnisplan Zeile 18 Ansatz 2024: Haushalt 2024 -13.888.908,00, Haushalt 2025 -13.888.858,00 (Differenz 50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "gesamt ergebnisplan Zeile 22 Ansatz 2024: Haushalt 2024 -5.239.217,00, Haushalt 2025 -5.239.167,00 (Differenz 50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "gesamt ergebnisplan Zeile 26 Ansatz 2024: Haushalt 2024 -5.239.217,00, Haushalt 2025 -5.239.167,00 (Differenz 50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "gesamt ergebnisplan Zeile 28 Ansatz 2024: Haushalt 2024 -3.887.433,00, Haushalt 2025 -3.887.383,00 (Differenz 50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "05 ergebnisplan Zeile 16 Ansatz 2024: Haushalt 2024 506.557,00, Haushalt 2025 506.507,00 (Differenz -50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "05 ergebnisplan Zeile 17 Ansatz 2024: Haushalt 2024 16.539.654,00, Haushalt 2025 16.539.604,00 (Differenz -50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "05 ergebnisplan Zeile 18 Ansatz 2024: Haushalt 2024 -7.720.496,00, Haushalt 2025 -7.720.446,00 (Differenz 50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "05 ergebnisplan Zeile 22 Ansatz 2024: Haushalt 2024 -7.720.496,00, Haushalt 2025 -7.720.446,00 (Differenz 50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "05 ergebnisplan Zeile 26 Ansatz 2024: Haushalt 2024 -7.720.496,00, Haushalt 2025 -7.720.446,00 (Differenz 50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "05 ergebnisplan Zeile 29 Ansatz 2024: Haushalt 2024 -7.981.930,00, Haushalt 2025 -7.981.880,00 (Differenz 50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "05 ergebnisplan Zeile 31 Ansatz 2024: Haushalt 2024 -7.871.715,00, Haushalt 2025 -7.871.665,00 (Differenz 50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "05041 ergebnisplan Zeile 16 Ansatz 2024: Haushalt 2024 396.063,00, Haushalt 2025 396.013,00 (Differenz -50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "05041 ergebnisplan Zeile 17 Ansatz 2024: Haushalt 2024 5.440.205,00, Haushalt 2025 5.440.155,00 (Differenz -50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "05041 ergebnisplan Zeile 18 Ansatz 2024: Haushalt 2024 -850.923,00, Haushalt 2025 -850.873,00 (Differenz 50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "05041 ergebnisplan Zeile 22 Ansatz 2024: Haushalt 2024 -850.923,00, Haushalt 2025 -850.873,00 (Differenz 50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "05041 ergebnisplan Zeile 26 Ansatz 2024: Haushalt 2024 -850.923,00, Haushalt 2025 -850.873,00 (Differenz 50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "05041 ergebnisplan Zeile 29 Ansatz 2024: Haushalt 2024 -985.738,00, Haushalt 2025 -985.688,00 (Differenz 50,00)"
+   },
+   {
+    "check": "fortschreibung",
+    "text": "05041 ergebnisplan Zeile 31 Ansatz 2024: Haushalt 2024 -952.432,00, Haushalt 2025 -952.382,00 (Differenz 50,00)"
+   }
+  ]
+ },
+ {
+  "id": "2025-verbindlichkeiten-liquiditaet",
+  "year": 2025,
+  "title": "Liquiditätskredite: Unterpositionen passen nicht zur Summe",
+  "explanation": "Bei den Liquiditätskrediten (Position 3) passen die Unterpositionen 3.1 und 3.2 in den ersten beiden Spalten nicht zur Summe. Die Unterpositionen der Spalte „31.12.2023“ ergeben zusammen genau den Stand vom 31.12.2022 aus dem Haushalt 2024 (31.877.930,92 €), die der Spalte „Beginn 2025“ genau die Summe der Spalte „31.12.2023“. Offenbar wurden die Unterpositionen beim Erstellen der Tabelle nicht fortgeschrieben. Diese Website verwendet die Summenzeile (51.901.410,18 € zum 31.12.2023); ob die Summenzeile selbst stimmt, lässt sich aus dem Haushalt allein nicht prüfen.",
+  "affects": [
+   {
+    "scope": "liabilities",
+    "column": "endeVorvorjahr"
+   },
+   {
+    "scope": "liabilities",
+    "column": "beginnHaushaltsjahr"
+   }
+  ],
+  "failures": [
+   {
+    "check": "verbindlichkeiten",
+    "text": "Verbindlichkeiten (S. 90) 31.12.2023 Position 3: erwartet 51.901.410,18, gefunden 31.877.930,92 (Differenz -20.023.479,26)"
+   },
+   {
+    "check": "verbindlichkeiten",
+    "text": "Verbindlichkeiten (S. 90) Beginn des Haushaltsjahres Position 3: erwartet 32.980.446,27, gefunden 51.901.410,18 (Differenz 18.920.963,91)"
+   }
+  ]
+ },
+ {
+  "id": "2024-pb05-finanz-ist2022",
+  "year": 2024,
+  "title": "Soziale Leistungen 2022: Teilplan und Produkte zahlen unterschiedlich",
+  "explanation": "Betrifft nur das vorläufige Rechnungsergebnis 2022 der Finanzrechnung (Ist), das der Haushalt 2024 abdruckt, nicht seine Planwerte. Der Haushaltsquerschnitt weist für Produktbereich 05 zusätzlich die Produktgruppe 0510 „Sonderhaushalt deligierte Sozialhilfe“ aus, für die es keine Produktseite gibt. Vermutlich enthält der Teilfinanzplan 05 deren Zahlungen, die Produktseiten und der Gesamtfinanzplan dagegen nicht. Dieselbe Abweichung tritt in jedem der geprüften Haushalte auf.",
+  "affects": [
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "05",
+    "column": "2022"
+   }
+  ],
+  "failures": [
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.3 2022: erwartet 1.061.605,31, gefunden 887.181,05 (Differenz -174.424,26)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.4 2022: erwartet 1.720.496,69, gefunden 938.182,58 (Differenz -782.314,11)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.6 2022: erwartet 8.439.517,79, gefunden 1.812.460,70 (Differenz -6.627.057,09)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.9 2022: erwartet 14.984.675,17, gefunden 7.400.879,71 (Differenz -7.583.795,46)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.12 2022: erwartet 4.178.530,97, gefunden 3.980.922,04 (Differenz -197.608,93)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.14 2022: erwartet 13.072.265,37, gefunden 5.583.189,68 (Differenz -7.489.075,69)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.16 2022: erwartet 19.721.015,66, gefunden 12.034.331,04 (Differenz -7.686.684,62)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 finanzplan Zeile lfd.17 2022: erwartet -4.736.340,49, gefunden -4.633.451,33 (Differenz 102.889,16)"
+   }
+  ]
+ },
+ {
+  "id": "2024-pb05-ergebnis-ist2022",
+  "year": 2024,
+  "title": "Soziale Leistungen 2022: Produkte ergeben nicht den Bereich",
+  "explanation": "Betrifft nur das vorläufige Rechnungsergebnis 2022 der Ergebnisrechnung (Ist), das der Haushalt 2024 abdruckt. Die Produktseiten des Produktbereichs 05 ergeben in den Zeilen 7 und 16 zusammen andere Werte als der Teilergebnisplan 05. Für 2022 verwendet diese Website ohnehin den Jahresabschluss.",
+  "affects": [
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "05",
+    "column": "2022"
+   }
+  ],
+  "failures": [
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 7 2022: erwartet 71.606,34, gefunden 67.102,67 (Differenz -4.503,67)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 10 2022: erwartet 7.544.457,49, gefunden 7.539.953,82 (Differenz -4.503,67)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 16 2022: erwartet 355.980,79, gefunden 341.801,28 (Differenz -14.179,51)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 17 2022: erwartet 12.932.855,85, gefunden 12.918.676,34 (Differenz -14.179,51)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 18 2022: erwartet -5.388.398,36, gefunden -5.378.722,52 (Differenz 9.675,84)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 22 2022: erwartet -5.388.398,36, gefunden -5.378.722,52 (Differenz 9.675,84)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 26 2022: erwartet -4.078.055,05, gefunden -4.068.379,21 (Differenz 9.675,84)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 29 2022: erwartet -4.265.940,58, gefunden -4.256.264,74 (Differenz 9.675,84)"
+   },
+   {
+    "check": "produkte-bereich",
+    "text": "05 ergebnisplan Zeile 31 2022: erwartet -4.265.940,58, gefunden -4.256.264,74 (Differenz 9.675,84)"
+   }
+  ]
+ },
+ {
+  "id": "2024-gesamt-ergebnis-ist2022",
+  "year": 2024,
+  "title": "Vorläufiges Ergebnis 2022 passt weder zu den Bereichen noch zum Abschluss",
+  "explanation": "Das im Haushalt 2024 abgedruckte vorläufige Rechnungsergebnis 2022 passt nicht zur Summe der Produktbereiche (Jahresergebnis um gut 3,0 Mio. € abweichend), und keiner der beiden Werte entspricht dem später festgestellten Jahresabschluss 2022 (ordentliche Erträge laut Jahresabschluss 175.734.183,62 €). Der Haushalt wurde offenbar vor Abschluss der Buchungen 2022 aufgestellt. Diese Website verwendet für 2022 den Jahresabschluss.",
+  "affects": [
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "gesamt",
+    "column": "2022"
+   }
+  ],
+  "failures": [
+   {
+    "check": "bereiche-gesamt",
+    "text": "Ergebnisplan Zeile 2 2022: erwartet 38.109.805,92, gefunden 38.118.295,44 (Differenz 8.489,52)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Ergebnisplan Zeile 4 2022: erwartet 17.387.117,39, gefunden 16.998.640,89 (Differenz -388.476,50)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Ergebnisplan Zeile 5 2022: erwartet 1.320.717,73, gefunden 1.114.094,49 (Differenz -206.623,24)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Ergebnisplan Zeile 7 2022: erwartet 12.121.157,70, gefunden 11.896.008,09 (Differenz -225.149,61)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Ergebnisplan Zeile 10 2022: erwartet 173.841.189,84, gefunden 173.029.430,01 (Differenz -811.759,83)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Ergebnisplan Zeile 13 2022: erwartet 42.379.435,47, gefunden 44.123.460,76 (Differenz 1.744.025,29)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Ergebnisplan Zeile 14 2022: erwartet 10.379.497,95, gefunden 10.461.790,86 (Differenz 82.292,91)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Ergebnisplan Zeile 16 2022: erwartet 21.232.099,94, gefunden 21.597.267,49 (Differenz 365.167,55)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Ergebnisplan Zeile 17 2022: erwartet 190.021.366,87, gefunden 192.212.852,62 (Differenz 2.191.485,75)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Ergebnisplan Zeile 18 2022: erwartet -16.180.177,03, gefunden -19.183.422,61 (Differenz -3.003.245,58)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Ergebnisplan Zeile 22 2022: erwartet -13.061.986,92, gefunden -16.065.232,50 (Differenz -3.003.245,58)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Ergebnisplan Zeile 26 2022: erwartet -3.606.394,86, gefunden -6.609.640,44 (Differenz -3.003.245,58)"
+   }
+  ]
+ },
+ {
+  "id": "2024-gesamt-finanz-ist2022",
+  "year": 2024,
+  "title": "Finanzrechnung 2022: Gesamtplan und Bereiche weichen ab",
+  "explanation": "Betrifft nur das vorläufige Rechnungsergebnis 2022 der Finanzrechnung (Ist), das der Haushalt 2024 abdruckt. Ein Teil der Differenz entspricht der Abweichung im Teilfinanzplan 05 (Sonderhaushalt delegierte Sozialhilfe). Zusätzlich weichen „Sonstige Einzahlungen“ (Zeile 7) und „Sonstige Auszahlungen“ (Zeile 15) des Gesamtfinanzplans von der Summe der Produktbereiche ab; die Ursache ist aus dem Dokument nicht erkennbar (denkbar sind Verrechnungen, die nur im Gesamtfinanzplan konsolidiert werden).",
+  "affects": [
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "gesamt",
+    "column": "2022"
+   }
+  ],
+  "failures": [
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 3 2022: erwartet 1.864.286,66, gefunden 2.038.710,92 (Differenz 174.424,26)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 4 2022: erwartet 13.345.708,54, gefunden 14.128.022,65 (Differenz 782.314,11)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 6 2022: erwartet 3.686.896,65, gefunden 10.313.953,74 (Differenz 6.627.057,09)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 7 2022: erwartet 7.206.090,56, gefunden 6.604.955,19 (Differenz -601.135,37)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 9 2022: erwartet 164.541.329,35, gefunden 171.523.989,44 (Differenz 6.982.660,09)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 12 2022: erwartet 35.427.691,68, gefunden 35.625.300,61 (Differenz 197.608,93)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 14 2022: erwartet 73.172.133,79, gefunden 80.661.209,48 (Differenz 7.489.075,69)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 15 2022: erwartet 14.849.357,83, gefunden 15.121.197,54 (Differenz 271.839,71)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 16 2022: erwartet 162.214.083,50, gefunden 170.172.607,83 (Differenz 7.958.524,33)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 17 2022: erwartet 2.327.245,85, gefunden 1.351.381,61 (Differenz -975.864,24)"
+   }
+  ]
+ },
+ {
+  "id": "2024-gesamt-finanz-planung-9000",
+  "year": 2024,
+  "title": "Planung 2025–2027: Gesamtfinanzplan 9.000 € neben den Bereichen",
+  "explanation": "Im Haushalt 2024 sind die „Sonstigen Auszahlungen“ (Zeile 15) des Gesamtfinanzplans für die Planjahre 2025 bis 2027 jeweils um 9.000 € niedriger als die Summe der Produktbereiche; der Vorbericht nennt den Saldo der Produktbereiche. Welcher Wert gemeint war, ist nicht erkennbar. Die Planwerte 2025–2027 aus dem Haushalt 2024 zeigt diese Website nur als „damals geplant“.",
+  "affects": [
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "gesamt",
+    "column": "2025",
+    "rows": [
+     "15",
+     "16",
+     "17"
+    ]
+   },
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "gesamt",
+    "column": "2026",
+    "rows": [
+     "15",
+     "16",
+     "17"
+    ]
+   },
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "gesamt",
+    "column": "2027",
+    "rows": [
+     "15",
+     "16",
+     "17"
+    ]
+   }
+  ],
+  "failures": [
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 15 2025: erwartet 31.821.510,00, gefunden 31.830.510,00 (Differenz 9.000,00)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 16 2025: erwartet 221.140.826,00, gefunden 221.149.826,00 (Differenz 9.000,00)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 17 2025: erwartet -24.733.438,00, gefunden -24.742.438,00 (Differenz -9.000,00)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 15 2026: erwartet 31.253.416,00, gefunden 31.262.416,00 (Differenz 9.000,00)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 16 2026: erwartet 224.530.681,00, gefunden 224.539.681,00 (Differenz 9.000,00)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 17 2026: erwartet -11.314.855,00, gefunden -11.323.855,00 (Differenz -9.000,00)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 15 2027: erwartet 31.037.099,00, gefunden 31.046.099,00 (Differenz 9.000,00)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 16 2027: erwartet 228.976.997,00, gefunden 228.985.997,00 (Differenz 9.000,00)"
+   },
+   {
+    "check": "bereiche-gesamt",
+    "text": "Finanzplan Zeile 17 2027: erwartet -14.919.415,00, gefunden -14.928.415,00 (Differenz -9.000,00)"
+   },
+   {
+    "check": "vorbericht",
+    "text": "Vorbericht 2025 (S. 26) Saldo lfd. Verwaltung: erwartet -24.733.438,00, gefunden -24.742.438,00 (Differenz -9.000,00)"
+   },
+   {
+    "check": "vorbericht",
+    "text": "Vorbericht 2026 (S. 27) Saldo lfd. Verwaltung: erwartet -11.314.855,00, gefunden -11.323.855,00 (Differenz -9.000,00)"
+   },
+   {
+    "check": "vorbericht",
+    "text": "Vorbericht 2027 (S. 27) Saldo lfd. Verwaltung: erwartet -14.919.415,00, gefunden -14.928.415,00 (Differenz -9.000,00)"
+   }
+  ]
+ }
+]

@@ -1,0 +1,68 @@
+/* Ein Haushaltsjahr: calendar paper, print black, one red. */
+:root {
+  --paper: #ffffff;
+  --ink: #15191e;
+  --ink-soft: #4a525d;
+  --rule: #d9dde3;
+  --red: #c8102e;
+  --link: #1f5fa8;
+  --flag-panel-bg: #f4f5f7;
+  --flag-panel-fg: #15191e;
+  --flag-focus: #1f5fa8;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Barlow', system-ui, sans-serif;
+  font-size: 112.5%;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+}
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* disclosure widgets of this page (not the flag notes): a visible plus/minus */
+details.disclose > summary {
+  list-style: none;
+  gap: 0.5rem;
+}
+details.disclose > summary::-webkit-details-marker {
+  display: none;
+}
+details.disclose > summary::before {
+  content: '+';
+  display: inline-grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 1.5px solid currentColor;
+  font-weight: 700;
+  line-height: 1;
+  flex: none;
+}
+details.disclose[open] > summary::before {
+  content: '–';
+}

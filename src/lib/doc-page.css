@@ -1,0 +1,78 @@
+/* the plain pages (Kleingedrucktes, Prüfprotokoll, Entwurfsauswahl): set for reading, nothing else */
+:root {
+  --paper: #f6f7f9;
+  --ink: #1c2430;
+  --ink-soft: #4a5563;
+  --link: #1f4fa3;
+  --rule: #d5dae1;
+  --flag-panel-bg: #fff;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  font-size: 112.5%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+}
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+}
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+.doc {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+.doc h1 {
+  font-size: 2.1rem;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+.doc h2 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+  margin: 2.5rem 0 0.6rem;
+}
+.doc h3 {
+  font-size: 1.1rem;
+  margin: 1.8rem 0 0.4rem;
+}
+.doc table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+  margin: 1rem 0;
+  display: block;
+  overflow-x: auto;
+}
+.doc th,
+.doc td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.45rem 0.6rem 0.45rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.doc .back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

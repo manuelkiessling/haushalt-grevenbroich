@@ -1,0 +1,651 @@
+/* Die Haushaltsstraße: dusk, not black; the street is the one bold element, everything else stays quiet. */
+:root {
+  --sky: #22304a;
+  --sky-deep: #1c2840;
+  --horizon: #34476a;
+  --text: #eef1f6;
+  --muted: #b9c2d0;
+  --link: #a9cdff;
+  --on: #f4b23e;
+  --off: #17202f;
+  --mono: 'Martian Mono Variable', ui-monospace, monospace;
+  --flag-panel-bg: #eef1f6;
+  --flag-panel-fg: #17202f;
+  --flag-focus: #f4b23e;
+  --source-fg: #b9c2d0;
+  --reading-link: #a9cdff;
+  --footer-link: #a9cdff;
+  --status-border: #b9c2d0;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--sky);
+  color: var(--text);
+  font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  font-size: 112.5%;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+main a,
+main p,
+main li {
+  overflow-wrap: break-word;
+}
+main a {
+  overflow-wrap: anywhere;
+}
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--on);
+  outline-offset: 2px;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--mono);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+h1 {
+  font-stretch: 75%;
+  font-size: clamp(2.4rem, 6.5vw, 4.2rem);
+  margin: 0 0 1.25rem;
+}
+h2 {
+  font-stretch: 75%;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  margin: 0 0 1rem;
+}
+h3 {
+  font-stretch: 87.5%;
+  font-size: 1.15rem;
+  margin: 2rem 0 0.5rem;
+}
+p {
+  margin: 0 0 1rem;
+}
+.small {
+  font-size: 0.92rem;
+}
+.muted {
+  color: var(--muted);
+}
+strong {
+  font-weight: 700;
+}
+q {
+  quotes: '„' '“';
+}
+blockquote {
+  margin: 1.25rem 0;
+  padding: 0 0 0 1rem;
+  border-left: 3px solid var(--on);
+}
+blockquote p {
+  margin: 0 0 0.4rem;
+}
+blockquote footer {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 20;
+  background: var(--off);
+  padding: 0.5rem 1rem;
+}
+.top {
+  position: relative;
+  z-index: 5;
+  padding: 0.6rem clamp(1.25rem, 4vw, 4rem);
+  font-size: 0.95rem;
+}
+.top a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ---------- scroll story ---------- */
+.scrolly {
+  position: relative;
+  --stage-h: 64svh;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: var(--stage-h);
+  background: var(--sky);
+  border-bottom: 1px solid var(--horizon);
+}
+.keyfig {
+  position: absolute;
+  top: 0.6rem;
+  left: 1rem;
+  right: 1rem;
+  pointer-events: none;
+}
+.keyfig :global(details),
+.keyfig details {
+  pointer-events: auto;
+}
+.keyfig .big {
+  font-family: var(--mono);
+  font-stretch: 75%;
+  font-weight: 600;
+  font-size: 2.3rem;
+  line-height: 1;
+  margin: 0;
+}
+.keyfig .big .res {
+  color: var(--text);
+  font-size: 0.8em;
+}
+.keyfig .cap {
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.keyfig .amount {
+  white-space: nowrap;
+}
+.stage .legend {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.4rem;
+  right: 0.5rem;
+}
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+  font-size: 0.76rem;
+  color: var(--text);
+  pointer-events: none;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(23, 32, 47, 0.82);
+  padding: 2px 6px 2px 4px;
+}
+.steps {
+  position: relative;
+  z-index: 1;
+  padding: 0 1.25rem;
+}
+.step {
+  position: relative;
+  min-height: 70svh;
+  padding: 1.75rem 0 3rem;
+  max-width: 27rem;
+}
+.step h1 {
+  font-size: 1.05rem;
+  font-stretch: 87.5%;
+  color: var(--muted);
+  margin: 0 0 0.6rem;
+}
+.step h2 {
+  font-size: clamp(1.6rem, 6vw, 2.3rem);
+}
+.step.first {
+  padding-top: 1.25rem;
+}
+.step:last-child {
+  min-height: 85svh;
+}
+.percap {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.percap b {
+  font-family: var(--mono);
+  font-stretch: 75%;
+  font-size: 1.35rem;
+  color: var(--text);
+}
+.action {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  color: var(--off);
+  background: var(--text);
+  border: 0;
+  cursor: pointer;
+  margin-bottom: 0.75rem;
+}
+.action:hover {
+  background: var(--on);
+}
+details.more {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+}
+details.more > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--link);
+}
+details.more[open] {
+  border-top: 1px solid var(--horizon);
+}
+.gauges {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0.5rem 0;
+}
+/* beat 4: a tall section; its content stays in view while the years go by */
+.step.travel {
+  min-height: calc(var(--years) * 38svh);
+  padding-top: 0;
+}
+.travel-inner {
+  position: sticky;
+  top: calc(var(--stage-h) + 0.5rem);
+  padding-top: 1rem;
+  background: var(--sky);
+}
+.yearnote {
+  min-height: 3em;
+  color: var(--muted);
+}
+.nowrap {
+  white-space: nowrap;
+}
+
+@media (min-width: 960px) {
+  .scrolly {
+    display: grid;
+    grid-template-columns: minmax(24rem, 31rem) 1fr;
+    --stage-h: 0px;
+  }
+  .stage {
+    grid-column: 2;
+    grid-row: 1;
+    height: 100svh;
+    border-bottom: 0;
+  }
+  .keyfig {
+    top: 1.5rem;
+    left: 2rem;
+  }
+  .keyfig .big {
+    font-size: 4rem;
+  }
+  .keyfig .cap {
+    font-size: 1rem;
+  }
+  .stage .legend {
+    left: 1rem;
+    bottom: 1rem;
+  }
+  .steps {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 0 2rem 0 clamp(1.25rem, 4vw, 4rem);
+  }
+  .step {
+    min-height: 100svh;
+    padding: 34svh 0 30svh;
+  }
+  .step.first {
+    padding-top: 22svh;
+  }
+  .step.travel {
+    padding-top: 0;
+  }
+  .travel-inner {
+    top: 12svh;
+    padding-top: 0;
+  }
+}
+
+/* ---------- income list ---------- */
+.income {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+.income li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.3rem 0.75rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--horizon);
+}
+.income svg,
+.income .explain {
+  grid-column: 1 / -1;
+}
+.income .explain {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: -0.2rem;
+}
+.income .label {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.income .val {
+  text-align: right;
+}
+
+/* ---------- tables ---------- */
+details.table {
+  margin: 1.25rem 0;
+}
+details.table > summary,
+.band details > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--link);
+}
+.tablewrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+table {
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  width: 100%;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.4rem 0.6rem 0.4rem 0;
+  border-bottom: 1px solid var(--horizon);
+}
+th {
+  color: var(--muted);
+  font-weight: 400;
+}
+.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+tr.sum td {
+  font-weight: 700;
+}
+
+/* ---------- bands after the story ---------- */
+.band {
+  border-top: 1px solid var(--horizon);
+  padding: 4rem 0 3rem;
+}
+.wrap {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 4rem);
+}
+.intro {
+  max-width: 40rem;
+}
+.foot {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+  border-top: 1px solid var(--horizon);
+}
+
+/* ---------- journey through time ---------- */
+.yearbar {
+  display: flex;
+  align-items: stretch;
+  gap: 0.4rem;
+  margin: 1.5rem 0 1rem;
+}
+.years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.years button,
+.yearbar .nav {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.6rem;
+  font-family: var(--mono);
+  font-stretch: 75%;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid #5d6672;
+  cursor: pointer;
+}
+.years button.on {
+  background: var(--on);
+  border-color: var(--on);
+  color: var(--off);
+  font-weight: 700;
+}
+.yearbar .nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.yearinfo {
+  max-width: 44rem;
+  min-height: 8rem;
+}
+.bigyear {
+  font-family: var(--mono);
+  font-stretch: 75%;
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1;
+  margin: 0 0 0.3rem;
+}
+.bigyear .status {
+  font-family: 'Atkinson Hyperlegible Next', sans-serif;
+  font-size: 0.9rem;
+  vertical-align: middle;
+  font-weight: 400;
+}
+.note {
+  border-left: 3px solid var(--muted);
+  padding-left: 0.8rem;
+  font-size: 0.95rem;
+}
+.timestreet {
+  margin: 1.5rem 0 2rem;
+  border-top: 1px solid var(--horizon);
+  border-bottom: 1px solid var(--horizon);
+}
+.ychart {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0.5rem;
+}
+.ychart li {
+  display: grid;
+  grid-template-columns: 4.2rem 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+}
+.ychart li.sel {
+  background: rgba(52, 71, 106, 0.55);
+}
+.ylabel {
+  font-family: var(--mono);
+  font-stretch: 75%;
+  font-size: 0.95rem;
+  min-height: 44px;
+  min-width: 44px;
+  text-align: left;
+  padding: 0 0.4rem;
+  color: var(--link);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.ylabel.plain {
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  text-decoration: none;
+  cursor: default;
+}
+.ybar {
+  display: flex;
+  height: 12px;
+  align-items: stretch;
+}
+.s {
+  display: block;
+  height: 100%;
+}
+.s.on,
+.sw.on {
+  background: var(--on);
+}
+.s.gma,
+.sw.gma {
+  box-shadow: inset 0 0 0 1.5px var(--on);
+}
+.s.res,
+.sw.res {
+  background: repeating-linear-gradient(90deg, #a9cdff 0 5px, #17202f 5px 7px);
+}
+.s.plus,
+.sw.plus {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px #a9cdff;
+  background-image: repeating-linear-gradient(135deg, transparent 0 3px, #a9cdff 3px 4px);
+}
+.yval {
+  text-align: right;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+.ychart li.break {
+  display: block;
+  min-height: 0;
+  border-top: 1px solid var(--muted);
+  margin: 0.3rem 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.ychart li.break span {
+  display: inline-block;
+  padding: 0.1rem 0;
+}
+.legend.inline {
+  position: static;
+  pointer-events: auto;
+  margin-bottom: 1rem;
+}
+.legend.inline li {
+  background: none;
+  padding: 0;
+  font-size: 0.85rem;
+}
+.sw {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+}
+
+/* ---------- houses ---------- */
+.houselist {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--horizon);
+}
+.houselist li {
+  border-bottom: 1px solid var(--horizon);
+}
+.houselist button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.9rem 1rem 1rem 0;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.houselist button:hover .hname {
+  color: var(--on);
+}
+.hname {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--horizon);
+  text-underline-offset: 0.2em;
+}
+.hmeta {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.flags {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  max-width: 48rem;
+}
+.flags li {
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--horizon);
+}
+.ftitle {
+  margin-right: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (min-width: 960px) {
+  .top {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}
