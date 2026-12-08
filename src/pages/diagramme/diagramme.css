@@ -188,9 +188,12 @@ a.source.compact::after {
     grid-template-columns: minmax(17rem, 1fr) minmax(0, 2.1fr);
     align-items: start;
   }
+  /* sticky makes the copy column a stacking context: lift it above the chart beside it, so a flag sheet or popover
+     opened in it is never painted over by the chart (they do not overlap otherwise) */
   .stage > .copy {
     position: sticky;
     top: 1.5rem;
+    z-index: 3;
   }
 }
 .chart {

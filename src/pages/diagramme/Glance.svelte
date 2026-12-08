@@ -51,8 +51,7 @@
         {#if deficit}{g.year} decken die Erträge die Aufwendungen nicht{:else}{g.year} decken die Erträge die Aufwendungen{/if}
       </h2>
       <p class="lede">
-        So plant die Verwaltung im <Term term="Entwurf">Der Entwurf ist der Vorschlag der Verwaltung. Der Rat berät ihn und kann ihn noch ändern.</Term>.
-        Rot ist {deficit ? 'der Fehlbetrag' : 'der Überschuss'}.
+        So plant die Verwaltung im <Term term="Entwurf">Der Entwurf ist der Vorschlag der Verwaltung. Der Rat berät ihn und kann ihn noch ändern.</Term>, rot ist {deficit ? 'der Fehlbetrag' : 'der Überschuss'}.
       </p>
       <Seg label="Einheit" options={[{ id: 'total', label: 'Insgesamt' }, { id: 'head', label: 'Pro Kopf' }]} bind:value={unit} />
     </div>
@@ -66,7 +65,7 @@
 
       <div class="bars">
         <div class="lbl">
-          <span><Term term="Aufwendungen">Alles, was die Stadt in einem Jahr verbraucht: Personal, Sachkosten, Zuschüsse, Umlagen, auch der Wertverlust ihrer Gebäude. Laut Ergebnisplan.</Term></span>
+          <span><Term term="Aufwendungen">Alles, was die Stadt in einem Jahr verbraucht: Personal, Sachkosten, Zuschüsse, Umlagen, auch der Wertverlust ihrer Gebäude, so wie der Ergebnisplan sie aufführt.</Term></span>
           <strong>{fmt(g.aufwendungen.v)}</strong><SourceLink src={g.aufwendungen.src} form="page" />
         </div>
         <div class="bar" aria-hidden="true">
@@ -89,7 +88,7 @@
       <div class="foot">
         <StatusKey used={[g.aufwendungen.src.s]} />
         <p class="gma">
-          Nach <Term term="globalem Minderaufwand">Eine erlaubte Annahme: Im Lauf des Jahres wird nicht alles ausgegeben, was eingeplant ist. Keine konkrete Einsparung.</Term>:
+          Nach <Term term="globalem Minderaufwand">Die erlaubte Annahme, dass im Lauf des Jahres nicht alles ausgegeben wird, was eingeplant ist. Eine konkrete Einsparung steht nicht dahinter.</Term>:
           <Amount value={g.nachGMA} format={(c) => fmt(Math.abs(c))} />{deficit ? ' Fehlbetrag' : ''}
           <SourceLink src={g.nachGMA.src} form="page" />
         </p>

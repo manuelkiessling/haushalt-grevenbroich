@@ -199,7 +199,7 @@
 
 <a class="skip" href="#haeuser">Zu den Häusern springen</a>
 <header class="top">
-  <a href="../">Alle Entwürfe</a>
+  <a href="../">Zurück zu den Diagrammen</a>
 </header>
 
 <main>
@@ -255,8 +255,8 @@
         <h1>Die Haushalts&shy;straße</h1>
         <h2>{YEAR} sind {darkNow} Fenster nicht gedeckt</h2>
         <p>
-          Jedes Fenster ist {mio(UNIT, 0)} <Term word="Aufwendungen">Der Werteverbrauch eines Jahres: Personal, Sach- und Dienstleistungen, Transfers wie Sozialleistungen und Umlagen, dazu der Wertverlust von Gebäuden und Anlagen. Mehr im <a href="../kleingedrucktes/">Kleingedruckten</a>.</Term>.
-          Hell: von <Term word="Erträgen">Was der Stadt in einem Jahr zusteht: Steuern, Zuwendungen, Gebühren und anderes. Sie stehen links als Säule, im selben Maß.</Term> gedeckt. Dunkel: nicht gedeckt.
+          Jedes Fenster steht für {mio(UNIT, 0)} <Term word="Aufwendungen">Der Werteverbrauch eines Jahres: Personal, Sach- und Dienstleistungen, Transfers wie Sozialleistungen und Umlagen, dazu der Wertverlust von Gebäuden und Anlagen. Mehr im <a href="../kleingedrucktes/">Kleingedruckten</a>.</Term>.
+          Helle Fenster sind von <Term word="Erträgen">Was der Stadt in einem Jahr zusteht: Steuern, Zuwendungen, Gebühren und anderes. Sie stehen links als Säule, im selben Maß.</Term> gedeckt, dunkle nicht.
         </p>
         <p class="percap"><b>{euro(perHead(now.aufw.v))}</b> pro Kopf, davon <b>{euro(perHead(-now.ergebnis.v))}</b> ungedeckt</p>
         <details class="more">
@@ -268,7 +268,7 @@
           </p>
           <p>
             Das Bild zeigt nur Größenverhältnisse: Erträge sind nicht für bestimmte Aufgaben reserviert. Welche Fenster dunkel bleiben, sagt der Haushalt deshalb nicht; wir
-            verteilen sie nach einem festen Zufallsmuster. {YEAR} ist ein Entwurf: am 3. Dezember 2026 eingebracht, noch nicht beschlossen.
+            verteilen sie nach einem festen Zufallsmuster. Der Haushalt {YEAR} ist ein Entwurf, eingebracht am 3. Dezember 2026 und noch nicht beschlossen.
           </p>
           <details class="table">
             <summary>Als Tabelle: alle Häuser {YEAR}</summary>
@@ -288,7 +288,7 @@
               </table>
             </div>
             <p class="small">
-              Gerundet auf ganze Fenster nach dem Verfahren der größten Reste: Die Häuser ergeben genau die Fenster der Straße. Aufwendungen je Bereich vor internen Verrechnungen.
+              Gerundet auf ganze Fenster nach dem Verfahren der größten Reste, damit die Häuser zusammen genau die Fenster der Straße ergeben. Aufwendungen je Bereich vor internen Verrechnungen.
             </p>
           </details>
           <ReadingList topic="haushalt-2027" heading="Weiterlesen" />
@@ -366,7 +366,7 @@
           <h2>Seit {deficitSince} reichen die Erträge nicht mehr</h2>
           <Scissors selected={ty} onselect={pickYear} />
           <p>
-            Von {first} bis {YEAR} wuchsen die Aufwendungen um <b>{percent(growA, 0)}</b>, die Erträge nur um <b>{percent(growE, 0)}</b>.{#if years[SALE_YEAR]?.nachGMA.v > 0}{' '}{SALE_YEAR} rettet nur ein Grundstücksverkauf.{/if}
+            Von {first} bis {YEAR} wuchsen die Aufwendungen um <b>{percent(growA, 0)}</b>, die Erträge nur um <b>{percent(growE, 0)}</b>.{#if years[SALE_YEAR]?.nachGMA.v > 0}{' '}{SALE_YEAR} trägt ein geplanter Grundstücksverkauf das Ergebnis.{/if}
           </p>
           <p class="yearnote small">
             {#if ty === SALE_YEAR}Fast ausgeglichen nur dank Grundstücksverkauf fürs Rechenzentrum <FlagNote flags={[saleFlag]} compact />
@@ -377,7 +377,7 @@
             <summary>Mehr dazu</summary>
             <p>
               Scrollen Sie langsam: Die Straße zeigt nacheinander die Jahre {HOUSE_YEARS[0]} bis {HOUSE_YEARS.at(-1)}. Häuser und die Säule der Erträge wachsen und schrumpfen. Für
-              {first} bis {HOUSE_YEARS[0] - 1} gibt es nur die ganze Stadt.
+              {first} bis {HOUSE_YEARS[0] - 1} gibt es nur Zahlen für die ganze Stadt.
             </p>
             <p>
               Ab {STRUCTURE_BREAK} stehen Personal und Kosten der Stadtbetriebe direkt im Haushalt; manche Häuser springen deshalb, ohne dass sich die Aufgaben ändern.
@@ -463,7 +463,7 @@
           caption="erlaubt ab {maxKey}, bisher {qMaxBefore.values[beforeKey].printed} (Striche). Zeiger: Stand am Jahresende"
         />
         <p>
-          <Term word="Liquiditätskredite">Kurzfristige Kredite für laufende Rechnungen, wenn die Kasse leer ist; nicht für Bauten.</Term> sind der Dispo der Stadt. {maxKey} soll die
+          <Term word="Liquiditätskredite">Kurzfristige Kredite für laufende Rechnungen, wenn gerade nicht genug Geld auf dem Konto ist. Für Bauten sind sie nicht gedacht.</Term> sind der Dispo der Stadt. {maxKey} soll die
           Grenze steigen. <SourceLink src={qMax.ref} form="short" />
         </p>
         <details class="more">
@@ -482,9 +482,9 @@
       <section class="step" use:step={6}>
         <h2>Gerüste zeigen die Investitionen {YEAR}</h2>
         <p>
-          Ein Gerüstfeld ist {mio(UNIT, 0)} geplante Auszahlung, etwa für Bauten oder Grundstücke. Investitionen sind keine Aufwendungen. Größter Posten: {biggestMeasure.name}, <Amount value={measureValue(biggestMeasure)} />. <Amount
+          Ein Gerüstfeld steht für {mio(UNIT, 0)} geplante Auszahlungen, etwa für Bauten oder Grundstücke; Investitionen zählen nicht zu den Aufwendungen. Größter Posten: {biggestMeasure.name}, <Amount value={measureValue(biggestMeasure)} />. <Amount
             value={{ v: Object.values(qInvestKredit.values)[0].cents, year: YEAR, src: { ...qInvestKredit.ref, s: now.status }, flags: [] }}
-          /> sollen Kredite bringen.
+          /> sollen aus Krediten kommen.
         </p>
         <details class="more">
           <summary>Mehr dazu</summary>

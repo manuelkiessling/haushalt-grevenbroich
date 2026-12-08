@@ -44,8 +44,8 @@
   <More label="Mehr zum Eigenkapital">
     <p>
       Defizite werden am Jahresende mit dem Eigenkapital verrechnet. Es ist kein Guthaben, sondern steckt vor allem in Straßen, Schulen und
-      Grundstücken. Deshalb rechnen wir es nicht in Kalendertage um. Entscheidend ist eine Schwelle: Wird zu viel davon verbraucht, braucht die Stadt
-      ein Haushaltssicherungskonzept.
+      Grundstücken. Deshalb rechnen wir es nicht in Kalendertage um. Überschreitet der Verbrauch eine bestimmte Schwelle,
+      braucht die Stadt ein Haushaltssicherungskonzept.
       {#if withCarry !== null}
         Für {last.p.year} plant die Verwaltung einen Verlustvortrag (schraffiert); ohne ihn wären es {mio(withCarry)}.
       {/if}

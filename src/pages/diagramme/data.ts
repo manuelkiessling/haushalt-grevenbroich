@@ -18,6 +18,9 @@ import {
   measuresOf,
   plannedThen,
   taxRates,
+  taxes,
+  taxYears,
+  keyAllocation,
   quote,
   flagObjects,
   FINANCE_AREA,
@@ -184,25 +187,238 @@ export function areaHistory(id: string) {
 
 /* ---------- Takt 3: woher es kommt ---------- */
 
-const INCOME_KINDS: Array<{ rows: string[]; label: string; help: string }> = [
-  { rows: ['1'], label: 'Steuern', help: 'Vor allem Gewerbesteuer, Grundsteuer und der Anteil der Stadt an der Einkommen- und Umsatzsteuer.' },
-  { rows: ['2'], label: 'Zuwendungen', help: 'Geld von Land und Bund: vor allem die Schlüsselzuweisungen des Landes, dazu Zuschüsse für bestimmte Aufgaben.' },
-  { rows: ['4', '5'], label: 'Gebühren und Entgelte', help: 'Was Bürgerinnen, Bürger und Firmen für Leistungen der Stadt bezahlen: Müllabfuhr, Kita-Beiträge, Eintritte, Mieten.' },
-  { rows: ['7'], label: 'Sonstige Erträge', help: 'Zum Beispiel Konzessionsabgaben, Bußgelder und Erträge aus Grundstücksverkäufen.' },
-  { rows: ['6'], label: 'Kostenerstattungen', help: 'Andere erstatten der Stadt Kosten, die sie für sie übernimmt.' },
-  { rows: ['19'], label: 'Finanzerträge', help: 'Zinsen und Gewinnausschüttungen, etwa von städtischen Beteiligungen.' },
-  { rows: ['3', '8', '9', '23'], label: 'Übrige', help: 'Sonstige Transfererträge, aktivierte Eigenleistungen, Bestandsveränderungen und außerordentliche Erträge.' },
-];
+/*
+ * The flow of Takt 3: who pays the city, as each budget PLANNED it for its own year (Ansatz). The tax table and the
+ * Schlüsselzuweisungen exist only as Ansatz, so everything they are set against is an Ansatz too: for the draft year
+ * the Gesamtergebnisplan of the draft, for earlier years the plan of that year's own budget (plannedThen) – never an Ist.
+ */
+export type Cat = 'gap' | 'steuern' | 'zuwendungen' | 'gebuehren' | 'uebrige';
+export const CAT_LABEL: Record<Cat, string> = {
+  gap: 'Fehlbetrag',
+  steuern: 'Steuern',
+  zuwendungen: 'Zuwendungen',
+  gebuehren: 'Gebühren',
+  uebrige: 'Übrige',
+};
+export type Pic = 'gap' | 'factory' | 'payslip' | 'house' | 'trolley' | 'dog' | 'land' | 'grant' | 'ticket' | 'coins';
+export interface FlowPart {
+  label: string;
+  cat: Cat;
+  value: Value;
+}
+export interface FlowSource {
+  id: string;
+  /** who pays (or: where it comes from) */
+  payer: string;
+  /** what it is called in the budget */
+  what: string;
+  pic: Pic;
+  /** how it is raised in general – not who bears it in the end */
+  who: string;
+  /** the streams; one per category it lands in */
+  parts: FlowPart[];
+  /** the pieces it is made of, for the detail */
+  items: Array<{ label: string; value: Value }>;
+  value: Value;
+  /** which Hebesatz belongs to it */
+  rate?: 'grundsteuerB' | 'gewerbesteuer';
+  /** rows of the Ergebnisplan to split by area (only for the draft year, where the areas carry the same Ansatz) */
+  byArea?: string[];
+}
+export interface FlowYear {
+  year: number;
+  status: Status;
+  ertraege: Value;
+  aufwendungen: Value;
+  /** Aufwendungen minus Erträge; null when the plan has no gap */
+  gap: Value | null;
+  sources: FlowSource[];
+  cats: Array<{ id: Cat; value: Value }>;
+}
 
-export function incomeSlices(year = YEAR): Slice[] {
-  return INCOME_KINDS.map((k) => ({
-    id: `ein-${k.rows.join('-')}`,
-    label: k.label,
-    short: k.label,
-    value: must(sumRows('gesamt', k.rows, year), k.label),
-    drill: false,
-    help: k.help,
-  }));
+const SMALL_TAXES = ['vergnuegungTanz', 'vergnuegungSpiel', 'wettbuero', 'hundesteuer', 'zweitwohnung'];
+
+const combine = (vals: Value[], src = vals[0].src): Value => ({
+  v: vals.reduce((t, x) => t + x.v, 0),
+  year: vals[0].year,
+  src,
+  flags: uniqFlags(...vals.map((x) => x.flags)),
+});
+
+/** Ansatz of rows of the Gesamtergebnisplan as the budget of `year` planned them */
+function ansatz(year: number, rows: string[]): Value {
+  if (year === YEAR) return must(sumRows('gesamt', rows, year), `Zeilen ${rows.join(',')} ${year}`);
+  const p = must(plannedThen(year), `Plan ${year}`);
+  const s = must(taxes(year), `Steuern ${year}`).src.s;
+  return { v: rows.reduce((t, r) => t + (p.e[r]?.[year] ?? 0), 0), year, src: { ...p.ref, s }, flags: [] };
+}
+
+const ROW_LABEL: Record<string, string> = {
+  '3': 'Sonstige Transfererträge',
+  '4': 'Öffentlich-rechtliche Leistungsentgelte (Gebühren)',
+  '5': 'Privatrechtliche Leistungsentgelte',
+  '6': 'Kostenerstattungen und Kostenumlagen',
+  '7': 'Sonstige ordentliche Erträge',
+  '8': 'Aktivierte Eigenleistungen',
+  '9': 'Bestandsveränderungen',
+  '19': 'Finanzerträge',
+  '23': 'Außerordentliche Erträge',
+};
+const rowItems = (year: number, rows: string[]) => rows.map((r) => ({ label: ROW_LABEL[r], value: ansatz(year, [r]) }));
+
+export const flowYears = () => taxYears().filter((y) => !!keyAllocation(y) && !!plannedThen(y));
+
+export function flow(year: number): FlowYear {
+  const t = must(taxes(year), `Steuern ${year}`);
+  const tax = (key: string) => must(t.items.find((i) => i.key === key), `${key} ${year}`);
+  const ka = must(keyAllocation(year), `Schlüsselzuweisungen ${year}`);
+  const grants = ansatz(year, ['2']);
+  const kompensation = tax('kompensation');
+  const zweck: Value = { v: grants.v - ka.v, year, src: grants.src, flags: uniqFlags(grants.flags, ka.flags) };
+  const ertraege = ansatz(year, ['10', '19', '23']);
+  const aufwendungen = ansatz(year, ['17', '20', '24']);
+  const restRows = ['6', '7', '19', '3', '8', '9', '23'];
+  const fees = ansatz(year, ['4', '5']);
+  const rest = ansatz(year, restRows);
+
+  const one = (label: string, cat: Cat, value: Value): FlowPart[] => [{ label, cat, value }];
+  const small = SMALL_TAXES.map(tax);
+  const grund = [tax('grundsteuerA'), tax('grundsteuerB')];
+
+  const sources: FlowSource[] = [
+    {
+      id: 'gewerbe',
+      payer: 'Unternehmen',
+      what: 'Gewerbesteuer',
+      pic: 'factory',
+      who: 'Gewerbebetriebe in Grevenbroich zahlen sie auf ihren Gewerbeertrag, vereinfacht: auf ihren Gewinn. Wie hoch sie ist, hängt vom Hebesatz ab, den der Rat beschließt.',
+      parts: one('Gewerbesteuer', 'steuern', tax('gewerbesteuer').value),
+      items: [{ label: 'Gewerbesteuer', value: tax('gewerbesteuer').value }],
+      value: tax('gewerbesteuer').value,
+      rate: 'gewerbesteuer',
+    },
+    {
+      id: 'est',
+      payer: 'Lohn, Einkommen',
+      what: 'Anteil Einkommensteuer',
+      pic: 'payslip',
+      who: 'Von der Lohn- und Einkommensteuer, die Menschen in Grevenbroich zahlen, bekommen die Gemeinden einen gesetzlich festgelegten Anteil. Die Stadt legt den Satz nicht selbst fest.',
+      parts: one('Anteil Einkommensteuer', 'steuern', tax('einkommensteuer').value),
+      items: [{ label: tax('einkommensteuer').label, value: tax('einkommensteuer').value }],
+      value: tax('einkommensteuer').value,
+    },
+    {
+      id: 'grund',
+      payer: 'Grundbesitz',
+      what: 'Grundsteuer',
+      pic: 'house',
+      who: 'Eigentümerinnen und Eigentümer von Grundstücken zahlen sie: Grundsteuer A für Land- und Forstwirtschaft, Grundsteuer B für alle anderen Grundstücke. Wer sie am Ende trägt, etwa über Nebenkosten, zeigt der Haushalt nicht.',
+      parts: one('Grundsteuer', 'steuern', combine(grund.map((g) => g.value))),
+      items: grund.map((g) => ({ label: g.label, value: g.value })),
+      value: combine(grund.map((g) => g.value)),
+      rate: 'grundsteuerB',
+    },
+    {
+      id: 'ust',
+      payer: 'Einkäufe',
+      what: 'Anteil Umsatzsteuer',
+      pic: 'trolley',
+      who: 'Umsatzsteuer fällt beim Kaufen von Waren und Dienstleistungen an. Einen Teil davon bekommen die Gemeinden, nach einem gesetzlichen Schlüssel verteilt.',
+      parts: one('Anteil Umsatzsteuer', 'steuern', tax('umsatzsteuer').value),
+      items: [{ label: tax('umsatzsteuer').label, value: tax('umsatzsteuer').value }],
+      value: tax('umsatzsteuer').value,
+    },
+    {
+      id: 'klein',
+      payer: 'Hunde und mehr',
+      what: 'Kleine Steuern',
+      pic: 'dog',
+      who: 'Steuern, die die Stadt selbst erhebt: Hundesteuer, Vergnügungssteuer, Wettbürosteuer und Zweitwohnungssteuer.',
+      parts: one('Kleine Steuern', 'steuern', combine(small.map((x) => x.value))),
+      items: small.map((x) => ({ label: x.label, value: x.value })),
+      value: combine(small.map((x) => x.value)),
+    },
+    {
+      id: 'land',
+      payer: 'Land NRW',
+      what: 'Zuweisungen, Ausgleich',
+      pic: 'land',
+      who: 'Das Land verteilt nach dem Gemeindefinanzierungsgesetz jedes Jahr Geld an die Gemeinden. Die Schlüsselzuweisungen darf die Stadt frei verwenden. Die Kompensationsleistungen zählen im Haushalt zu den Steuern.',
+      parts: [
+        { label: 'Kompensationsleistungen', cat: 'steuern', value: kompensation.value },
+        { label: 'Schlüsselzuweisungen', cat: 'zuwendungen', value: ka },
+      ],
+      items: [
+        { label: 'Schlüsselzuweisungen', value: ka },
+        { label: kompensation.label, value: kompensation.value },
+      ],
+      value: combine([kompensation.value, ka]),
+    },
+    {
+      id: 'zweck',
+      payer: 'Land und Bund',
+      what: 'Zuschüsse für Aufgaben',
+      pic: 'grant',
+      who: 'Zuwendungen, die an eine bestimmte Aufgabe gebunden sind, vor allem für Kitas. Gezeigt sind alle Zuwendungen ohne die Schlüsselzuweisungen.',
+      parts: one('Zuschüsse für Aufgaben', 'zuwendungen', zweck),
+      items: [
+        { label: 'Zuwendungen insgesamt', value: grants },
+        { label: 'davon Schlüsselzuweisungen (abgezogen)', value: ka },
+      ],
+      value: zweck,
+      byArea: ['2'],
+    },
+    {
+      id: 'gebuehren',
+      payer: 'Nutzende',
+      what: 'Gebühren und Entgelte',
+      pic: 'ticket',
+      who: 'Wer eine Leistung der Stadt nutzt, bezahlt dafür: etwa Müllabfuhr und Straßenreinigung, Elternbeiträge, Eintritte oder Mieten.',
+      parts: one('Gebühren und Entgelte', 'gebuehren', fees),
+      items: rowItems(year, ['4', '5']),
+      value: fees,
+      byArea: ['4', '5'],
+    },
+    {
+      id: 'rest',
+      payer: 'Andere',
+      what: 'Erstattungen und Übriges',
+      pic: 'coins',
+      who: 'Andere Stellen erstatten der Stadt Kosten. Dazu kommen Konzessionsabgaben, Zinsen und Gewinnausschüttungen, Bußgelder und Weiteres.',
+      parts: one('Erstattungen und Übriges', 'uebrige', rest),
+      items: rowItems(year, restRows).filter((i) => i.value.v !== 0),
+      value: rest,
+    },
+  ];
+
+  const sum = sources.reduce((s, x) => s + x.value.v, 0);
+  if (sum !== ertraege.v) throw new Error(`Quellen ${year} ergeben ${sum}, Erträge sind ${ertraege.v}`);
+  const taxSum = sources.flatMap((x) => x.parts).filter((p) => p.cat === 'steuern').reduce((s, p) => s + p.value.v, 0);
+  if (taxSum !== ansatz(year, ['1']).v) throw new Error(`Steuern ${year} passen nicht`);
+
+  const d = aufwendungen.v - ertraege.v;
+  const gap: Value | null = d > 0 ? { v: d, year, src: ertraege.src, flags: uniqFlags(ertraege.flags, aufwendungen.flags) } : null;
+  const order: Cat[] = ['steuern', 'zuwendungen', 'gebuehren', 'uebrige'];
+  const cats = order.map((id) => {
+    const ps = sources.flatMap((x) => x.parts).filter((p) => p.cat === id);
+    return { id, value: combine(ps.map((p) => p.value), ps[0].value.src) };
+  });
+  return { year, status: t.src.s, ertraege, aufwendungen, gap, sources, cats };
+}
+
+/** a row of the draft year split by area, largest first (Zuwendungen without the Schlüsselzuweisungen of the finance area) */
+export function sourceByArea(src: FlowSource, year = YEAR) {
+  if (!src.byArea || year !== YEAR) return [];
+  const ka = src.id === 'zweck' ? must(keyAllocation(year), 'Schlüsselzuweisungen') : null;
+  return areas()
+    .map((a) => {
+      const v = sumRows(a.id, src.byArea!, year);
+      if (!v) return null;
+      const less = ka && a.id === FINANCE_AREA ? ka.v : 0;
+      return { id: a.id, label: AREA_SHORT[a.id] ?? cleanName(a.name), value: { ...v, v: v.v - less } as Value };
+    })
+    .filter((x): x is { id: string; label: string; value: Value } => !!x && x.value.v > 0)
+    .sort((a, b) => b.value.v - a.value.v);
 }
 
 export const rates = () => taxRates();
@@ -277,5 +493,5 @@ export const allMeasures = (): Measure[] => measuresOf();
 export const out = (m: Measure, y = YEAR) => m.out[y] ?? 0;
 export const inn = (m: Measure, y = YEAR) => m.in[y] ?? 0;
 
-export { quote, population, sumRows, value, site };
+export { quote, population, sumRows, value, site, products };
 export type { Value, Flag, Status, Ref, Measure };

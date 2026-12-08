@@ -20,7 +20,7 @@ Dieses Projekt ist ein privates, nicht kommerzielles Angebot. Es ist **kein Ange
 
 Alle Beträge stammen aus öffentlich zugänglichen Dokumenten der Stadt Grevenbroich und aus dem Open-Data-Portal des Rhein-Kreises Neuss. Ein Programm hat sie ausgelesen und automatisch gegeneinander geprüft. Wie das geschieht und wo die Grenzen dieser Prüfung liegen, steht im [Kleingedruckten](../kleingedrucktes/), das Ergebnis im [Prüfprotokoll](../pruefprotokoll/).
 
-Trotz aller Sorgfalt kann ich nicht garantieren, dass jede Zahl richtig, vollständig und aktuell ist. Verbindlich sind allein die Originaldokumente der Stadt Grevenbroich. Zu jeder Zahl ist die jeweilige Seite verlinkt. Wer einen Fehler findet, schreibt mir bitte. Ich korrigiere ihn und vermerke die Korrektur.
+Trotz aller Sorgfalt kann ich nicht garantieren, dass jede Zahl richtig, vollständig und aktuell ist. Verbindlich sind allein die Originaldokumente der Stadt Grevenbroich. Zu jeder Zahl ist die jeweilige Seite verlinkt. Wer einen Fehler findet, schreibt mir bitte; ich korrigiere ihn.
 
 Die Darstellung bewertet den Haushalt nicht und gibt keine politische Empfehlung.
 
@@ -42,7 +42,7 @@ Diese Website erhebt selbst keine personenbezogenen Daten:
 - **Keine Dritten:** Sie bindet keine Inhalte Dritter ein. Schriften, Grafiken und Daten kommen ausschließlich von diesem Server. Es gibt keine Statistik- oder Analysedienste, keine Werbung, keine Social-Media-Elemente, keine Kommentare und keine Formulare.
 - **Durch den Browser erzwungen:** Jede Seite enthält eine Sicherheitsrichtlinie (Content-Security-Policy). Sie verbietet Ihrem Browser, für diese Website Verbindungen zu anderen Servern aufzubauen.
 
-Einzig der Webserver verarbeitet beim Abruf technisch notwendige Daten. Das wird unten erklärt.
+Nur der Webserver verarbeitet beim Abruf technisch notwendige Daten, wie unten beschrieben.
 
 ### Verantwortlicher
 

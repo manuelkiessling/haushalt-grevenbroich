@@ -119,6 +119,7 @@ export default defineConfig({
         diagramme: page('diagramme/index.html'),
         jahr: page('jahr/index.html'),
         kleingedrucktes: page('kleingedrucktes/index.html'),
+        makingOf: page('making-of/index.html'),
         pruefprotokoll: page('pruefprotokoll/index.html'),
         impressum: page('impressum/index.html'),
       },

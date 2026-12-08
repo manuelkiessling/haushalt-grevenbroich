@@ -64,8 +64,7 @@
   const flagsOf = (m: Measure) => flagObjects(m.flags);
   const bar = linear(total, 100);
   const isSchool = (m: Measure | null) => !!m && m.reading.includes('gesamtschule');
-  const q1 = quote('gesamtschule-ursprungsplanung');
-  const q2 = quote('gesamtschule-haushalt-2024');
+  import SpotSchule from './SpotSchule.svelte';
 </script>
 
 <section class="beat build" id="takt-6" aria-labelledby="t6">
@@ -73,7 +72,7 @@
     <div class="copy">
       <h2 id="t6">{YEAR} will die Stadt {mio(total, 0).replace(/ /g, '\u00a0')} investieren</h2>
       <p class="lede">
-        Am meisten für: {top.name}. <Term term="Investitionen">Geld für Dinge, die lange halten: Gebäude, Straßen, Fahrzeuge. Sie stehen im Finanzplan, nicht in den Aufwendungen. Dort erscheint nur ihr jährlicher Wertverlust.</Term> stehen nicht in den Aufwendungen.
+        Der größte Posten ist „{top.name}“. <Term term="Investitionen">Geld für Dinge, die lange halten, etwa Gebäude, Straßen und Fahrzeuge. In den Aufwendungen erscheint davon nur der jährliche Wertverlust.</Term> stehen im Finanzplan und zählen nicht zu den Aufwendungen.
       </p>
       <div class="credit" aria-label="Investitionen und Kredite">
         <div class="cr-row">
@@ -117,22 +116,22 @@
           {@const m = picked.m}
           <p class="d-name">{m.name}</p>
           <p class="d-num"><span class="num">{mio(out(m))}</span> in {YEAR} <SourceLink src={m.ref} form="short" /> {#if m.flags.length}<FlagNote flags={flagsOf(m)} compact />{/if}</p>
-          <dl class="d-years">
-            {#each laterYears as y (y)}
-              <div><dt>{y}</dt><dd>{out(m, y) ? amount(out(m, y)) : '–'}</dd></div>
-            {/each}
-          </dl>
-          {#if inn(m) > 0}<p class="d-in">Einzahlungen {YEAR}, etwa Zuschüsse: {amount(inn(m))}</p>{/if}
           {#if isSchool(m)}
-            <Fold label="Was kostet die Schule insgesamt?">
-              <p class="d-q">Früher genannt: „{q1.verbatim}“ <SourceLink src={q1.ref} form="page" /> „{q2.verbatim}“ <SourceLink src={q2.ref} form="page" /></p>
-            </Fold>
+            {#if inn(m) > 0}<p class="d-in">Einzahlungen {YEAR}, etwa Zuschüsse: {amount(inn(m))}</p>{/if}
+            <SpotSchule inline />
+          {:else}
+            <dl class="d-years">
+              {#each laterYears as y (y)}
+                <div><dt>{y}</dt><dd>{out(m, y) ? amount(out(m, y)) : '–'}</dd></div>
+              {/each}
+            </dl>
+            {#if inn(m) > 0}<p class="d-in">Einzahlungen {YEAR}, etwa Zuschüsse: {amount(inn(m))}</p>{/if}
+            {#each m.reading as topic (topic)}<Fold label="Weiterlesen"><ReadingList {topic} /></Fold>{/each}
           {/if}
-          {#each m.reading as topic (topic)}<Fold label="Weiterlesen"><ReadingList {topic} /></Fold>{/each}
         {:else}
           <p class="d-name">{picked.label}</p>
           <p class="d-num"><span class="num">{mio(picked.v)}</span> zusammen</p>
-          <p class="d-in">Jede einzelne unter {mio(out(named.at(-1)!))}. Alle stehen in der Tabelle.</p>
+          <p class="d-in">Jede einzelne liegt unter {mio(out(named.at(-1)!))}; alle stehen in der Tabelle.</p>
         {/if}
       </div>
     </figure>
@@ -320,12 +319,8 @@
     margin: 0;
     font-weight: 600;
   }
-  .d-in,
-  .d-q {
+  .d-in {
     font-size: 1rem;
     margin: 0 0 0.6rem;
-  }
-  .d-q {
-    color: var(--ink-soft);
   }
 </style>

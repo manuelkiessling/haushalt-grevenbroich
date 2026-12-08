@@ -63,7 +63,7 @@
           In diesem Bereich bucht der Haushalt die großen allgemeinen Erträge der Stadt (Steuern, Schlüsselzuweisungen des Landes). Sie stehen in der Säule
           „Erträge“ am Anfang der Straße. Die Fenster hier sind die Aufwendungen des Bereichs, vor allem die Kreisumlage und Zinsen.
         {:else}
-          Zuschussbedarf heißt: So viel kostet das Haus mehr, als es selbst einnimmt (Gebühren, Erstattungen, Zuschüsse von Land und Bund). Der Rest muss
+          Der Zuschussbedarf ist der Betrag, den das Haus mehr kostet, als es selbst einnimmt (Gebühren, Erstattungen, Zuschüsse von Land und Bund). Er muss
           aus den allgemeinen Erträgen gedeckt werden, vor allem Steuern und Schlüsselzuweisungen. Gerechnet vor internen Verrechnungen zwischen den Bereichen.
         {/if}
       </p>

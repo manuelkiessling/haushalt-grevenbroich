@@ -97,8 +97,8 @@
         <div class="finance">
           <p>
             Dieser Bereich erbringt keine Leistung für Bürgerinnen und Bürger. Er sammelt, was die ganze Stadt betrifft: auf der Ertragsseite
-            die großen Steuern und die Schlüsselzuweisungen des Landes, auf der Aufwandsseite vor allem die <strong>Kreisumlage</strong> – den
-            Anteil, den Grevenbroich an den Rhein-Kreis Neuss zahlt, damit der Kreis seine Aufgaben erfüllen kann – sowie Zinsen.
+            die großen Steuern und die Schlüsselzuweisungen des Landes, auf der Aufwandsseite vor allem die <strong>Kreisumlage</strong> (den
+            Anteil, den Grevenbroich an den Rhein-Kreis Neuss zahlt, damit der Kreis seine Aufgaben erfüllen kann) sowie Zinsen.
           </p>
           {#if qv}
             <p class="fine">Der Vorbericht zur Entwicklung der Kreisumlage:</p>
@@ -119,7 +119,7 @@
         <p>
           Eigene Erträge des Bereichs (Gebühren, Erstattungen, Zuschüsse von Land und Bund): <Amount value={d.inc} />.
           {#if d.net.v < 0}
-            Es bleibt ein <strong>Zuschussbedarf</strong> von <Amount value={{ ...d.net, v: -d.net.v }} /> – so viel muss die Stadt aus Steuern
+            Es bleibt ein <strong>Zuschussbedarf</strong> von <Amount value={{ ...d.net, v: -d.net.v }} />. So viel muss die Stadt aus Steuern
             und allgemeinen Zuweisungen dazugeben, rechnerisch {daysHours(netDays)} im Kalender.
           {:else}
             Die eigenen Erträge übersteigen die Aufwendungen: ein Überschuss von <Amount value={d.net} />.

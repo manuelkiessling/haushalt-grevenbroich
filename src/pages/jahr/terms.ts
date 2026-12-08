@@ -17,5 +17,5 @@ export const TERMS = {
   Investitionen:
     'Ausgaben für Bauten, Grundstücke und Geräte, die viele Jahre halten. Sie stehen im Finanzplan, nicht bei den Aufwendungen; dort erscheinen sie erst über die Jahre als Abschreibungen.',
   Bezugsgröße:
-    'Hier gemessen in Tagen: ein Tag entspricht den Aufwendungen eines Tages im Haushaltsjahr. Das macht Beträge vergleichbar; es heißt nicht, dass das Geld an diesen Tagen ausgegeben wird.',
+    'Hier gemessen in Tagen: Ein Tag entspricht den Aufwendungen eines Tages im Haushaltsjahr. Das macht Beträge vergleichbar; es heißt nicht, dass das Geld an diesen Tagen ausgegeben wird.',
 } as const;

@@ -1,7 +1,8 @@
 <!--
   Takt 2 – where the money goes. A donut of the Aufwendungen 2027 by area (before internal cost allocation, so the
   areas add up to the total) or by kind. Tapping a piece opens it: the donut regroups into the products of that
-  area; small pieces are folded into "weitere" so nothing is too small to tap.
+  area; small pieces are folded into "Übrige (n …)", which opens like an area. Every piece is named with its amount
+  outside the ring; on narrow screens the pieces are bars instead.
 -->
 <script lang="ts">
   import { arc as d3arc, pie as d3pie } from 'd3-shape';
@@ -36,7 +37,7 @@
   const MIN_SHARE = 0.04;
   const areasAll = areaSlices();
   const total = areasAll.reduce((t, s) => t + s.value.v, 0);
-  const byArea = fold(areasAll, YEAR, MIN_SHARE, (n) => `${n} weitere Bereiche`);
+  const byArea = fold(areasAll, YEAR, MIN_SHARE, (n) => `Übrige (${n} Bereiche)`);
   const byKind = kindSlices();
   const top3 = [...areasAll].sort((a, b) => b.value.v - a.value.v).slice(0, 3);
   const top3Share = top3.reduce((t, s) => t + s.value.v, 0) / total;
@@ -51,24 +52,10 @@
     if (mode === 'art') return byKind;
     if (!open) return byArea;
     if (open.members) return open.members;
-    return fold(productSlices(open.id), YEAR, 0.05, (n) => `${n} weitere Produkte`);
+    return fold(productSlices(open.id), YEAR, 0.05, (n) => `Übrige (${n} Produkte)`);
   });
   const whole = $derived(slices.reduce((t, s) => t + s.value.v, 0));
   const focus = $derived(active ?? (mode === 'art' ? null : open));
-
-  /* geometry */
-  let w = $state(0);
-  const narrow = $derived(w < 640);
-  const size = $derived(Math.min(Math.max(w, 280), 560));
-  const R = $derived(size / 2 - 4);
-  const r0 = $derived(R * 0.5);
-  const pieGen = d3pie<Slice>()
-    .sort(null)
-    .value((s) => s.value.v)
-    .padAngle(0.0125);
-  const arcs = $derived(pieGen(slices));
-  const arcGen = $derived(d3arc<{ startAngle: number; endAngle: number }>().innerRadius(r0).outerRadius(R).cornerRadius(3));
-  const hueOf = (s: Slice) => (s.finance || (open?.id === FINANCE_AREA && mode === 'aufgabe') ? 'soft' : 'out');
 
   /* the regrouping: after opening a piece, the new pieces grow out of the old one's angle */
   let grow = $state(1);
@@ -86,6 +73,53 @@
     };
     requestAnimationFrame(step);
   }
+  /* geometry */
+  let w = $state(0);
+  const narrow = $derived(w < 600);
+  /** width of the label columns left and right of the ring */
+  const LW = $derived(w < 760 ? 142 : 192);
+  const R = $derived(Math.max(110, Math.min(220, w / 2 - LW - 36)));
+  const r0 = $derived(R * 0.56);
+  const pieGen = d3pie<Slice>()
+    .sort(null)
+    .value((s) => s.value.v)
+    .padAngle(0.0125);
+  const arcs = $derived(pieGen(slices));
+  const arcGen = $derived(d3arc<{ startAngle: number; endAngle: number }>().innerRadius(r0).outerRadius(R).cornerRadius(3));
+  const barMax = $derived(Math.max(1, ...slices.map((s) => s.value.v)));
+
+  /** outside labels: ideal height next to the piece, then pushed apart on each side so none overlap */
+  const geo = $derived.by(() => {
+    const labels = arcs.map((a, i) => {
+      const s = slices[i];
+      const mid = (a.startAngle + a.endAngle) / 2;
+      const lines = Math.min(3, Math.ceil((s.short.length * 8.6 + 18) / (LW - 6)));
+      const h = lines * 19 + 24;
+      return { i, s, mid, right: Math.sin(mid) >= 0, top: -Math.cos(mid) * (R + 22) - h / 2, h, lead: '' };
+    });
+    for (const side of [true, false]) {
+      const g = labels.filter((l) => l.right === side).sort((p, q) => p.top - q.top);
+      for (let j = 1; j < g.length; j++) g[j].top = Math.max(g[j].top, g[j - 1].top + g[j - 1].h + 4);
+      // if the column runs far below the ring, move it up again as a block
+      const over = g.length ? g.at(-1)!.top + g.at(-1)!.h - (R + 30) : 0;
+      if (over > 0) {
+        for (const l of g) l.top -= over;
+        for (let j = g.length - 2; j >= 0; j--) g[j].top = Math.min(g[j].top, g[j + 1].top - g[j].h - 4);
+      }
+    }
+    for (const l of labels) {
+      const sx = Math.sin(l.mid);
+      const cy = -Math.cos(l.mid);
+      const x2 = (l.right ? 1 : -1) * (R + 26);
+      l.lead = `${sx * (R + 3)},${cy * (R + 3)} ${sx * (R + 13)},${cy * (R + 13)} ${x2},${l.top + 15}`;
+    }
+    const minTop = Math.min(-R - 4, ...labels.map((l) => l.top - 4));
+    const maxBottom = Math.max(R + 4, ...labels.map((l) => l.top + l.h + 4));
+    const W = Math.max(w, 2 * (R + 30 + LW));
+    return { labels: grow === 1 ? labels : [], cx: W / 2, cy: -minTop, W, H: maxBottom - minTop };
+  });
+  const hueOf = (s: Slice) => (s.finance || (open?.id === FINANCE_AREA && mode === 'aufgabe') ? 'soft' : 'out');
+
   const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
   const ang = (a: number) => lerp(from[0] + (a / (Math.PI * 2)) * (from[1] - from[0]), a, grow);
 
@@ -129,6 +163,8 @@
   const allFlags = $derived(uniqFlags(...slices.map((s) => s.value.flags)));
   const centerTitle = $derived(focus ? focus.short : open ? open.label : `Aufwendungen ${YEAR}`);
   const centerValue = $derived(focus ? focus.value.v : whole);
+  import SpotKreis from './SpotKreis.svelte';
+  import SpotHzE from './SpotHzE.svelte';
 </script>
 
 {#snippet panel()}
@@ -156,7 +192,7 @@
   <div class="stage">
     <div class="copy">
       <h2 id="t2">Drei Bereiche bekommen {percent(top3Share, 0).replace(' ', '\u00a0')} der Aufwendungen</h2>
-      <p class="lede">Tippen Sie auf ein Stück, um hineinzuschauen.</p>
+      <p class="lede">Tippen Sie auf einen Bereich, um hineinzuschauen.</p>
       <Seg label="Aufteilen" options={[{ id: 'aufgabe', label: 'Nach Aufgabe' }, { id: 'art', label: 'Nach Art' }]} bind:value={mode} />
 
       {#if !narrow}{@render panel()}{/if}
@@ -170,73 +206,92 @@
         </nav>
       {/if}
       <div class="donut-wrap" bind:clientWidth={w}>
-        <svg width={size} height={size} viewBox="{-size / 2} {-size / 2} {size} {size}" role="group" aria-label="Aufwendungen {YEAR}, aufgeteilt">
-          {#each arcs as a, i (slices[i].id)}
-            {@const s = slices[i]}
-            {@const d = arcGen({ startAngle: ang(a.startAngle), endAngle: ang(a.endAngle) })}
-            {@const share = s.value.v / whole}
-            {@const mid = (ang(a.startAngle) + ang(a.endAngle)) / 2}
-            <path
-              {d}
-              {...paint(s.value.src.s, hueOf(s), 2)}
-              class="slice"
-              class:dim={active && active.id !== s.id}
-              class:on={focus?.id === s.id}
-              role="button"
-              tabindex="0"
-              aria-label="{s.label}: {mio(s.value.v)}, {percent(share, 0)}{s.drill && mode === 'aufgabe' ? ', öffnen' : ''}"
-              onclick={() => choose(s, i)}
-              onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), choose(s, i))}
-            />
-            {#if grow === 1}
-              {@const span = ang(a.endAngle) - ang(a.startAngle)}
-              {@const cx = (Math.sin(mid) * (R + r0)) / 2}
-              {@const cy = (-Math.cos(mid) * (R + r0)) / 2}
-              {#if (span * (R + r0)) / 2 >= 115}
-                <!-- name and share inside the piece; the box is narrow where the ring runs vertically, wide where it runs horizontally -->
-                {@const side = Math.abs(Math.sin(mid))}
-                {@const thick = R - r0}
-                {@const bw = side > 0.6 ? thick * 1.02 : Math.min(thick * 1.8, 170, (span * (R + r0)) / 2 - 12)}
-                {@const bh = side > 0.6 ? Math.min(thick * 1.25, 96) : thick * 0.88}
-                <foreignObject x={cx - bw / 2} y={cy - bh / 2} width={bw} height={bh} class="lab" class:dim={active && active.id !== s.id} aria-hidden="true">
-                  <div class="seglab" style:font-size="{Math.max(13.5, R / 17)}px"><span class="sl-n">{s.short}</span><span class="sl-p">{percent(share, 0)}</span></div>
-                </foreignObject>
-              {:else if span >= 0.32}
-                <text x={cx} y={cy + 5} text-anchor="middle" class="pct" aria-hidden="true">{percent(share, 0)}</text>
-              {/if}
-            {/if}
-          {/each}
-          <foreignObject x={-r0 * 0.78} y={-r0 * 0.62} width={r0 * 1.56} height={r0 * 1.24}>
-            <div class="center">
-              <span class="c-title">{centerTitle}</span>
-              <span class="c-num num">{mio(centerValue)}</span>
-              {#if active}<span class="c-share">{percent(centerValue / whole, 0)}</span>{/if}
-            </div>
-          </foreignObject>
-        </svg>
+        {#if narrow}
+          <!-- narrow screens: the same pieces as bars from zero, each named and with its amount -->
+          <p class="b-head">{open && mode === 'aufgabe' ? 'Zusammen' : `Aufwendungen ${YEAR}`} <strong>{mio(whole)}</strong></p>
+          <ol class="bars">
+            {#each slices as s, i (s.id)}
+              {@const share = s.value.v / whole}
+              <li>
+                <button
+                  type="button"
+                  class:on={focus?.id === s.id}
+                  aria-label="{s.label}: {mio(s.value.v)}, {percent(share, 0)}{s.drill && mode === 'aufgabe' ? ', öffnen' : ''}"
+                  onclick={() => choose(s, i)}
+                >
+                  <span class="b-top">
+                    <span class="b-name">{s.short}</span>
+                    <span class="b-amt">{mio(s.value.v)}<span class="b-pct"> · {percent(share, 0)}</span></span>
+                    {#if s.drill && mode === 'aufgabe'}<span class="more" aria-hidden="true">+</span>{/if}
+                  </span>
+                  <span class="b-track" aria-hidden="true">
+                    <span class="b-bar mk" data-status={s.value.src.s} style:--c={hueOf(s) === 'soft' ? 'var(--ink-soft)' : 'var(--out)'} style:width="{(s.value.v / barMax) * 100}%"></span>
+                  </span>
+                </button>
+                {#if s.value.flags.length}<FlagNote flags={s.value.flags} compact />{/if}
+              </li>
+            {/each}
+          </ol>
+        {:else}
+          <div class="ring" style:height="{geo.H}px">
+            <svg width={geo.W} height={geo.H} viewBox="{-geo.cx} {-geo.cy} {geo.W} {geo.H}" aria-hidden="true">
+              {#each arcs as a, i (slices[i].id)}
+                {@const s = slices[i]}
+                {@const d = arcGen({ startAngle: ang(a.startAngle), endAngle: ang(a.endAngle) })}
+                <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+                <path
+                  {d}
+                  {...paint(s.value.src.s, hueOf(s), 2)}
+                  class="slice"
+                  class:dim={active && active.id !== s.id}
+                  class:on={focus?.id === s.id}
+                  onclick={() => choose(s, i)}
+                />
+              {/each}
+              {#each geo.labels as l (l.s.id)}
+                <polyline class="lead" class:dim={active && active.id !== l.s.id} points={l.lead} fill="none" />
+              {/each}
+              <foreignObject x={-r0 * 0.8} y={-r0 * 0.64} width={r0 * 1.6} height={r0 * 1.28}>
+                <div class="center">
+                  <span class="c-title">{centerTitle}</span>
+                  <span class="c-num num">{mio(centerValue)}</span>
+                  {#if active}<span class="c-share">{percent(centerValue / whole, 0)}</span>{/if}
+                </div>
+              </foreignObject>
+            </svg>
+            <!-- every piece named outside the ring, with its amount and share; the names are the buttons -->
+            {#each geo.labels as l (l.s.id)}
+              {@const s = l.s}
+              <div
+                class="olab"
+                class:left={!l.right}
+                class:dim={active && active.id !== s.id}
+                style:top="{geo.cy + l.top}px"
+                style:left="{l.right ? geo.cx + R + 30 : geo.cx - R - 30 - LW}px"
+                style:width="{LW}px"
+              >
+                <button
+                  type="button"
+                  class:on={focus?.id === s.id}
+                  aria-label="{s.label}: {mio(s.value.v)}, {percent(s.value.v / whole, 0)}{s.drill && mode === 'aufgabe' ? ', öffnen' : ''}"
+                  onclick={() => choose(s, l.i)}
+                >
+                  <span class="o-name">{s.short}{#if s.drill && mode === 'aufgabe'}<span class="more sm" aria-hidden="true">+</span>{/if}</span>
+                  <span class="o-num">{mio(s.value.v)} · {percent(s.value.v / whole, 0)}</span>
+                </button>
+                {#if s.value.flags.length}<FlagNote flags={s.value.flags} compact />{/if}
+              </div>
+            {/each}
+          </div>
+        {/if}
       </div>
-
-      <ol class="list">
-        {#each slices as s, i (s.id)}
-          <li>
-            <button
-              type="button"
-              class:on={focus?.id === s.id}
-              onclick={() => choose(s, i)}
-            >
-              <span class="sw" style:--c={hueOf(s) === 'soft' ? 'var(--ink-soft)' : 'var(--out)'} aria-hidden="true"></span>
-              <span class="name">{s.label}</span>
-              <span class="amt">{mio(s.value.v)}</span>
-              {#if s.drill && mode === 'aufgabe'}<span class="more" aria-hidden="true">+</span>{/if}
-            </button>
-            {#if s.value.flags.length}<FlagNote flags={s.value.flags} compact />{/if}
-          </li>
-        {/each}
-      </ol>
       {#if narrow}{@render panel()}{/if}
       <div class="key"><StatusKey used={[...new Set(slices.map((s) => s.value.src.s))]} hue="out" /></div>
     </figure>
   </div>
+
+  <SpotKreis />
+  <SpotHzE />
 
   <Fold label="Als Tabelle" kind="table">
     <table>
@@ -259,7 +314,7 @@
     <p>
       Bereiche vergleichen wir vor den internen Leistungsverrechnungen, damit sie zusammen genau die Aufwendungen des Gesamtplans ergeben.
       „Allgemeine Finanzwirtschaft“ (grau) kostet nicht, sie finanziert die anderen Bereiche. Bereiche und Produkte unter
-      {percent(MIN_SHARE, 0)} sind zu „weitere“ zusammengefasst; antippen öffnet sie.
+      {percent(MIN_SHARE, 0)} sind zu „Übrige“ zusammengefasst; antippen öffnet sie.
     </p>
     {#if allFlags.length}<p>Hinweise: <FlagNote flags={allFlags} compact /></p>{/if}
   </Fold>
@@ -268,14 +323,155 @@
 <style>
   .donut-wrap {
     width: 100%;
-    display: flex;
-    justify-content: center;
   }
-  svg {
+  .ring {
+    position: relative;
+    width: 100%;
+  }
+  .ring svg {
+    position: absolute;
+    left: 0;
+    top: 0;
     display: block;
     overflow: visible;
-    max-width: 100%;
-    height: auto;
+  }
+  .lead {
+    stroke: var(--ink-soft);
+    stroke-width: 1.2;
+    transition: opacity 0.2s;
+  }
+  .lead.dim,
+  .olab.dim {
+    opacity: 0.4;
+  }
+  .olab {
+    position: absolute;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.25rem;
+    transition: opacity 0.2s;
+  }
+  .olab.left {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+  .olab button {
+    min-height: 44px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: inherit;
+    padding: 0.1rem 0.3rem;
+    margin: -0.1rem -0.3rem;
+    border: 0;
+    border-radius: 0.3rem;
+    background: none;
+    text-align: inherit;
+    cursor: pointer;
+    font: inherit;
+    color: var(--ink);
+    line-height: 1.18;
+  }
+  .olab.left button {
+    align-items: flex-end;
+  }
+  .olab button:hover,
+  .olab button.on {
+    background: var(--mist);
+  }
+  .o-name {
+    font-weight: 650;
+    font-size: 0.98rem;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+  .o-num {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .more.sm {
+    width: 1.1rem;
+    height: 1.1rem;
+    font-size: 0.75rem;
+    border-width: 1.5px;
+    margin-left: 0.3rem;
+    vertical-align: 0.05rem;
+  }
+  .b-head {
+    width: 100%;
+    margin: 0 0 0.4rem;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .b-head strong {
+    color: var(--ink);
+    margin-left: 0.3rem;
+  }
+  .bars {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+  }
+  .bars li {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .bars button {
+    flex: 1;
+    min-width: 0;
+    min-height: 52px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.35rem 0.3rem;
+    border: 0;
+    border-radius: 0.3rem;
+    background: none;
+    cursor: pointer;
+    font: inherit;
+    color: var(--ink);
+    text-align: left;
+  }
+  .bars button.on {
+    background: var(--mist);
+  }
+  .b-top {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .b-name {
+    flex: 1;
+    min-width: 0;
+    font-weight: 650;
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+  .b-amt {
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .b-pct {
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+  .b-track {
+    display: block;
+    width: 100%;
+    height: 16px;
+  }
+  .b-bar {
+    display: block;
+    height: 100%;
+    min-width: 2px;
+    border-radius: 2px;
   }
   .slice {
     cursor: pointer;
@@ -292,46 +488,6 @@
     outline: none;
     stroke: var(--ink);
     stroke-width: 4;
-  }
-  .pct {
-    font: 700 15px var(--sans);
-    fill: var(--ink);
-    pointer-events: none;
-  }
-  .lab {
-    pointer-events: none;
-    transition: opacity 0.2s;
-  }
-  .lab.dim {
-    opacity: 0.35;
-  }
-  .seglab {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: var(--ink);
-    line-height: 1.15;
-    overflow: hidden;
-  }
-  .sl-n {
-    font-size: 1em;
-    font-weight: 600;
-    hyphens: auto;
-    overflow-wrap: anywhere;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .sl-p {
-    font-size: 1.1em;
-    font-weight: 800;
-    margin-top: 2px;
   }
   .center {
     height: 100%;
@@ -380,55 +536,6 @@
   }
   .back::before {
     content: '‹ ';
-  }
-  .list {
-    list-style: none;
-    padding: 0;
-    margin: 1.2rem 0 0.8rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
-    gap: 0 1.5rem;
-  }
-  .list li {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    border-bottom: 1px solid var(--grid);
-  }
-  .list button {
-    flex: 1;
-    min-width: 0;
-    min-height: 48px;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    border: 0;
-    background: none;
-    text-align: left;
-    cursor: pointer;
-    font-size: 1rem;
-    padding: 0.3rem 0;
-  }
-  .list button.on .name {
-    font-weight: 700;
-  }
-  .sw {
-    width: 12px;
-    height: 12px;
-    border-radius: 3px;
-    background: color-mix(in srgb, var(--c) 24%, #fff);
-    box-shadow: inset 0 0 0 2px var(--c);
-    flex: none;
-  }
-  .name {
-    flex: 1;
-    min-width: 0;
-    line-height: 1.25;
-  }
-  .amt {
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    font-weight: 600;
   }
   .more {
     font-weight: 700;

@@ -485,7 +485,7 @@
   "id": "2026-fortschreibung-ansatz2025",
   "year": 2026,
   "title": "Ansatz 2025 im Haushalt 2026 anders abgedruckt",
-  "explanation": "Der Haushalt 2026 druckt den Ansatz 2025 an zwei Stellen anders ab als der beschlossene Haushalt 2025: bei Produkt 02102 (Sonstige ordentliche Aufwendungen, 1.000 € weniger) und bei Produkt 01061 (Sonstige Auszahlungen, 48.050 € weniger, nur im Finanzplan). Teilpläne, Gesamtfinanzplan und Vorbericht übernehmen diese Änderungen, der Gesamtergebnisplan nicht die 1.000 € – deshalb passt er nicht mehr zur Summe der Produktbereiche. Diese Website verwendet für den Ansatz 2025 die Werte des beschlossenen Haushalts 2025.",
+  "explanation": "Der Haushalt 2026 druckt den Ansatz 2025 an zwei Stellen anders ab als der beschlossene Haushalt 2025: bei Produkt 02102 (Sonstige ordentliche Aufwendungen, 1.000 € weniger) und bei Produkt 01061 (Sonstige Auszahlungen, 48.050 € weniger, nur im Finanzplan). Teilpläne, Gesamtfinanzplan und Vorbericht übernehmen diese Änderungen, der Gesamtergebnisplan übernimmt die 1.000 € nicht und passt deshalb nicht mehr zur Summe der Produktbereiche. Diese Website verwendet für den Ansatz 2025 die Werte des beschlossenen Haushalts 2025.",
   "affects": [
    {
     "scope": "plan",

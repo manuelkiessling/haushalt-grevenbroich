@@ -19,6 +19,7 @@
   <p class="links">
     <a href="{root}kleingedrucktes/">Das Kleingedruckte: wie wir die Zahlen lesen</a>
     <a href="{root}pruefprotokoll/">Prüfprotokoll</a>
+    <a href="{root}making-of/">Making of: mit KI gebaut, maschinell geprüft</a>
     {#if REPO_URL}<a href={REPO_URL}>Quelltext und Daten</a>{/if}
     <a href="{root}impressum/">Impressum und Datenschutz</a>
   </p>
@@ -30,7 +31,7 @@
       {/each}
     </ul>
   </details>
-  <p class="small">Ein Projekt von Manuel Kießling. Kein Angebot der Stadt Grevenbroich. Keine Cookies, kein Tracking, nichts von fremden Servern. Quelltext unter MIT-Lizenz.</p>
+  <p class="small">Ein Projekt von Manuel Kießling, mit KI-Unterstützung gebaut. Kein Angebot der Stadt Grevenbroich. Keine Cookies, kein Tracking, nichts von fremden Servern. Quelltext unter MIT-Lizenz.</p>
 </footer>
 
 <style>

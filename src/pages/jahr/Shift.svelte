@@ -108,8 +108,8 @@
 
   <More>
     <p>
-      Ausschnitt: {MONTHS[startMonth]} bis Januar. Vom 1. Januar bis Ende {MONTHS[startMonth - 1]} waren die Tage in allen Jahren und Plänen gedeckt.
-      Jedes Kästchen ist ein Tag; Schaltjahre haben 366 Tage. Ab {SERIES_BREAK} stehen die Stadtbetriebe im Haushalt, Vergleiche über diese Grenze
+      Der Ausschnitt zeigt {MONTHS[startMonth]} bis Januar. Vom 1. Januar bis Ende {MONTHS[startMonth - 1]} waren die Tage in allen Jahren und Plänen gedeckt.
+      Jedes Kästchen ist ein gedachter Tag (ein 365stel der Aufwendungen, in Schaltjahren ein 366stel). Ab {SERIES_BREAK} stehen die Stadtbetriebe im Haushalt; Vergleiche über diese Grenze
       sind nur eingeschränkt möglich.
     </p>
     {#if current?.earlier.length}

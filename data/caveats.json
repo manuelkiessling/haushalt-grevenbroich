@@ -26,7 +26,7 @@
   "id": "verlustvortrag-2030",
   "year": 2027,
   "title": "Das Eigenkapital 2030 ohne den Verlustvortrag",
-  "explanation": "Für 2030 plant die Verwaltung erstmals einen Verlustvortrag: 8,07 Mio. € des Defizits werden nicht mit dem Eigenkapital verrechnet, sondern in spätere Jahre geschoben, damit die Schwelle für ein Haushaltssicherungskonzept nicht überschritten wird. Die Übersicht weist deshalb 81,5 Mio. € Eigenkapital aus. Rechnet man den Verlustvortrag mit ein, sind es – so der Vorbericht selbst – 73,4 Mio. €. Der Verlustvortrag muss von der Aufsichtsbehörde genehmigt werden.",
+  "explanation": "Für 2030 plant die Verwaltung erstmals einen Verlustvortrag: 8,07 Mio. € des Defizits werden nicht mit dem Eigenkapital verrechnet, sondern in spätere Jahre geschoben, damit die Schwelle für ein Haushaltssicherungskonzept nicht überschritten wird. Die Übersicht weist deshalb 81,5 Mio. € Eigenkapital aus. Rechnet man den Verlustvortrag mit ein, sind es, wie der Vorbericht selbst angibt, 73,4 Mio. €. Der Verlustvortrag muss von der Aufsichtsbehörde genehmigt werden.",
   "affects": [{ "scope": "equity", "column": "2030" }],
   "sources": [{ "doc": "Entwurf_Haushalt_2027", "pages": [59, 60, 61, 105] }]
  },
@@ -34,7 +34,7 @@
   "id": "verbindlichkeiten-ende-2027-geschaetzt",
   "year": 2027,
   "title": "Die Schulden Ende 2027 sind ein Platzhalter",
-  "explanation": "Wie hoch die Liquiditätskredite Ende 2027 sein werden, ist laut Haushalt nicht absehbar. Die Tabelle setzt dafür – und für die Positionen 4 bis 9 – den Mittelwert der letzten drei Jahre an. Auffällig: „Sonstige Verbindlichkeiten“ und „Erhaltene Anzahlungen“ stehen in dieser Spalte mit genau demselben Betrag (27.102.262,75 €); das deutet auf einen Übertragungsfehler hin. Belastbar ist in dieser Spalte nur der Wert der Investitionskredite (Bestand Ende 2026 plus geplante Kreditaufnahme 2027 von 39,5 Mio. € abzüglich Tilgung).",
+  "explanation": "Wie hoch die Liquiditätskredite Ende 2027 sein werden, ist laut Haushalt nicht absehbar. Die Tabelle setzt dafür und für die Positionen 4 bis 9 den Mittelwert der letzten drei Jahre an. „Sonstige Verbindlichkeiten“ und „Erhaltene Anzahlungen“ stehen in dieser Spalte mit genau demselben Betrag (27.102.262,75 €); das deutet auf einen Übertragungsfehler hin. Belastbar ist in dieser Spalte nur der Wert der Investitionskredite (Bestand Ende 2026 plus geplante Kreditaufnahme 2027 von 39,5 Mio. € abzüglich Tilgung).",
   "affects": [{ "scope": "liabilities", "column": "endeHaushaltsjahr" }],
   "sources": [{ "doc": "Entwurf_Haushalt_2027", "pages": [101] }]
  },

@@ -20,7 +20,7 @@
 </script>
 
 <main class="doc">
-  <a class="back" href="../">Zur Übersicht</a>
+  <a class="back" href="../">Zur Startseite</a>
   <h1>Prüfprotokoll</h1>
   <p>
     Vor jeder Veröffentlichung dieser Website vergleicht ein Programm alle ausgelesenen Zahlen miteinander: Summen mit ihren

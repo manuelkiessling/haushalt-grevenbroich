@@ -3,7 +3,7 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-const PAGES = ['index', 'kleingedrucktes', 'pruefprotokoll', 'impressum', 'strasse', 'diagramme', 'jahr'];
+const PAGES = ['kleingedrucktes', 'making-of', 'pruefprotokoll', 'impressum', 'strasse', 'diagramme', 'jahr'];
 
 beforeEach(() => {
   vi.resetModules();

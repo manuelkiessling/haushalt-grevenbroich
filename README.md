@@ -1,12 +1,15 @@
 # Grevenbroichs Haushalt – verständlich, überprüfbar, quelloffen
 
-Eine statische Website, die den Haushalt der Stadt Grevenbroich erklärt: als Erzählung zum Durchscrollen und zum
-Hineinklicken bis auf einzelne Produkte und Investitionen. Jede Zahl führt mit einem Klick auf die Seite im
-Original-PDF der Stadt, aus der sie stammt.
+Eine statische Website, die den Haushalt der Stadt Grevenbroich erklärt. Die Startseite zeigt ihn in Diagrammen zum
+Antippen und Vergleichen; zwei spielerische Varianten erzählen dieselben Zahlen als Straße und als Kalenderjahr. Jede
+Zahl führt mit einem Klick auf die Seite im Original-PDF der Stadt, aus der sie stammt.
+
+Der Großteil von Code und Text wurde mit KI (Claude Code) geschrieben; wie Fehler trotzdem auffallen, steht in
+[`docs/making-of.md`](docs/making-of.md).
 
 Kein Angebot der Stadt Grevenbroich.
 
-## Grundsatz: Die Website kann nicht lügen, ohne dass der Build scheitert
+## Grundsatz: Jede Zahl wird gegengeprüft, sonst scheitert der Build
 
 ```
 PDFs der Stadt ──extract──▶ data/budget/*.json ──verify──▶ verification.json ──site-data──▶ src/generated/site.json ──▶ Seiten
@@ -33,7 +36,9 @@ PDFs der Stadt ──extract──▶ data/budget/*.json ──verify──▶ v
   im Seitencode; Grafikskalen sind proportional; manipulierte Zahlen werden von der Prüfung gefunden.
 
 Wie die Zahlen gelesen und ausgewählt werden, steht für Leserinnen und Leser in
-[`docs/kleingedrucktes.md`](docs/kleingedrucktes.md) (auf der Website: „Das Kleingedruckte“).
+[`docs/kleingedrucktes.md`](docs/kleingedrucktes.md) (auf der Website: „Das Kleingedruckte“). Wie das Projekt
+entstanden ist – mit KI, und wie ihre Fehler abgefangen werden – steht in [`docs/making-of.md`](docs/making-of.md)
+(auf der Website: „Making of“).
 
 ## Befehle
 

@@ -70,8 +70,7 @@
     <div class="copy">
       <h2 id="t5">{shrinks ? 'Das Eigenkapital sinkt' : 'Das Eigenkapital hält'}{grows ? ', die Kredite für laufende Zahlungen steigen' : ''}</h2>
       <p class="lede">
-        Fehlbeträge zehren am <Term term="Eigenkapital">Vermögen minus Schulden: ein rechnerischer Wert, kein Geld auf dem Konto. Jeder Fehlbetrag wird davon abgezogen.</Term>.
-        Für laufende Zahlungen leiht sich die Stadt Geld: <Term term="Liquiditätskredite">Kurzfristige Kredite, mit denen die Stadt laufende Zahlungen leistet, wenn das Geld auf dem Konto nicht reicht. Wie ein Dispo.</Term>.
+        Fehlbeträge zehren am <Term term="Eigenkapital">Vermögen minus Schulden: ein rechnerischer Wert, kein Geld auf dem Konto. Jeder Fehlbetrag wird davon abgezogen.</Term>, und für laufende Zahlungen leiht sich die Stadt Geld, die <Term term="Liquiditätskredite">Kurzfristige Kredite, mit denen die Stadt laufende Zahlungen leistet, wenn das Geld auf dem Konto nicht reicht, ähnlich wie ein Dispokredit.</Term>.
       </p>
     </div>
 

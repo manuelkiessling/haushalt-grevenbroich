@@ -178,6 +178,7 @@
 
   const selRow = $derived(rows[ys.indexOf(sel)]);
   const plansFor = (y: number) => plans.map((p) => ({ p, v: p.points.find((x) => x.year === y)?.v })).filter((x) => x.v !== undefined);
+  import SpotRechenzentrum from './SpotRechenzentrum.svelte';
 </script>
 
 <section class="beat scissors" id="takt-4" aria-labelledby="t4">
@@ -185,7 +186,7 @@
     <div class="copy">
       {#if phase === 'guess'}
         <h2 id="t4">Überschuss oder Minus: Wie geht es ab {GUESS_FROM} weiter?</h2>
-        <p class="lede">Zeichnen Sie Ihre Schätzung: Tippen Sie für jedes Jahr in die Grafik.</p>
+        <p class="lede">Zeichnen Sie Ihre Schätzung ein, indem Sie für jedes Jahr in die Grafik tippen.</p>
       {:else}
         <h2 id="t4">
           {#if runStart !== null}Seit {runStart} decken die Erträge die Aufwendungen nicht mehr{:else}Mal Überschuss, mal Fehlbetrag{/if}
@@ -214,7 +215,7 @@
             </div>
           </dl>
           <p class="small">
-            Ohne Inflationsbereinigung. Ab {SERIES_BREAK} mit Stadtbetrieben <FlagNote flags={breakFlags} compact />. Die Achse beginnt hier bei {mio(B0, 0)}.
+            Die Werte sind nicht inflationsbereinigt und enthalten ab {SERIES_BREAK} die Stadtbetriebe <FlagNote flags={breakFlags} compact />; die Achse beginnt hier bei {mio(B0, 0)}.
           </p>
         {:else}
           <button type="button" class="toggle" aria-pressed={showPlans} onclick={() => (showPlans = !showPlans)}>
@@ -394,7 +395,7 @@
             <div><dt><span class="key-line in"></span>Erträge</dt><dd><Amount value={selRow.ertraege} /></dd></div>
             <div><dt><span class="key-line out"></span>Aufwendungen</dt><dd><Amount value={selRow.aufwendungen} /></dd></div>
             {#if selRow.gma && selRow.gma.v !== 0 && selRow.nachGMA}
-              <div><dt>Nach <Term term="globalem Minderaufwand">Eine erlaubte Annahme: Im Lauf des Jahres wird nicht alles ausgegeben, was eingeplant ist.</Term></dt><dd><Amount value={selRow.nachGMA} format={(c) => signed(c)} /></dd></div>
+              <div><dt>Nach <Term term="globalem Minderaufwand">Die erlaubte Annahme, dass im Lauf des Jahres nicht alles ausgegeben wird, was eingeplant ist.</Term></dt><dd><Amount value={selRow.nachGMA} format={(c) => signed(c)} /></dd></div>
             {/if}
             {#if showPlans && view === 'ergebnis'}
               {#each plansFor(sel) as x (x.p.budget)}
@@ -418,6 +419,8 @@
       <StatusKey used={[...new Set(rows.map((r) => r.status))]} />
     </figure>
   </div>
+
+  <SpotRechenzentrum />
 
   <Fold label="Als Tabelle" kind="table">
     <table>

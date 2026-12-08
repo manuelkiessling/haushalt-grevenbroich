@@ -232,7 +232,7 @@
 </script>
 
 <header class="masthead">
-  <a href="../">Alle Entwürfe</a>
+  <a href="../">Zurück zu den Diagrammen</a>
   <span class="brand">Grevenbroichs Haushalt {YEAR}</span>
 </header>
 
@@ -241,7 +241,7 @@
     <div class="stage">
       <Calendar year={YEAR} paint={mainPaint} starts={mainStarts} label={mainLabel} onpick={phase >= 2 && view === 'area' ? (i) => pick(stretchOf(byDay[i]).id) : undefined} />
       <p class="cal-note">
-        <span class="nw">1 Kästchen = 1 Tag = {euro(b.perDay)}</span>
+        <span class="nw">1 Kästchen = 1/{D} der Aufwendungen = {euro(b.perDay)}</span>
         {#if redShown > 0}<span class="nw"><span class="kred"></span> rechnerisch nicht gedeckt</span>{/if}{#if mode === 'nach' && redShown > 0}<span class="nw"><span class="kgma"></span> nur durch Minderaufwand</span>{/if}
       </p>
     </div>
@@ -249,12 +249,13 @@
     <div class="steps">
       <section class="step hero" bind:this={steps[0]}>
         <h1>Ein Jahr Grevenbroich</h1>
-        <p class="lead">Die Aufwendungen {YEAR}, gleichmäßig auf 365 Tage verteilt. <StatusTag status={b.A.src.s} /></p>
+        <p class="lead">Die Aufwendungen {YEAR}, gedanklich gleichmäßig auf {D} Tage verteilt. <StatusTag status={b.A.src.s} /></p>
+        <p class="model"><strong>Nur ein Modell.</strong> So gibt die Stadt ihr Geld nicht aus: Manches fällt auf einen Schlag an, manches ist gar keine Zahlung. Die Tage machen nur Größen vergleichbar.</p>
         <p class="hint" aria-hidden="true">Scrollen, und das Jahr füllt sich.</p>
       </section>
 
       <section class="step" bind:this={steps[1]} aria-labelledby="s1">
-        <h2 id="s1">{firstVor === null ? 'Die Erträge decken das ganze Jahr' : `Ab dem ${longDate(firstVor)} decken die Erträge das Jahr nicht mehr`}</h2>
+        <h2 id="s1">{firstVor === null ? 'Die Erträge decken das ganze Jahr' : `Im Modell decken die Erträge das Jahr ab dem ${longDate(firstVor)} nicht mehr`}</h2>
         <div class="yearbox">
         <TearSheet date={redDate} note={mode === 'vor' ? '' : 'mit globalem Minderaufwand'} />
         <dl class="stats">
@@ -270,7 +271,7 @@
         </div>
         <More>
           <p>
-            Mit <Term term="globaler Minderaufwand" /> beträgt die Lücke {mio(-b.nach.v)}. Ein Tag entspricht {euro(b.perDay)} Aufwendungen, pro Kopf {euroExact(b.perHead)}. Die Erträge decken rechnerisch {days(b.s.covered)}. Rot heißt nicht,
+            Mit <Term term="globaler Minderaufwand">globalem Minderaufwand</Term> beträgt die Lücke {mio(-b.nach.v)}. Ein Tag entspricht {euro(b.perDay)} Aufwendungen, pro Kopf {euroExact(b.perHead)}. Die Erträge decken rechnerisch {days(b.s.covered)}. Rot heißt nicht,
             dass die Stadt ab dann nicht mehr zahlt: Sie zahlt weiter, mit Krediten und zulasten des Eigenkapitals.
           </p>
           {#if b.gma.v > 0 && firstNach !== null}
@@ -281,9 +282,9 @@
             <ModeSwitch bind:mode />
           {/if}
           <p>
-            Kein Kassenstand: Der Ergebnisplan zählt Aufwand und Ertrag eines Jahres, nicht Zahlungen. Ganze Tage nach dem Verfahren der größten Reste
-            (exakt {dec1(b.s.exact.covered)} gedeckt, {dec1(b.s.exact.gma)} Minderaufwand, {dec1(b.s.exact.red)} danach), zusammen genau {D}. Pro Kopf:
-            geteilt durch {b.pop.value.toLocaleString('de-DE')} Menschen (31.12.{b.pop.year}), eine Veranschaulichung.
+            Der Kalender zeigt keinen Kassenstand: Der Ergebnisplan zählt Aufwand und Ertrag eines Jahres, keine Zahlungen. Gerundet ist auf ganze Tage nach dem
+            Verfahren der größten Reste (exakt {dec1(b.s.exact.covered)} gedeckt, {dec1(b.s.exact.gma)} Minderaufwand, {dec1(b.s.exact.red)} danach), zusammen genau {D}.
+            Die Pro-Kopf-Werte sind zur Veranschaulichung durch {b.pop.value.toLocaleString('de-DE')} Menschen (31.12.{b.pop.year}) geteilt.
           </p>
           <details class="table disclose">
             <summary>Als Tabelle</summary>
@@ -341,8 +342,8 @@
         {/if}
         <More>
           <p>
-            Ein Bereich in der Liste oder ein Kästchen öffnet ihn im Einzelnen. Die Reihenfolge folgt nur der Größe; das Defizit betrifft alle Tage
-            gleichermaßen. {#if kreisNow}Die Kreisumlage {YEAR}: {kreisNow.printed} <SourceLink src={kreis.ref} form="short" />, rechnerisch
+            Wählen Sie einen Bereich in der Liste oder ein Kästchen, um ihn im Einzelnen zu sehen. Die Reihenfolge folgt nur der Größe; das Defizit betrifft alle Tage
+            gleichermaßen. {#if kreisNow}Die Kreisumlage {YEAR} beträgt {kreisNow.printed} <SourceLink src={kreis.ref} form="short" />, rechnerisch
               {days(Math.round(kreisNow.cents / b.perDay))}.{/if}
           </p>
           <details class="table disclose">
@@ -366,7 +367,7 @@
       <More>
         <p>
           Die Erträge sind hier in Tagen gemessen: Ein Tag entspricht den Aufwendungen eines Tages. Zusammen reichen sie für {days(b.s.covered)},
-          danach beginnen die roten Tage. Ganze Tage nach dem Verfahren der größten Reste.
+          danach beginnen die roten Tage. Gerundet auf ganze Tage nach dem Verfahren der größten Reste.
         </p>
         <details class="table disclose">
           <summary>Als Tabelle</summary>
@@ -647,6 +648,15 @@
   .lead {
     font-size: 1.3rem;
     line-height: 1.45;
+  }
+  .model {
+    margin: 1rem 0 0;
+    padding: 0.7rem 0.9rem;
+    border-left: 4px solid currentColor;
+    background: color-mix(in srgb, currentColor 7%, transparent);
+    font-size: 1.02rem;
+    line-height: 1.45;
+    max-width: 34em;
   }
   .hint {
     margin-top: 2rem;

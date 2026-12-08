@@ -4,7 +4,7 @@
 </script>
 
 <main class="doc">
-  <a class="back" href="../">Zur Übersicht</a>
+  <a class="back" href="../">Zur Startseite</a>
   <!-- our own Markdown, rendered at build time -->
   {@html html}
   <hr />
