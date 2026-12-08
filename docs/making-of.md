@@ -6,8 +6,8 @@ Fehler bei Ihnen ankommen. Wie die Zahlen gelesen und ausgewählt werden, steht 
 ## Mit KI gebaut
 
 Den größten Teil des Quelltexts und der Texte hat eine KI geschrieben: Claude, ein Sprachmodell der Firma Anthropic, im
-Programmierwerkzeug Claude Code. Oft arbeiteten mehrere Instanzen gleichzeitig, zum Beispiel je eine an der Straße, am Kalender und an den
-Diagrammen.
+Programmierwerkzeug Claude Code. Oft arbeiteten mehrere Instanzen gleichzeitig, etwa an verschiedenen Entwürfen
+für die Darstellung.
 
 Angestoßen und gesteuert hat das Projekt Manuel Kießling. Er hat vorgegeben, was die Website leisten soll und welche Regeln gelten, die
 Zwischenstände im Browser angesehen und Änderungen verlangt. Er hat auch entschieden, welche Darstellungen bleiben und welche Bilder zu weit
@@ -57,9 +57,11 @@ und den Stand der Rücklage als wörtliches Zitat aus dem Haushalt.
 Ein KI-Agent hatte aus 2,95 Mio. € im Text 29,5 Mio. € gemacht. Das fiel beim Durchsehen auf; die automatischen Prüfungen
 hätten es nicht gefunden, denn sie sehen nur die Daten, keine Formulierungen.
 
-Die Straße begann zuerst mit einem Kraftwerk, dessen Strom die Erträge der Stadt darstellte. Das klang, als verdiene die Stadt am
+Ein früher Entwurf, der den Haushalt als Straße zeigte, begann mit einem Kraftwerk, dessen Strom die Erträge
+der Stadt darstellte. Das klang, als verdiene die Stadt am
 Stromverkauf. In einem anderen Entwurf hieß es, an einem bestimmten Tag gehe der Stadt das Geld aus. Tatsächlich zahlt sie weiter, mit
-Krediten. Beides ist gestrichen. Bilder auf dieser Website zeigen seitdem nur Größenverhältnisse.
+Krediten. Beides ist gestrichen. Bildhafte Darstellungen dürfen seitdem nur
+Größenverhältnisse zeigen.
 
 Im Haushalt 2024 trägt die Tabelle der Steuerarten den Spaltenkopf „Ansatz 2023“, gemeint ist 2024. Diesen Fehler im Original hat die
 Prüfung gefunden. Er ist erklärt und markiert.

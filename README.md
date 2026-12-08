@@ -1,8 +1,7 @@
 # Grevenbroichs Haushalt – verständlich, überprüfbar, quelloffen
 
-Eine statische Website, die den Haushalt der Stadt Grevenbroich erklärt. Die Startseite zeigt ihn in Diagrammen zum
-Antippen und Vergleichen; zwei spielerische Varianten erzählen dieselben Zahlen als Straße und als Kalenderjahr. Jede
-Zahl führt mit einem Klick auf die Seite im Original-PDF der Stadt, aus der sie stammt.
+Eine statische Website, die den Haushalt der Stadt Grevenbroich erklärt. Er wird in Diagrammen zum Antippen und
+Vergleichen gezeigt. Jede Zahl führt mit einem Klick auf die Seite im Original-PDF der Stadt, aus der sie stammt.
 
 Der Großteil von Code und Text wurde mit KI (Claude Code) geschrieben; wie Fehler trotzdem auffallen, steht in
 [`docs/making-of.md`](docs/making-of.md).

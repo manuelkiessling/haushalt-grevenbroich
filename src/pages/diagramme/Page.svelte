@@ -26,27 +26,6 @@
 <header class="top">
   <h1>Grevenbroichs Haushalt {YEAR}</h1>
   <p class="sub">Der Entwurf in sechs Diagrammen. Erst schätzen, dann nachsehen.</p>
-  <nav class="play" aria-label="Dieselben Zahlen, spielerisch erzählt">
-    <span>Lieber spielerisch?</span>
-    <a href="strasse/"
-      ><svg viewBox="0 0 24 24" aria-hidden="true"
-        ><path d="M3 21V11l5-4 5 4v10M13 21V8l4-3 4 3v13M2 21h20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path
-          d="M6.5 14h3M6.5 17h3M15.5 11h3M15.5 14h3M15.5 17h3"
-          stroke="currentColor"
-          stroke-width="1.8"
-        /></svg
-      >Als Straße</a
-    >
-    <a href="jahr/"
-      ><svg viewBox="0 0 24 24" aria-hidden="true"
-        ><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" /><path
-          d="M3 10h18M8 3v4M16 3v4"
-          stroke="currentColor"
-          stroke-width="1.8"
-        /><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2" stroke="currentColor" stroke-width="1.8" /></svg
-      >Als Kalenderjahr</a
-    >
-  </nav>
 </header>
 
 <main>
@@ -65,36 +44,6 @@
     max-width: 1360px;
     margin: 0 auto;
     padding: 1rem clamp(1rem, 4vw, 3rem) 0;
-  }
-  .play {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.6rem;
-    margin: -0.4rem 0 1.4rem;
-  }
-  .play span {
-    color: var(--ink-soft);
-    margin-right: 0.2rem;
-  }
-  .play a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    min-height: 44px;
-    padding: 0 1rem 0 0.8rem;
-    border: 1.5px solid var(--rule);
-    border-radius: 999px;
-    color: var(--ink);
-    text-decoration: none;
-    font-weight: 600;
-  }
-  .play a:hover {
-    border-color: var(--ink);
-  }
-  .play svg {
-    width: 1.3rem;
-    height: 1.3rem;
   }
   h1 {
     font-family: var(--display);
