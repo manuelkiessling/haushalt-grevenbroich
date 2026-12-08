@@ -15,6 +15,7 @@
   import { YEAR, allMeasures, out, inn, quote, flagObjects, type Measure } from './data.ts';
   import Fold from './Fold.svelte';
   import Term from './Term.svelte';
+  import { glideTo } from './glide.ts';
 
   const ms = allMeasures();
   const these = ms.filter((m) => out(m) > 0).sort((a, b) => out(b) - out(a));
@@ -66,6 +67,12 @@
   });
 
   let picked = $state<Tile>(tiles[0]);
+  let tmEl = $state<HTMLElement>();
+  // a choice scrolls the tiles to the top of the screen: the details of the chosen tile then show right below them
+  function pick(t: Tile) {
+    picked = t;
+    glideTo(tmEl);
+  }
   const narrowFlags = $derived(laid.filter((l) => l.t.m && l.t.m.flags.length && l.w < 120));
   const flagsOf = (m: Measure) => flagObjects(m.flags);
   const bar = linear(total, 100);
@@ -96,11 +103,11 @@
     </div>
 
     <figure class="chart">
-      <div class="tm" bind:clientWidth={w} style:height="{H}px">
+      <div class="tm" bind:this={tmEl} bind:clientWidth={w} style:height="{H}px">
         {#each laid as l (l.t.key)}
           {@const named = l.w >= 104 && l.h >= 64}
           <div class="tile" class:rest={!l.t.m} class:on={picked.key === l.t.key} style:left="{l.x}px" style:top="{l.y}px" style:width="{l.w}px" style:height="{l.h}px">
-            <button type="button" aria-pressed={picked.key === l.t.key} aria-label="{l.t.label}: {mio(l.t.v)}" onclick={() => (picked = l.t)}>
+            <button type="button" aria-pressed={picked.key === l.t.key} aria-label="{l.t.label}: {mio(l.t.v)}" onclick={() => pick(l.t)}>
               {#if l.w >= 40 && l.h >= 30}<span class="t-v" class:s={!named}>{mio(l.t.v).replace(' Mio. €', '')}</span>{/if}
               {#if named}<span class="t-n">{l.t.label}</span>{/if}
             </button>

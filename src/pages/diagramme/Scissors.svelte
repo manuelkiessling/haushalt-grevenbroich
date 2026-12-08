@@ -5,6 +5,7 @@
   Erträge and Aufwendungen – the same numbers, seen as their difference. A year scrubber shows each year large.
 -->
 <script lang="ts">
+  import { glideTo } from './glide.ts';
   import { tick, untrack } from 'svelte';
   import Amount from '../../lib/Amount.svelte';
   import SourceLink from '../../lib/SourceLink.svelte';
@@ -80,6 +81,7 @@
   let t = $state(0); // 0 result view … 1 lines view
   let reveal = $state(1); // growth of the revealed columns
   let readout = $state<HTMLElement>();
+  let plotEl = $state<HTMLElement>();
 
   const reduce = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const runs: Record<string, number> = {};
@@ -107,7 +109,8 @@
     reveal = 0;
     tween('reveal', 0, 1, 1300, (v) => (reveal = v));
     await tick();
-    readout?.focus({ preventScroll: true }); // the chart above is what the reader should see; the readout announces itself (aria-live)
+    readout?.focus({ preventScroll: true });
+    glideTo(plotEl); // gently bring the chart to the top: the bars grow in view, the readout follows below // the chart above is what the reader should see; the readout announces itself (aria-live)
   }
 
   /* geometry */
@@ -253,7 +256,7 @@
     </div>
 
     <figure class="chart">
-      <div class="plot" bind:clientWidth={w}>
+      <div class="plot" bind:this={plotEl} bind:clientWidth={w}>
         <svg
           bind:this={svgEl}
           width={W}
