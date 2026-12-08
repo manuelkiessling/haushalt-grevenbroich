@@ -25,7 +25,7 @@ for (const f of all.filter((f) => f.endsWith('.css'))) {
 }
 const ht = join(OUT, '.htaccess');
 if (!all.includes(ht)) problems.push(`${ht} fehlt`);
-else if (readFileSync(ht, 'utf8') !== HTACCESS || !HTACCESS.includes(`Content-Security-Policy "${CSP}; frame-ancestors 'none'"`) || !HTACCESS.includes('RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]')) problems.push(`${ht}: weicht von vite.config.ts ab`);
+else if (readFileSync(ht, 'utf8') !== HTACCESS || !HTACCESS.includes(`Content-Security-Policy "${CSP}; frame-ancestors 'none'"`) || !HTACCESS.includes('RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]') || !HTACCESS.includes('SetHandler default-handler')) problems.push(`${ht}: weicht von vite.config.ts ab`);
 
 const FORBIDDEN = /\b(document\.cookie|localStorage|sessionStorage|indexedDB|caches\.open|navigator\.sendBeacon|serviceWorker\.register|new WebSocket|new EventSource|XMLHttpRequest)\b|\bfetch\(/;
 for (const f of all.filter((f) => f.endsWith('.js'))) {
