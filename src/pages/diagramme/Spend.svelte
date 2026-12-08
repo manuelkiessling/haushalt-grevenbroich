@@ -196,7 +196,7 @@
                 <!-- name and share inside the piece; the box is narrow where the ring runs vertically, wide where it runs horizontally -->
                 {@const side = Math.abs(Math.sin(mid))}
                 {@const thick = R - r0}
-                {@const bw = side > 0.6 ? thick * 1.02 : Math.min(thick * 1.8, 170)}
+                {@const bw = side > 0.6 ? thick * 1.02 : Math.min(thick * 1.8, 170, (span * (R + r0)) / 2 - 12)}
                 {@const bh = side > 0.6 ? Math.min(thick * 1.25, 96) : thick * 0.88}
                 <foreignObject x={cx - bw / 2} y={cy - bh / 2} width={bw} height={bh} class="lab" class:dim={active && active.id !== s.id} aria-hidden="true">
                   <div class="seglab" style:font-size="{Math.max(13.5, R / 17)}px"><span class="sl-n">{s.short}</span><span class="sl-p">{percent(share, 0)}</span></div>
