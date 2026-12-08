@@ -107,7 +107,7 @@
     reveal = 0;
     tween('reveal', 0, 1, 1300, (v) => (reveal = v));
     await tick();
-    readout?.focus();
+    readout?.focus({ preventScroll: true }); // the chart above is what the reader should see; the readout announces itself (aria-live)
   }
 
   /* geometry */

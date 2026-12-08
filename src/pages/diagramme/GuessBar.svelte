@@ -60,7 +60,7 @@
     entry.revealed = true;
     onreveal?.();
     await tick();
-    result?.focus();
+    result?.focus({ preventScroll: true }); // no jump: the reader keeps looking at the bar
   }
   const diff = $derived(g === null ? 0 : actual - g);
   const close = $derived(g !== null && Math.abs(diff) <= actual * 0.1);
