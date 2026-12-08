@@ -77,6 +77,10 @@
   /* geometry */
   let w = $state(0);
   const narrow = $derived(w < 600);
+  /** many small pieces (an opened "Übrige") read better as a list of bars than as a ring with a crowd of labels */
+  const asBars = $derived(narrow || slices.length > 9);
+  /** shares under one percent keep a decimal: "0 %" for a real amount says nothing */
+  const pct = (share: number) => percent(share, share > 0 && share < 0.0095 ? 1 : 0);
   /** width of the label columns left and right of the ring */
   const LW = $derived(w < 760 ? 142 : 192);
   const R = $derived(Math.max(110, Math.min(220, w / 2 - LW - 36)));
@@ -209,8 +213,8 @@
         </nav>
       {/if}
       <div class="donut-wrap" bind:clientWidth={w}>
-        {#if narrow}
-          <!-- narrow screens: the same pieces as bars from zero, each named and with its amount -->
+        {#if asBars}
+          <!-- narrow screens or many pieces: the same pieces as bars from zero, each named and with its amount -->
           <p class="b-head">{open && mode === 'aufgabe' ? 'Zusammen' : `Aufwendungen ${YEAR}`} <strong>{mio(whole)}</strong></p>
           <ol class="bars">
             {#each slices as s, i (s.id)}
@@ -219,12 +223,12 @@
                 <button
                   type="button"
                   class:on={focus?.id === s.id}
-                  aria-label="{s.label}: {mio(s.value.v)}, {percent(share, 0)}{s.drill && mode === 'aufgabe' ? ', öffnen' : ''}"
+                  aria-label="{s.label}: {mio(s.value.v)}, {pct(share)}{s.drill && mode === 'aufgabe' ? ', öffnen' : ''}"
                   onclick={() => choose(s, i)}
                 >
                   <span class="b-top">
                     <span class="b-name">{s.short}</span>
-                    <span class="b-amt">{mio(s.value.v)}<span class="b-pct"> · {percent(share, 0)}</span></span>
+                    <span class="b-amt">{mio(s.value.v)}<span class="b-pct"> · {pct(share)}</span></span>
                     {#if s.drill && mode === 'aufgabe'}<span class="more" aria-hidden="true">+</span>{/if}
                   </span>
                   <span class="b-track" aria-hidden="true">
@@ -258,7 +262,7 @@
                 <div class="center">
                   <span class="c-title">{centerTitle}</span>
                   <span class="c-num num">{mio(centerValue)}</span>
-                  {#if active}<span class="c-share">{percent(centerValue / whole, 0)}</span>{/if}
+                  {#if active}<span class="c-share">{pct(centerValue / whole)}</span>{/if}
                 </div>
               </foreignObject>
             </svg>
@@ -276,11 +280,11 @@
                 <button
                   type="button"
                   class:on={focus?.id === s.id}
-                  aria-label="{s.label}: {mio(s.value.v)}, {percent(s.value.v / whole, 0)}{s.drill && mode === 'aufgabe' ? ', öffnen' : ''}"
+                  aria-label="{s.label}: {mio(s.value.v)}, {pct(s.value.v / whole)}{s.drill && mode === 'aufgabe' ? ', öffnen' : ''}"
                   onclick={() => choose(s, l.i)}
                 >
                   <span class="o-name">{s.short}{#if s.drill && mode === 'aufgabe'}<span class="more sm" aria-hidden="true">+</span>{/if}</span>
-                  <span class="o-num">{mio(s.value.v)} · {percent(s.value.v / whole, 0)}</span>
+                  <span class="o-num">{mio(s.value.v)} · {pct(s.value.v / whole)}</span>
                 </button>
                 {#if s.value.flags.length}<FlagNote flags={s.value.flags} compact />{/if}
               </div>

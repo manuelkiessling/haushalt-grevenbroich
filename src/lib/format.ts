@@ -5,10 +5,22 @@ const n0 = nf(0, 0);
 const n1 = nf(1, 1);
 const n2 = nf(2, 2);
 
-/** 263,3 Mio. € – the default for budget-sized amounts */
+/**
+ * 263,3 Mio. € – the default for budget-sized amounts. Below one million it switches to a finer unit (243 Tsd. €,
+ * 4.800 €): "0,0 Mio. €" for a small but real amount is not wrong, but it tells the reader nothing.
+ */
 export function mio(cents: number, digits: 0 | 1 | 2 = 1): string {
+  // up to 999.499 €: from there on, whole thousands would read "1.000 Tsd. €"
+  if (cents !== 0 && Math.abs(cents) < 999_500 * 100) return small(cents);
   const v = cents / 100 / 1e6;
   return `${(digits === 0 ? n0 : digits === 1 ? n1 : n2).format(v)} Mio. €`;
+}
+
+/** under a million: whole thousands from 10.000 € up, whole euros below */
+function small(cents: number): string {
+  const a = Math.abs(cents);
+  if (a >= 1e4 * 100) return `${n0.format(Math.round(cents / 100 / 1e3))} Tsd. €`;
+  return `${n0.format(Math.round(cents / 100))} €`;
 }
 
 /** 1.234 € – rounded to the euro */
@@ -20,10 +32,8 @@ export const euroExact = (cents: number) => `${n2.format(cents / 100)} €`;
 /** a readable amount whatever its size */
 export function amount(cents: number): string {
   const a = Math.abs(cents);
-  if (a >= 1e8 * 100) return `${n1.format(cents / 100 / 1e9)} Mrd. €`;
-  if (a >= 1e6 * 100) return mio(cents);
-  if (a >= 1e4 * 100) return `${n0.format(Math.round(cents / 100 / 1e3))} Tsd. €`;
-  return euro(cents);
+  if (a >= 1e9 * 100) return `${n1.format(cents / 100 / 1e9)} Mrd. €`;
+  return mio(cents);
 }
 
 export const percent = (share: number, digits = 1) => `${nf(digits, digits).format(share * 100)} %`;

@@ -5,7 +5,6 @@
   Erträge and Aufwendungen – the same numbers, seen as their difference. A year scrubber shows each year large.
 -->
 <script lang="ts">
-  import { glideTo } from './glide.ts';
   import { tick, untrack } from 'svelte';
   import Amount from '../../lib/Amount.svelte';
   import SourceLink from '../../lib/SourceLink.svelte';
@@ -81,7 +80,6 @@
   let t = $state(0); // 0 result view … 1 lines view
   let reveal = $state(1); // growth of the revealed columns
   let readout = $state<HTMLElement>();
-  let plotEl = $state<HTMLElement>();
 
   const reduce = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const runs: Record<string, number> = {};
@@ -104,13 +102,18 @@
     const now = untrack(() => t);
     if (now !== target) tween('morph', now, target, 1500, (v) => (t = v));
   });
+  // the text above the chart grows when the result is shown (headline, switch, checkbox); the chart must stay exactly
+  // where the reader is looking, so the page is shifted by that growth, instantly and without any visible motion
+  let plotEl = $state<HTMLElement>();
   async function show() {
+    const before = plotEl?.getBoundingClientRect().top;
     phase = 'shown';
     reveal = 0;
     tween('reveal', 0, 1, 1300, (v) => (reveal = v));
     await tick();
     readout?.focus({ preventScroll: true });
-    glideTo(plotEl); // gently bring the chart to the top: the bars grow in view, the readout follows below // the chart above is what the reader should see; the readout announces itself (aria-live)
+    const after = plotEl?.getBoundingClientRect().top;
+    if (before !== undefined && after !== undefined && Math.abs(after - before) > 1) window.scrollBy({ top: after - before, behavior: 'instant' });
   }
 
   /* geometry */

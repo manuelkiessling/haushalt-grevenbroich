@@ -116,7 +116,7 @@ Alle Beträge sind Nominalwerte, also Euro des jeweiligen Jahres. Steigt eine Za
 
 ## Runden und Summen
 
-Gerechnet wird intern auf den Cent genau. Angezeigt wird gerundet, meist auf 0,1 Mio. €. Gerundete Teile ergeben deshalb nicht immer exakt die gerundete Summe. Zeigen wir nur einige Teile eines Ganzen, steht der Rest als „Übrige“ dabei, damit nichts fehlt.
+Gerechnet wird intern auf den Cent genau. Angezeigt wird gerundet: ab einer Million Euro meist auf 0,1 Mio. €, darunter auf ganze Tausend Euro und unter 10.000 € auf ganze Euro. Gerundete Teile ergeben deshalb nicht immer exakt die gerundete Summe. Zeigen wir nur einige Teile eines Ganzen, steht der Rest als „Übrige“ dabei, damit nichts fehlt.
 
 Flächen, Längen und Höhen in Grafiken sind proportional zu den Beträgen. Achsen beginnen bei null; die einzige Ausnahme ist die Ansicht „Erträge und Aufwendungen“ der Zeitreihe, dort steht es unter der Grafik. Automatisch getestet sind die Skalen, mit denen die Seite alle Balken und Säulen zeichnet, und die Ströme im Abschnitt über die Erträge: Jeder ist so dick wie sein Betrag, und zusammen sind sie genau so lang wie der Balken der Aufwendungen. Kreis- und Flächenaufteilungen berechnet die Bibliothek d3 aus den Beträgen.
 
