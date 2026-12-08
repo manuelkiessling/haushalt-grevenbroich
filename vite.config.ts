@@ -115,6 +115,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: page('index.html'),
+        // strasse/ and jahr/ are redirects to the start page for now; their page code (src/pages/strasse, src/pages/jahr)
+        // is not built. To bring a view back, copy src/pages/<name>/entry.html over <name>/index.html.
         strasse: page('strasse/index.html'),
         diagramme: page('diagramme/index.html'),
         jahr: page('jahr/index.html'),

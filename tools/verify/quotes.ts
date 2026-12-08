@@ -1,6 +1,7 @@
 /**
  * data/quotes.json: figures the site quotes from the running text of a document (not from its tables). Each must
- * appear verbatim on the cited page, and each value must appear verbatim in the quote. The text of a page is the one
+ * appear verbatim on the cited page, each value must appear verbatim in the quote, and the year (or span of years)
+ * each value is keyed by must be named in the quote too – pages take their year labels from these keys. The text of a page is the one
  * our PDF reader extracted (data/raw/<file>.pages.txt, written by `npm run extract`).
  */
 import { existsSync, readFileSync } from 'node:fs';
@@ -41,6 +42,12 @@ export function checkQuotes(quotes: Quote[], sources: Array<{ id: string; file: 
     for (const v of q.values) {
       comparisons++;
       if (!q.verbatim.includes(v.printed)) failures.push(`Zitat ${q.id}: Wert "${v.printed}" nicht im Zitat`);
+      // the key is the year (or the span of years) the value is for, and the pages label the value with it: the
+      // quote itself must name that year, or the label would be our reading rather than the document's
+      comparisons++;
+      const m = /^(\d{4})(?:-(\d{4}))?$/.exec(v.key);
+      if (!m) failures.push(`Zitat ${q.id}: Schlüssel "${v.key}" ist kein Jahr und keine Jahresspanne`);
+      else for (const y of [m[1], m[2]].filter(Boolean)) if (!new RegExp(`\\b${y}\\b`).test(q.verbatim)) failures.push(`Zitat ${q.id}: Jahr ${y} (Schlüssel "${v.key}") steht nicht im Zitat`);
       try {
         parsePrinted(v.printed);
       } catch (e) {

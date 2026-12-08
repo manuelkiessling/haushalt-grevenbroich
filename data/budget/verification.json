@@ -1,5 +1,5 @@
 {
- "comparisons": 116099,
+ "comparisons": 116138,
  "years": [
   {
    "year": 2027,
@@ -10,7 +10,7 @@
     "title": "Haushaltsentwurf 2027 (eingebracht in der Ratssitzung am 03.12.2026)",
     "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Entwurf_Haushalt_2027.pdf"
    },
-   "comparisons": 31617,
+   "comparisons": 31654,
    "checks": [
     {
      "id": "struktur",
@@ -185,8 +185,14 @@
      "id": "eigenkapital",
      "group": "Rücklagen und Schulden",
      "description": "Die Übersicht über die Entwicklung des Eigenkapitals ist in sich stimmig, und ihre Jahresergebnisse sind die des Gesamtergebnisplans",
-     "comparisons": 11,
-     "failures": []
+     "comparisons": 13,
+     "failures": [
+      {
+       "text": "Eigenkapital 2025 (S. 105) = Eigenkapital 2024 laut Anmerkung + Jahresergebnis 2025 − Verlustvortrag 2025: erwartet 112.053.129,96, gefunden 111.640.958,35 (Differenz -412.171,61)",
+       "known": "2027-eigenkapital-2025",
+       "explanation": "Laut Anmerkung zur Übersicht betrug das Eigenkapital Ende 2024 laut testiertem Jahresabschluss 133.577.226,41 €. Mit dem vorläufigen Jahresergebnis 2025 wären es Ende 2025 111.640.958,35 €; die Übersicht nennt 112.053.129,96 €. Der Unterschied von 412.171,61 € ist genau der Betrag, den der Gesamtergebnisplan für 2025 nachrichtlich als „Verrechnungssaldo“ mit der allgemeinen Rücklage ausweist (S. 147): Erträge und Aufwendungen beim Abgang von Vermögen, die direkt mit der Rücklage verrechnet werden. Die Übersicht zeigt diese Buchung nicht gesondert. Wir verwenden die Summen der Übersicht."
+      }
+     ]
     },
     {
      "id": "verbindlichkeiten",
@@ -297,7 +303,7 @@
      "id": "zitate",
      "group": "Kontext",
      "description": "Zahlen aus dem Fließtext stehen wörtlich auf der angegebenen Seite",
-     "comparisons": 20,
+     "comparisons": 55,
      "failures": []
     },
     {
@@ -318,7 +324,7 @@
     "title": "Haushaltsplan 2026 (beschlossen)",
     "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Haushaltsplan_2026.pdf"
    },
-   "comparisons": 31329,
+   "comparisons": 31331,
    "checks": [
     {
      "id": "struktur",
@@ -664,7 +670,7 @@
      "id": "eigenkapital",
      "group": "Rücklagen und Schulden",
      "description": "Die Übersicht über die Entwicklung des Eigenkapitals ist in sich stimmig, und ihre Jahresergebnisse sind die des Gesamtergebnisplans",
-     "comparisons": 12,
+     "comparisons": 14,
      "failures": [
       {
        "text": "Eigenkapital 2024 (S. 97) = Eigenkapital 2023 + Jahresergebnis 2024 − Verlustvortrag 2024: erwartet 133.135.780,67, gefunden 133.112.108,97 (Differenz -23.671,70)",
@@ -1575,6 +1581,199 @@
    ]
   },
   {
+   "id": "kreisumlage-erhoehung-angekuendigt",
+   "year": 2027,
+   "title": "Der Kreis hat eine höhere Kreisumlage angekündigt",
+   "explanation": "Nach Abschluss der Planung hat der Rhein-Kreis Neuss angekündigt, den Hebesatz der Kreisumlage für 2027 von 35,87 % auf 40,87 % anzuheben. Laut Vorbericht stiege die Kreisumlage damit von rd. 48,8 Mio. € auf 57 Mio. €; im Entwurf sind 50,5 Mio. € eingeplant. Kommt der Kreis der Bitte der Städte und Gemeinden um eine niedrigere Umlage nicht nach, „müssten“ laut Vorbericht zusätzlich veranschlagt werden: rd. 6,6 Mio. € für 2027, rd. 6,6 Mio. € für 2028, rd. 6,8 Mio. € (im Satz ohne Jahreszahl, gemeint ist wohl 2029) und rd. 7,1 Mio. € für 2030. Die Aufwendungen und Jahresergebnisse 2027 bis 2030 des Entwurfs, und damit dieser Website, enthalten diese Beträge nicht.",
+   "affects": [
+    {
+     "scope": "plan",
+     "kind": "ergebnisplan",
+     "unit": "gesamt",
+     "column": "2027",
+     "rows": [
+      "15",
+      "17",
+      "18",
+      "22",
+      "26",
+      "28"
+     ]
+    },
+    {
+     "scope": "plan",
+     "kind": "ergebnisplan",
+     "unit": "gesamt",
+     "column": "2028",
+     "rows": [
+      "15",
+      "17",
+      "18",
+      "22",
+      "26",
+      "28"
+     ]
+    },
+    {
+     "scope": "plan",
+     "kind": "ergebnisplan",
+     "unit": "gesamt",
+     "column": "2029",
+     "rows": [
+      "15",
+      "17",
+      "18",
+      "22",
+      "26",
+      "28"
+     ]
+    },
+    {
+     "scope": "plan",
+     "kind": "ergebnisplan",
+     "unit": "gesamt",
+     "column": "2030",
+     "rows": [
+      "15",
+      "17",
+      "18",
+      "22",
+      "26",
+      "28"
+     ]
+    },
+    {
+     "scope": "plan",
+     "kind": "ergebnisplan",
+     "unit": "16",
+     "column": "2027",
+     "rows": [
+      "15",
+      "17",
+      "18",
+      "22",
+      "26",
+      "29",
+      "31"
+     ]
+    },
+    {
+     "scope": "plan",
+     "kind": "ergebnisplan",
+     "unit": "16",
+     "column": "2028",
+     "rows": [
+      "15",
+      "17",
+      "18",
+      "22",
+      "26",
+      "29",
+      "31"
+     ]
+    },
+    {
+     "scope": "plan",
+     "kind": "ergebnisplan",
+     "unit": "16",
+     "column": "2029",
+     "rows": [
+      "15",
+      "17",
+      "18",
+      "22",
+      "26",
+      "29",
+      "31"
+     ]
+    },
+    {
+     "scope": "plan",
+     "kind": "ergebnisplan",
+     "unit": "16",
+     "column": "2030",
+     "rows": [
+      "15",
+      "17",
+      "18",
+      "22",
+      "26",
+      "29",
+      "31"
+     ]
+    },
+    {
+     "scope": "plan",
+     "kind": "ergebnisplan",
+     "unit": "16011",
+     "column": "2027",
+     "rows": [
+      "15",
+      "17",
+      "18",
+      "22",
+      "26",
+      "29",
+      "31"
+     ]
+    },
+    {
+     "scope": "plan",
+     "kind": "ergebnisplan",
+     "unit": "16011",
+     "column": "2028",
+     "rows": [
+      "15",
+      "17",
+      "18",
+      "22",
+      "26",
+      "29",
+      "31"
+     ]
+    },
+    {
+     "scope": "plan",
+     "kind": "ergebnisplan",
+     "unit": "16011",
+     "column": "2029",
+     "rows": [
+      "15",
+      "17",
+      "18",
+      "22",
+      "26",
+      "29",
+      "31"
+     ]
+    },
+    {
+     "scope": "plan",
+     "kind": "ergebnisplan",
+     "unit": "16011",
+     "column": "2030",
+     "rows": [
+      "15",
+      "17",
+      "18",
+      "22",
+      "26",
+      "29",
+      "31"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "doc": "Entwurf_Haushalt_2027",
+     "pages": [
+      53,
+      77
+     ]
+    }
+   ]
+  },
+  {
    "id": "verlustvortrag-2030",
    "year": 2027,
    "title": "Das Eigenkapital 2030 ohne den Verlustvortrag",
@@ -1601,7 +1800,7 @@
    "id": "verbindlichkeiten-ende-2027-geschaetzt",
    "year": 2027,
    "title": "Die Schulden Ende 2027 sind ein Platzhalter",
-   "explanation": "Wie hoch die Liquiditätskredite Ende 2027 sein werden, ist laut Haushalt nicht absehbar. Die Tabelle setzt dafür und für die Positionen 4 bis 9 den Mittelwert der letzten drei Jahre an. „Sonstige Verbindlichkeiten“ und „Erhaltene Anzahlungen“ stehen in dieser Spalte mit genau demselben Betrag (27.102.262,75 €); das deutet auf einen Übertragungsfehler hin. Belastbar ist in dieser Spalte nur der Wert der Investitionskredite (Bestand Ende 2026 plus geplante Kreditaufnahme 2027 von 39,5 Mio. € abzüglich Tilgung).",
+   "explanation": "Wie hoch die Liquiditätskredite Ende 2027 sein werden, ist laut Haushalt nicht absehbar. Die Tabelle setzt dafür und für die Positionen 4 bis 9 den Mittelwert der letzten drei Jahre an. „Sonstige Verbindlichkeiten“ und „Erhaltene Anzahlungen“ stehen in dieser Spalte mit genau demselben Betrag (27.102.262,75 €); das deutet auf einen Übertragungsfehler hin. Am ehesten belastbar ist in dieser Spalte der Wert der Investitionskredite: der Stand vom 16.11.2026 plus die geplante Kreditaufnahme 2027 von 39,5 Mio. € abzüglich Tilgung. Ein Kredit über 15 Mio. €, der laut Vorbericht 2026 noch aufgenommen werden muss, ist darin nicht enthalten.",
    "affects": [
     {
      "scope": "liabilities",
@@ -1612,7 +1811,29 @@
     {
      "doc": "Entwurf_Haushalt_2027",
      "pages": [
-      101
+      101,
+      78
+     ]
+    }
+   ]
+  },
+  {
+   "id": "liquiditaetskredite-stand-november-2026",
+   "year": 2027,
+   "title": "Die Schulden „Ende 2026“ sind ein Stand vom 16. November",
+   "explanation": "Die mittlere Spalte der Schuldenübersicht soll den Stand zu Beginn des Jahres 2027 zeigen. Laut Fußnote ist es der Stand vom 16.11.2026: kein Jahresendwert und nicht abgerechnet. Die Fußnote widerspricht sich dabei selbst; sie nennt ihn einen „vorläufigen Wert 31.12.2025 mit Stichtag vom 16.11.2026“, eine weitere Fußnote derselben Seite den „Bilanzwert 31.12.2026 mit Stichtag 16.11.2026“. Wir zeigen ihn als Stand vom 16.11.2026. Bei den Investitionskrediten fehlt darin laut Vorbericht ein Kredit über 15 Mio. €, der 2026 noch aufgenommen werden muss.",
+   "affects": [
+    {
+     "scope": "liabilities",
+     "column": "beginnHaushaltsjahr"
+    }
+   ],
+   "sources": [
+    {
+     "doc": "Entwurf_Haushalt_2027",
+     "pages": [
+      101,
+      78
      ]
     }
    ]
@@ -1651,7 +1872,7 @@
    "id": "gesamtschule-kosten",
    "year": 2027,
    "title": "Was kostet die dritte Gesamtschule insgesamt?",
-   "explanation": "Der Haushalt zeigt nur die Zahlungen ab 2027 (14,2 Mio. € in 2027, 2,9 Mio. € in 2028, 0,24 Mio. € in 2029). Die Gesamtkosten sind über die Jahre unterschiedlich genannt worden: rund 33 Mio. € in der Ursprungsplanung (Haushalt 2021), 45 Mio. € für 2024–2027 im Haushalt 2024, rund 47,2 Mio. € in einem Pressebericht (Juli 2025) und rund 40 Mio. € in einer Mitteilung der Stadt (April 2026). Die Zahlen beziehen sich teils auf unterschiedliche Zeiträume und Leistungsumfänge; eine aktuelle Gesamtkostenaufstellung ist nicht veröffentlicht.",
+   "explanation": "Die Investitionsliste des Entwurfs enthält die Zahlungen ab 2027 (14,2 Mio. € in 2027, 2,9 Mio. € in 2028, 0,24 Mio. € in 2029). Der Vorbericht nennt dazu die Ansätze seit 2023 (2023: 2 Mio. €, mit Nachtrag 4 Mio. €; 2024: 10 Mio. €; 2025: 5,1 Mio. €; 2026: 16,3 Mio. €) und was tatsächlich ausgezahlt wurde: rd. 1,1 Mio. € in 2024 und rd. 2,8 Mio. € in 2025. Das Lehrschwimmbecken ist seit dem Haushalt 2025 eine eigene Maßnahme. Die Gesamtkosten sind über die Jahre unterschiedlich genannt worden: rund 33 Mio. € in der Ursprungsplanung (Haushalt 2021), 45 Mio. € für 2024–2027 im Haushalt 2024, rund 47,2 Mio. € in einem Pressebericht (Juli 2025) und rund 40 Mio. € in einer Mitteilung der Stadt (April 2026). Die Zahlen beziehen sich teils auf unterschiedliche Zeiträume und Leistungsumfänge; eine aktuelle Gesamtkostenaufstellung ist nicht veröffentlicht.",
    "affects": [
     {
      "scope": "investment",
@@ -2462,6 +2683,24 @@
     {
      "check": "verbindlichkeiten",
      "text": "Verbindlichkeiten (S. 101) Ende des Haushaltsjahres Position 9: erwartet 215.330.206,43, gefunden 215.330.206,44 (Differenz 0,01)"
+    }
+   ]
+  },
+  {
+   "id": "2027-eigenkapital-2025",
+   "year": 2027,
+   "title": "Eigenkapital 2025: eine Verrechnung mit der Rücklage fehlt in der Übersicht",
+   "explanation": "Laut Anmerkung zur Übersicht betrug das Eigenkapital Ende 2024 laut testiertem Jahresabschluss 133.577.226,41 €. Mit dem vorläufigen Jahresergebnis 2025 wären es Ende 2025 111.640.958,35 €; die Übersicht nennt 112.053.129,96 €. Der Unterschied von 412.171,61 € ist genau der Betrag, den der Gesamtergebnisplan für 2025 nachrichtlich als „Verrechnungssaldo“ mit der allgemeinen Rücklage ausweist (S. 147): Erträge und Aufwendungen beim Abgang von Vermögen, die direkt mit der Rücklage verrechnet werden. Die Übersicht zeigt diese Buchung nicht gesondert. Wir verwenden die Summen der Übersicht.",
+   "affects": [
+    {
+     "scope": "equity",
+     "column": "2025"
+    }
+   ],
+   "failures": [
+    {
+     "check": "eigenkapital",
+     "text": "Eigenkapital 2025 (S. 105) = Eigenkapital 2024 laut Anmerkung + Jahresergebnis 2025 − Verlustvortrag 2025: erwartet 112.053.129,96, gefunden 111.640.958,35 (Differenz -412.171,61)"
     }
    ]
   },

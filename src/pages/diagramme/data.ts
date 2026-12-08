@@ -200,7 +200,7 @@ export const CAT_LABEL: Record<Cat, string> = {
   gebuehren: 'Gebühren',
   uebrige: 'Übrige',
 };
-export type Pic = 'gap' | 'factory' | 'payslip' | 'house' | 'trolley' | 'dog' | 'land' | 'grant' | 'ticket' | 'coins';
+export type Pic = 'gap' | 'factory' | 'payslip' | 'house' | 'trolley' | 'levy' | 'land' | 'grant' | 'ticket' | 'coins';
 export interface FlowPart {
   label: string;
   cat: Cat;
@@ -283,6 +283,8 @@ export function flow(year: number): FlowYear {
 
   const one = (label: string, cat: Cat, value: Value): FlowPart[] => [{ label, cat, value }];
   const small = SMALL_TAXES.map(tax);
+  /** the largest of the small taxes this year names the group, so the label does not suggest a weighting of its own */
+  const largestSmall = [...small].sort((a, b) => b.value.v - a.value.v)[0];
   const grund = [tax('grundsteuerA'), tax('grundsteuerB')];
 
   const sources: FlowSource[] = [
@@ -330,11 +332,11 @@ export function flow(year: number): FlowYear {
     },
     {
       id: 'klein',
-      payer: 'Hunde und mehr',
-      what: 'Kleine Steuern',
-      pic: 'dog',
-      who: 'Steuern, die die Stadt selbst erhebt: Hundesteuer, Vergnügungssteuer, Wettbürosteuer und Zweitwohnungssteuer.',
-      parts: one('Kleine Steuern', 'steuern', combine(small.map((x) => x.value))),
+      payer: 'Kleinere Steuern',
+      what: `${largestSmall.label.replace(/\s+für\s.*$/, '')} u. a.`,
+      pic: 'levy',
+      who: 'Steuern, die die Stadt selbst erhebt: Vergnügungssteuer, Hundesteuer, Wettbürosteuer und Zweitwohnungssteuer. Welche wie viel bringt, steht in der Aufstellung.',
+      parts: one('Kleinere Steuern', 'steuern', combine(small.map((x) => x.value))),
       items: small.map((x) => ({ label: x.label, value: x.value })),
       value: combine(small.map((x) => x.value)),
     },
@@ -475,16 +477,18 @@ export function ghosts(): Array<{ budget: number; ref: Ref; points: Array<{ year
 
 export const equityPoints = () => equity();
 export const debtPoints = () => debt();
-export const limits = () => {
-  const now = quote('liquiditaetskredite-hoechstbetrag-2027');
-  const before = quote('liquiditaetskredite-hoechstbetrag-bisher');
-  const [nowKey, nowVal] = Object.entries(now.values)[0];
-  const [beforeKey, beforeVal] = Object.entries(before.values)[0];
-  return [
-    { key: beforeKey.replace('-', '–'), cents: beforeVal.cents, printed: beforeVal.printed, ref: before.ref, verbatim: before.verbatim },
-    { key: nowKey, cents: nowVal.cents, printed: nowVal.printed, ref: now.ref, verbatim: now.verbatim },
-  ];
-};
+/**
+ * The Höchstbeträge of the Liquiditätskredite, year by year as the Vorbericht lists them: each with the span of years
+ * it applied to (from the verified quote's keys, "2023-2026" → 2023 to 2026).
+ */
+export const limits = () =>
+  ['liquiditaetskredite-hoechstbetrag-bisher', 'liquiditaetskredite-hoechstbetrag-2027'].flatMap((id) => {
+    const q = quote(id);
+    return Object.entries(q.values).map(([key, v]) => {
+      const [from, to = from] = key.split('-').map(Number);
+      return { id, key: key.replace('-', '–'), from, to, cents: v.cents, printed: v.printed, ref: q.ref, verbatim: q.verbatim };
+    });
+  });
 export { flagObjects };
 
 /* ---------- Takt 6: was gebaut wird ---------- */

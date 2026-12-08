@@ -41,7 +41,7 @@ Weitere Tests sichern die Darstellung ab:
 
 - Die Seiten bekommen ihre Zahlen nur aus dem geprüften Datensatz. Ein fest in den Seitencode getippter Betrag lässt den Test scheitern.
 - Jede Markierung, die zu einer gezeigten Zahl gehört, muss auf der Seite zu sehen sein.
-- Balken, Flächen und Kästchen sind maßstabsgetreu.
+- Die Skalen, mit denen Balken und Säulen gezeichnet werden, sind maßstabsgetreu, ebenso die Ströme der Ertragsgrafik.
 - Eine absichtlich verfälschte Zahl wird von der Prüfung gefunden.
 
 Diese Prüfungen laufen bei jedem Bau. Schlägt eine fehl, wird nichts veröffentlicht.
@@ -73,8 +73,8 @@ Die Website ist statisch: keine Datenbank, keine Anmeldung, kein Server, der etw
 liest [pdf.js](https://mozilla.github.io/pdf.js/).
 
 Die Website setzt keine Cookies, speichert nichts im Browser und lädt nichts von fremden Servern, auch keine Schriften. Dafür sorgt eine
-Sicherheitsrichtlinie (Content-Security-Policy), die in jeder Seite steht und zusätzlich vom Server geschickt wird. Nach jedem Bau prüft
-ein Programm, dass das so bleibt.
+Sicherheitsrichtlinie (Content-Security-Policy), die in jeder Seite steht. Auf dem Webspace schickt der Server sie zusätzlich mit; die
+Vorschau auf GitHub Pages hat nur die Fassung in den Seiten. Nach jedem Bau prüft ein Programm, dass das so bleibt.
 
 Quelltext, ausgelesene Daten, Prüfungen und Original-PDFs liegen
 [auf GitHub](https://github.com/manuelkiessling/haushalt-grevenbroich), unter MIT-Lizenz. Alles lässt sich dort nachrechnen.

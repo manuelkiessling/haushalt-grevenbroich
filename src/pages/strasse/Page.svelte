@@ -468,7 +468,7 @@
         </p>
         <details class="more">
           <summary>Mehr dazu</summary>
-          <Bars label="Liquiditätskredite am Jahresende" max={maxNew} rows={debtKnown.map((d) => ({ key: d.date, label: d.label, value: liquidity(d) }))} />
+          <Bars label="Liquiditätskredite am Stichtag" max={maxNew} rows={debtKnown.map((d) => ({ key: d.date, label: d.label, value: liquidity(d) }))} />
           <p>„{qMax.verbatim}“ <SourceLink src={qMax.ref} form="short" /> „{qMaxBefore.verbatim}“ <SourceLink src={qMaxBefore.ref} form="short" /></p>
           <p class="small">
             Für Ende {YEAR} nennt der Entwurf nur einen Platzhalter; wir zeigen ihn nicht.

@@ -8,10 +8,12 @@ Diese Website ist kein Angebot der Stadt Grevenbroich. Sie bewertet den Haushalt
 
 Alle Beträge stammen aus Dokumenten, die die Stadt Grevenbroich veröffentlicht hat:
 
-- der Entwurf des Haushalts 2027, den die Verwaltung am 3. Dezember 2026 in den Rat eingebracht hat (beschlossen ist er noch nicht),
-- die Haushaltspläne 2024, 2025 und 2026,
-- die Jahresabschlüsse 2020 bis 2023,
-- dazu Einwohnerzahlen aus dem Open-Data-Portal des Rhein-Kreises Neuss.
+- der [Entwurf des Haushalts 2027](https://www.grevenbroich.de/fileadmin/Haushalt/Entwurf_Haushalt_2027.pdf), den die Verwaltung am 3. Dezember 2026 in den Rat eingebracht hat (beschlossen ist er noch nicht),
+- die Haushaltspläne [2024](https://www.grevenbroich.de/fileadmin/Haushalt/Haushalt_2024_web.pdf), [2025](https://www.grevenbroich.de/fileadmin/Haushalt/Haushalt_2025.pdf) und [2026](https://www.grevenbroich.de/fileadmin/Haushalt/Haushaltsplan_2026.pdf),
+- die Jahresabschlüsse [2020](https://www.grevenbroich.de/fileadmin/Haushalt/Jahresabschluss_2020.pdf), [2021](https://www.grevenbroich.de/fileadmin/Haushalt/Jahresabschluss_2021.pdf), [2022](https://www.grevenbroich.de/fileadmin/Haushalt/Jahresabschluss_2022.pdf) und [2023](https://www.grevenbroich.de/fileadmin/Haushalt/Jahresabschluss_2023.pdf),
+- dazu Einwohnerzahlen aus dem [Open-Data-Portal des Rhein-Kreises Neuss](https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-bevoelkerungsentwicklung/).
+
+Die Links führen zu den Dateien auf der Website der Stadt. Falls die Stadt eine Datei ersetzt oder entfernt: Die Fassungen, die wir ausgelesen haben, liegen [im Repository des Projekts](https://github.com/manuelkiessling/haushalt-grevenbroich/tree/main/data/raw).
 
 Jede Datei ist mit Abrufdatum und Prüfsumme (SHA-256) im Quellenverzeichnis des Projekts verzeichnet, und wir lesen die Zahlen nur aus genau diesen Dateien. Ändert die Stadt eine Datei, bemerken wir das.
 
@@ -23,15 +25,16 @@ Für dasselbe Jahr finden sich oft mehrere Zahlen. Ein Beispiel: Der Haushalt 20
 
 | Kennzeichnung | Bedeutung | Quelle |
 |---|---|---|
-| **Ist** | Was tatsächlich eingenommen und ausgegeben wurde, abgerechnet im Jahresabschluss | Jahresabschlüsse 2020–2023 |
+| **Ist** | Was tatsächlich eingenommen und ausgegeben wurde, abgerechnet im Jahresabschluss | Jahresabschlüsse 2020–2023; das Eigenkapital Ende 2024 aus dem testierten Abschluss, wie der Entwurf 2027 es nennt |
 | **Ist, vorläufig** | Abgerechnet, aber der Jahresabschluss ist noch nicht veröffentlicht oder noch nicht festgestellt | 2024 aus dem Haushalt 2026, 2025 aus dem Entwurf 2027 |
+| **Stand am Stichtag** | Ein Kontostand an einem Tag im laufenden Jahr, weder Jahresendwert noch abgerechnet | Schulden laut Entwurf 2027, Stand 16.11.2026 |
 | **Beschlossen** | Was der Rat für das Jahr eingeplant hat (der „Ansatz“) | jeweils der Haushalt dieses Jahres |
 | **Entwurf** | Was die Verwaltung für 2027 vorschlägt; der Rat kann es noch ändern | Entwurf 2027 |
 | **Planung** | Die mittelfristige Vorausschau der Verwaltung, kein Beschluss | 2028–2030 aus dem Entwurf 2027 |
 
 Dazu einige Einzelheiten:
 
-- Laut Entwurf 2027 ist der Jahresabschluss 2024 geprüft, auf der Website der Stadt aber nicht veröffentlicht. Für 2024 verwenden wir deshalb das vorläufige Ergebnis.
+- Laut Entwurf 2027 ist der Jahresabschluss 2024 geprüft, auf der Website der Stadt aber nicht veröffentlicht. Für Erträge, Aufwendungen und Ergebnis 2024 verwenden wir deshalb das vorläufige Ergebnis. Nur die Summe des Eigenkapitals Ende 2024 nennt der Entwurf aus dem testierten Abschluss; sie zeigen wir als Ist.
 - Bei 2022 und 2023 lagen die vorläufigen Jahresergebnisse um 267.000 € bzw. 63.000 € neben dem späteren Abschluss. Die Abweichungen weist das Prüfprotokoll aus.
 - Der Ansatz eines Jahres kommt aus dem Haushalt dieses Jahres. Der folgende Haushalt druckt ihn noch einmal zum Vergleich ab. Weichen beide Fassungen voneinander ab, gilt die beschlossene Fassung. Die Abweichung markieren wir.
 - Planwerte aus älteren Haushalten zeigen wir nur als „damals geplant“. Daran sieht man, wie sich die Erwartungen verändert haben.
@@ -51,20 +54,20 @@ Der Haushalt gliedert die Aufgaben der Stadt in 16 Produktbereiche (etwa „Schu
 
 Die Bereiche „verrechnen“ auch untereinander Leistungen (interne Leistungsbeziehungen). In der Gesamtsumme heben sich diese Verrechnungen auf. Wenn wir Bereiche nebeneinanderstellen, verwenden wir die Werte **vor** diesen Verrechnungen. Sonst würde dieselbe Leistung doppelt erscheinen.
 
-Ein besonderer Bereich ist „Allgemeine Finanzwirtschaft“. Dort stehen die großen Steuern, die Schlüsselzuweisungen des Landes und die Kreisumlage. Er „kostet“ nicht, er finanziert die anderen. Wir zeigen ihn deshalb getrennt.
+Ein besonderer Bereich ist „Allgemeine Finanzwirtschaft“. Bei den Erträgen stehen dort die großen Steuern und die Schlüsselzuweisungen des Landes, bei den Aufwendungen vor allem die Kreisumlage: Im Entwurf 2027 sind es 50,5 von 62,4 Mio. €. Eine Fachaufgabe der Stadt ist das nicht. In der Aufteilung der Aufwendungen zählt der Bereich deshalb mit, ist aber grau statt farbig.
 
 ## Woher die Erträge im Einzelnen kommen
 
 Der Ergebnisplan nennt nur Gruppen, zum Beispiel „Steuern und ähnliche Abgaben“. Welche Steuern darin stecken, steht im Vorbericht jedes Haushalts: Gewerbesteuer, Grundsteuer, die Anteile der Stadt an Einkommen- und Umsatzsteuer, die kleineren Steuern und die Kompensationsleistungen des Landes. Die Schlüsselzuweisungen des Landes nennt der Haushalt in den Erläuterungen zum Produkt 16011.
 
-- Es sind geplante Werte. Jeder Haushalt nennt die Steuerarten nur für sein eigenes Jahr, als Ansatz. Für vergangene Jahre zeigen wir deshalb, was geplant war, nicht was tatsächlich hereinkam. Wir vergleichen sie nur mit anderen geplanten Werten.
+- Es sind geplante Werte. Jeder Haushalt nennt die Steuerarten nur für sein eigenes Jahr, als Ansatz. Für vergangene Jahre zeigen wir deshalb, was geplant war, nicht was tatsächlich hereinkam. Wir vergleichen sie nur mit anderen geplanten Werten. Die Schlüsselzuweisungen nennt ein Haushalt auch für das Vorjahr und die Planungsjahre; auch bei ihnen nehmen wir den Ansatz aus dem Haushalt des jeweiligen Jahres.
 - Die Summe wird geprüft. Die Steuerarten ergeben zusammen auf den Cent die Steuern im Gesamtergebnisplan. Die Schlüsselzuweisungen müssen in die Zuwendungen des Produkts 16011 passen, und jeder Haushalt nennt die Schlüsselzuweisung des Vorjahres so, wie der vorige Haushalt sie geplant hatte.
 - Im Haushalt 2024 ist die Tabelle mit „Ansatz 2023“ überschrieben. Ihre Summe passt aber genau zum Ansatz 2024. Wir lesen sie als 2024 und markieren die Stelle.
 - Wo wir zeigen, von wem eine Steuer stammt (Grundbesitz, Unternehmen, Lohn- und Einkommensteuer), beschreiben wir, wie die Steuer allgemein erhoben wird. Wer sie im Einzelfall wirtschaftlich trägt, etwa Mieter über die Nebenkosten, sagt der Haushalt nicht.
 
 ## Der globale Minderaufwand
 
-Der Haushalt enthält einen „globalen Minderaufwand“, für 2027 3,9 Mio. €. Das ist keine konkrete Einsparung. Es ist die rechtlich erlaubte Annahme, dass im Lauf des Jahres nicht alle eingeplanten Mittel ausgegeben werden. Wir zeigen das Jahresergebnis deshalb immer vor und nach dieser Annahme.
+Der Haushalt enthält einen „globalen Minderaufwand“, für 2027 3,9 Mio. €. Das ist keine konkrete Einsparung. Es ist die rechtlich erlaubte Annahme, dass im Lauf des Jahres nicht alle eingeplanten Mittel ausgegeben werden. Die Diagramme zeigen das Jahresergebnis vor dieser Annahme und sagen das dazu; das Ergebnis danach steht daneben oder in der Tabelle. 2028 macht das einen Unterschied im Vorzeichen: vor der Annahme ein Fehlbetrag, danach ein Überschuss.
 
 ## Eigenkapital und Rücklagen
 
@@ -77,13 +80,21 @@ Die „Übersicht über die Entwicklung des Eigenkapitals“ ist nicht in jedem 
 
 Einzelne Zeilen beider Tabellen lassen sich deshalb nicht direkt miteinander vergleichen. Wir verwenden nur die Zeile „Summe Eigenkapital“. Für sie gilt in beiden Fassungen dieselbe Regel, und die prüfen wir: Das Eigenkapital eines Jahres ist das Eigenkapital des Vorjahres plus das Jahresergebnis, abzüglich eines Verlustvortrags.
 
+Für Ende 2024 nennt der Entwurf 2027 in einer Anmerkung die testierte Summe des Eigenkapitals. Diese Zahl verwenden wir. Von ihr aus passt die Regel für 2025 nur mit einer Buchung direkt gegen die Rücklage, die der Gesamtergebnisplan 2027 gesondert nennt und die Übersicht nicht ausweist. Die Stelle ist markiert.
+
 Für 2030 plant die Verwaltung erstmals, 8,07 Mio. € Defizit nicht mit dem Eigenkapital zu verrechnen, sondern in spätere Jahre vorzutragen. So bleibt die Stadt unter der Schwelle für ein Haushaltssicherungskonzept. Die Tabelle nennt 81,5 Mio. € Eigenkapital. Mit dem Verlustvortrag wären es 73,4 Mio. €, wie der Vorbericht selbst schreibt. Wir zeigen beide Zahlen.
 
 ## Schulden
 
 Die Übersicht der Verbindlichkeiten nennt drei Stichtage: das Ende des Vorvorjahres, den Beginn des Haushaltsjahres und das Ende des Haushaltsjahres.
 
-Die erste Spalte stammt aus der Bilanz, die zweite ist ein vorläufiger Stand. Die dritte ist bei den Liquiditätskrediten nur ein Mittelwert der letzten drei Jahre, weil die tatsächliche Höhe nicht absehbar ist. Wir kennzeichnen sie als Schätzung und verwenden sie nicht für Aussagen wie „die Schulden steigen auf …“.
+Die erste Spalte stammt aus der Bilanz; im Entwurf 2027 ist das die Bilanz aus dem Entwurf des Jahresabschlusses 2025, also ein vorläufiger Wert. Die zweite soll den Stand zu Beginn des Haushaltsjahres zeigen. Weil dieses Jahr noch nicht begonnen hat, ist es laut Fußnote ein Kontostand an einem Stichtag, im Entwurf 2027 der 16.11.2026. Wir kennzeichnen ihn als „Stand am Stichtag“, nicht als Jahresendwert. Die dritte Spalte ist bei den Liquiditätskrediten nur ein Mittelwert der letzten drei Jahre, weil die tatsächliche Höhe nicht absehbar ist. Wir kennzeichnen sie als Schätzung und verwenden sie nicht für Aussagen wie „die Schulden steigen auf …“.
+
+Den Höchstbetrag der Liquiditätskredite zeigen wir für jedes Jahr so, wie der Vorbericht ihn nennt: 2022 waren es 50 Mio. €, 2023 bis 2026 75 Mio. €, für 2027 sind 170 Mio. € vorgesehen.
+
+## Die angekündigte Kreisumlage
+
+Nach Abschluss der Planung hat der Rhein-Kreis Neuss eine höhere Kreisumlage angekündigt. Im Entwurf ist sie nicht eingerechnet; der Vorbericht nennt die Beträge, die dann zusätzlich veranschlagt werden müssten. Wir zeigen den angekündigten Betrag gestrichelt neben dem eingeplanten, rechnen ihn in keine Summe und kein Ergebnis ein und markieren alle Aufwendungen und Ergebnisse 2027 bis 2030, die er betreffen würde.
 
 ## Der Bruch 2027: die Stadtbetriebe
 
@@ -107,7 +118,7 @@ Alle Beträge sind Nominalwerte, also Euro des jeweiligen Jahres. Steigt eine Za
 
 Gerechnet wird intern auf den Cent genau. Angezeigt wird gerundet, meist auf 0,1 Mio. €. Gerundete Teile ergeben deshalb nicht immer exakt die gerundete Summe. Zeigen wir nur einige Teile eines Ganzen, steht der Rest als „Übrige“ dabei, damit nichts fehlt.
 
-Flächen, Längen und Höhen in Grafiken sind proportional zu den Beträgen. Achsen beginnen bei null, außer es ist ausdrücklich anders vermerkt. Ein automatischer Test prüft das.
+Flächen, Längen und Höhen in Grafiken sind proportional zu den Beträgen. Achsen beginnen bei null; die einzige Ausnahme ist die Ansicht „Erträge und Aufwendungen“ der Zeitreihe, dort steht es unter der Grafik. Automatisch getestet sind die Skalen, mit denen die Seite alle Balken und Säulen zeichnet, und die Ströme im Abschnitt über die Erträge: Jeder ist so dick wie sein Betrag, und zusammen sind sie genau so lang wie der Balken der Aufwendungen. Kreis- und Flächenaufteilungen berechnet die Bibliothek d3 aus den Beträgen.
 
 ## Was automatisch geprüft wird
 
@@ -120,8 +131,8 @@ Bei jeder neuen Fassung dieser Website prüft ein Programm die Zahlen gegeneinan
 - **Jahresabschlüsse:** Sie sind in sich stimmig, und jeder übernimmt die Vorjahreswerte des vorigen.
 - **Eigenkapital und Schulden:** Beide Übersichten sind in sich stimmig.
 - **Steuerarten und Schlüsselzuweisungen:** Die einzelnen Steuern ergeben die Steuern im Gesamtplan; die Schlüsselzuweisungen passen zu Produkt 16011 und zum Vorjahreshaushalt.
-- **Zitate:** Zahlen, die wir aus dem Fließtext eines Dokuments zitieren, stehen wörtlich auf der angegebenen Seite.
-- **Weiterführende Quellen:** Jeder Hinweis verweist auf eine Maßnahme, die es im Haushalt wirklich gibt.
+- **Zitate:** Zahlen, die wir aus dem Fließtext eines Dokuments zitieren, stehen wörtlich auf der angegebenen Seite, und das Zitat nennt auch das Jahr, unter dem wir die Zahl zeigen.
+- **Weiterführende Quellen:** Jeder Hinweis gehört zu einer Maßnahme der Investitionsliste, einem Produkt des Haushalts oder einem Thema dieser Website, und das gibt es jeweils wirklich.
 
 Findet die Prüfung eine Abweichung, kann die Website nicht veröffentlicht werden, es sei denn, wir haben die Abweichung als Fehler im Quelldokument erkannt und erklärt. Solche Abweichungen stehen mit ihrer Erklärung im [Prüfprotokoll](../pruefprotokoll/), und jede betroffene Zahl ist auf der Website markiert.
 

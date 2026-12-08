@@ -1,4 +1,4 @@
-# Grevenbroichs Haushalt – verständlich, überprüfbar, quelloffen
+# Der Haushalt der Stadt Grevenbroich – verständlich, überprüfbar, quelloffen
 
 Eine statische Website, die den Haushalt der Stadt Grevenbroich erklärt. Er wird in Diagrammen zum Antippen und
 Vergleichen gezeigt. Jede Zahl führt mit einem Klick auf die Seite im Original-PDF der Stadt, aus der sie stammt.
@@ -30,9 +30,12 @@ PDFs der Stadt ──extract──▶ data/budget/*.json ──verify──▶ v
   Quellen), stehen in `data/caveats.json` – ebenfalls mit den betroffenen Werten.
 - **Seitendaten** (`tools/site/build-data.ts`, `npm run site-data`): die einzigen Zahlen, die die Seiten kennen, jede
   mit Fundstelle, Art (Ist, vorläufig, beschlossen, Entwurf, Planung) und Markierungen.
-- **Tests** (`npm test`): jede Zahl der Website steht genau so auf der zitierten Seite; Teile ergeben ihr Ganzes
-  oder sind markiert; jede gerenderte Seite zeigt alle Markierungen der Werte, die sie liest; kein Betrag steht fest
-  im Seitencode; Grafikskalen sind proportional; manipulierte Zahlen werden von der Prüfung gefunden.
+- **Tests** (`npm test`): jeder Wert der Seitendaten aus Ergebnis- und Finanzplänen, Jahresabschlüssen,
+  Steuerarten, Schlüsselzuweisungen, Eigenkapital, Schulden, Investitionsmaßnahmen und Hebesätzen ist genau der Wert,
+  den das Ausleseprogramm von der zitierten Seite gelesen hat (Zitate aus dem Fließtext prüft `npm run verify`
+  wörtlich gegen den Seitentext); Teile ergeben ihr Ganzes oder sind markiert; jede gerenderte Seite zeigt alle
+  Markierungen der Werte, die sie liest; kein Betrag steht fest im Seitencode; die Skalenfunktionen und die Ströme
+  der Ertragsgrafik sind proportional; manipulierte Zahlen werden von der Prüfung gefunden.
 
 Wie die Zahlen gelesen und ausgewählt werden, steht für Leserinnen und Leser in
 [`docs/kleingedrucktes.md`](docs/kleingedrucktes.md) (auf der Website: „Das Kleingedruckte“). Wie das Projekt
@@ -55,13 +58,19 @@ entstanden ist – mit KI, und wie ihre Fehler abgefangen werden – steht in [`
 
 ## Veröffentlichen
 
-`npm run build`, dann den Inhalt von `dist/` per SFTP in einen beliebigen Ordner des Webspace laden – einschließlich
-der versteckten Datei `dist/.htaccess`. Die Seite verwendet nur relative Pfade, lädt nichts von fremden Servern und
-setzt keine Cookies.
+Zwei Wege, beide mit demselben `npm run build`:
+
+- **Webspace:** `npm run build`, dann den Inhalt von `dist/` per SFTP in einen beliebigen Ordner des Webspace laden –
+  einschließlich der versteckten Datei `dist/.htaccess`.
+- **Vorschau auf GitHub Pages:** Bei jedem Push auf `main` baut `.github/workflows/pages.yml` die Website mit allen
+  Prüfungen (`npm run build`, dann `npx svelte-check`) und veröffentlicht `dist/` auf GitHub Pages. Scheitert eine
+  Prüfung, wird nichts veröffentlicht.
+
+Die Seite verwendet nur relative Pfade, lädt nichts von fremden Servern und setzt keine Cookies.
 
 Das erzwingt der Browser über eine Content-Security-Policy, die in jeder Seite steht. Auf Apache-Webspaces (z. B. IONOS)
 schickt die `.htaccess` dieselbe Richtlinie zusätzlich als HTTP-Header, dazu `frame-ancestors 'none'`, `nosniff`,
-`no-referrer` und Cache-Regeln. Sie wird beim Build aus `vite.config.ts` erzeugt; `tools/check-dist.ts` prüft nach
+`no-referrer` und Cache-Regeln. GitHub Pages wertet `.htaccess` nicht aus; dort gilt nur die Richtlinie in den Seiten. Sie wird beim Build aus `vite.config.ts` erzeugt; `tools/check-dist.ts` prüft nach
 jedem Build, dass Seiten, Skripte und `.htaccess` dazu passen.
 
 ## Lizenz

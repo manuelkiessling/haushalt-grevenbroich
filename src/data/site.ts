@@ -60,8 +60,8 @@ export const areas = (): Series[] =>
     .sort((a, b) => a.id.localeCompare(b.id));
 
 /**
- * The areas that provide services. "16 Allgemeine Finanzwirtschaft" holds the big taxes, state grants and the
- * Kreisumlage – it finances the others and is shown separately (docs/kleingedrucktes.md).
+ * The areas that provide services. "16 Allgemeine Finanzwirtschaft" holds the big taxes and state grants (income)
+ * and above all the Kreisumlage (expenses) – no service of the city's own (docs/kleingedrucktes.md).
  */
 export const FINANCE_AREA = '16';
 export const serviceAreas = () => areas().filter((a) => a.id !== FINANCE_AREA);
@@ -172,6 +172,7 @@ export function sourceUrl(ref: Ref | { doc: string }): string {
 export const STATUS_LABEL: Record<Status, string> = {
   ist: 'Ist',
   'ist-vorlaeufig': 'Ist, vorläufig',
+  stichtag: 'Stand am Stichtag',
   beschlossen: 'beschlossen',
   entwurf: 'Entwurf',
   planung: 'Planung',
@@ -180,6 +181,7 @@ export const STATUS_LABEL: Record<Status, string> = {
 export const STATUS_HELP: Record<Status, string> = {
   ist: 'tatsächlich eingenommen und ausgegeben, laut Jahresabschluss',
   'ist-vorlaeufig': 'abgerechnet, aber der Jahresabschluss ist noch nicht festgestellt oder nicht veröffentlicht',
+  stichtag: 'Stand an einem Tag im laufenden Jahr: kein Wert zum Jahresende und nicht abgerechnet',
   beschlossen: 'vom Rat für dieses Jahr beschlossen',
   entwurf: 'Vorschlag der Verwaltung, noch nicht beschlossen',
   planung: 'mittelfristige Vorausschau der Verwaltung, kein Beschluss',

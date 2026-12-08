@@ -24,11 +24,11 @@
       <path d="M2 4h3l2.4 10.5h10.8L20.6 7H6.2" />
       <circle cx="9" cy="19" r="1.7" />
       <circle cx="17" cy="19" r="1.7" />
-    {:else if pic === 'dog'}
-      <path d="M5.5 11.5h9.5l2.2-3.3h2.4l1.4 2.1-2.4 1.5v6.7" />
-      <path d="M7 18.5v-7M10 18.5v-4M15.5 18.5v-4" />
-      <path d="M5.5 11.5 3.2 8.6" />
-      <path d="M17.6 8.2 17 5.6l1.9 1.3" />
+    {:else if pic === 'levy'}
+      <path d="M5.5 2.5h9l4 4v15h-13Z" />
+      <path d="M14.5 2.5v4h4" />
+      <path d="M8 9.5h7M8 12.5h7M8 15.5h3.5" />
+      <circle cx="15" cy="17.5" r="2.2" />
     {:else if pic === 'land'}
       <path d="M3 9.5 12 4l9 5.5Z" />
       <path d="M5.5 11v6.5M9.5 11v6.5M14.5 11v6.5M18.5 11v6.5" />

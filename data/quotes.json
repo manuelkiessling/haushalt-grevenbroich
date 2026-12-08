@@ -15,10 +15,18 @@
     "id": "liquiditaetskredite-hoechstbetrag-bisher",
     "doc": "Entwurf_Haushalt_2027",
     "page": 77,
-    "verbatim": "Der Höchstbetrag war in den Jahren von 2015 bis 2021 auf 75 Mio. € festgesetzt.",
+    "verbatim": "Der Höchstbetrag war in den Jahren von 2015 bis 2021 auf 75 Mio. € festgesetzt. Im Jahr 2022 wurde der Höchstbetrag kurzfristig auf 50 Mio. € reduziert, bevor dieser ab 2023 bis einschließlich 2026 wieder auf 75 Mio. € festgesetzt wurde.",
     "values": [
       {
         "key": "2015-2021",
+        "printed": "75 Mio. €"
+      },
+      {
+        "key": "2022",
+        "printed": "50 Mio. €"
+      },
+      {
+        "key": "2023-2026",
         "printed": "75 Mio. €"
       }
     ]
@@ -27,7 +35,7 @@
     "id": "kreisumlage",
     "doc": "Entwurf_Haushalt_2027",
     "page": 77,
-    "verbatim": "Rechnungsergebnis 2024 von rd. 39,1 Mio. € auf 48,8 Mio. € in 2026 und auf 50,5 Mio. €",
+    "verbatim": "Die Kreisumlagezahlungen haben sich im Vergleich zum Rechnungsergebnis 2024 von rd. 39,1 Mio. € auf 48,8 Mio. € in 2026 und auf 50,5 Mio. € - eingeplanter Betrag im vorliegenden Entwurf – in 2027 erhöht.",
     "values": [
       {
         "key": "2024",
@@ -44,10 +52,46 @@
     ]
   },
   {
+    "id": "kreisumlage-angekuendigt",
+    "doc": "Entwurf_Haushalt_2027",
+    "page": 53,
+    "verbatim": "Demnach wird der Hebesatz der Kreisumlage von 35,87 % (2026) auf 40,87 % (2027) angehoben. Dies bedeutet, dass die Aufwendungen aus der Kreisumlage von rd. 48,8 Mio. € auf 57 Mio. € ansteigen.",
+    "values": [
+      {
+        "key": "2026",
+        "printed": "48,8 Mio. €"
+      },
+      {
+        "key": "2027",
+        "printed": "57 Mio. €"
+      }
+    ]
+  },
+  {
+    "id": "kreisumlage-mehraufwand",
+    "doc": "Entwurf_Haushalt_2027",
+    "page": 53,
+    "verbatim": "Falls der Rhein-Kreis Neuss der Aufforderung der kreisangehörigen Städte und Gemeinden nicht nachkommt, eine Reduzierung des angekündigten Kreisumlagehebesatzes zum Beispiel durch die volle Ausschöpfung des globalen Minderaufwandes (bisher nur 0,5 % einkalkuliert bei möglichen 2%) durchzuführen, dann müssten in den endgültigen Haushaltsplan 2027 Mehraufwendungen der Kreisumlage in Höhe von rd. 6,6 Mio. € für 2027, rd. 6,6 Mio. € für 2028, rd. 6,8 Mio. € und rd. 7,1 Mio. € für 2030 zusätzlich veranschlagt werden.",
+    "values": [
+      {
+        "key": "2027",
+        "printed": "6,6 Mio. €"
+      },
+      {
+        "key": "2028",
+        "printed": "6,6 Mio. €"
+      },
+      {
+        "key": "2030",
+        "printed": "7,1 Mio. €"
+      }
+    ]
+  },
+  {
     "id": "hilfen-zur-erziehung",
     "doc": "Entwurf_Haushalt_2027",
     "page": 77,
-    "verbatim": "Alleine im Vergleich zwischen 2024 zu 2025 um rd. 31% von 14 Mio. € auf 18,3 Mio. €.",
+    "verbatim": "Auch im Bereich der Hilfen zur Erziehung sind die Zahlungen deutlich gestiegen. Alleine im Vergleich zwischen 2024 zu 2025 um rd. 31% von 14 Mio. € auf 18,3 Mio. €.",
     "values": [
       {
         "key": "2024",
@@ -63,7 +107,7 @@
     "id": "rechenzentrum-grundstuecke-2028",
     "doc": "Entwurf_Haushalt_2027",
     "page": 44,
-    "verbatim": "Veräußerung von Grundstücken im Zusammenhang mit der Umsetzung des Rechenzentrums „Am Gasthausbusch“ eingeplant sind (rd. 32,7 Mio. €).",
+    "verbatim": "Im Jahr 2028 sind deutlich erhöhte Erträge veranschlagt, da die Erträge aus der Veräußerung von Grundstücken im Zusammenhang mit der Umsetzung des Rechenzentrums „Am Gasthausbusch“ eingeplant sind (rd. 32,7 Mio. €).",
     "values": [
       {
         "key": "2028",
@@ -75,7 +119,7 @@
     "id": "gesamtschule-ursprungsplanung",
     "doc": "Entwurf_Haushalt_2027",
     "page": 62,
-    "verbatim": "Kostenumfang von ca. 33 Mio. € vor.",
+    "verbatim": "Die Ursprungsplanung entsprechend dargestellt im Haushalt 2021, sah einen Kostenumfang von ca. 33 Mio. € vor.",
     "values": [
       {
         "key": "2021",
@@ -87,10 +131,10 @@
     "id": "gesamtschule-haushalt-2024",
     "doc": "Entwurf_Haushalt_2027",
     "page": 62,
-    "verbatim": "2024-2027 in Summe 45 Mio. € veranschlagt.",
+    "verbatim": "Über den Haushalt 2024 wurden in den Jahren 2024-2027 in Summe 45 Mio. € veranschlagt.",
     "values": [
       {
-        "key": "2024",
+        "key": "2024-2027",
         "printed": "45 Mio. €"
       }
     ]
@@ -108,10 +152,38 @@
     ]
   },
   {
+    "id": "kreditermaechtigung-2027",
+    "doc": "Entwurf_Haushalt_2027",
+    "page": 78,
+    "verbatim": "Der unter Punkt 3.2 dargestellte negative Saldo aus Investitionstätigkeit in 2027 zeigt einen wachsenden investiven Liquiditätsbedarf auf und erfordert auch in der Haushaltssatzung 2027 die Aufnahme einer Kreditermächtigung in Höhe von 39,5 Mio. €",
+    "values": [
+      {
+        "key": "2027",
+        "printed": "39,5 Mio. €"
+      }
+    ]
+  },
+  {
     "id": "ausgleichsruecklage-2027",
     "doc": "Entwurf_Haushalt_2027",
     "page": 59,
     "verbatim": "Zum 01.01.2027 besteht keine Ausgleichsrücklage mehr in der städt. Bilanz. Daher ist eine Beanspruchung der Allgemeinen Rücklage erforderlich.",
     "values": []
+  },
+  {
+    "id": "ausgleichsruecklage-2028-2029",
+    "doc": "Entwurf_Haushalt_2027",
+    "page": 59,
+    "verbatim": "Im Planjahr 2028 wird das positive Jahresergebnis mit rd. 2,9 Mio. € dazu führen, dass mit diesem Betrag die Ausgleichsrücklage wieder befüllt wird. Im darauffolgenden Jahr 2029 wird das neg. Jahresergebnis mit rd. 14 Mio. € die Ausgleichsrücklage wieder aufbrauchen",
+    "values": [
+      {
+        "key": "2028",
+        "printed": "2,9 Mio. €"
+      },
+      {
+        "key": "2029",
+        "printed": "14 Mio. €"
+      }
+    ]
   }
 ]

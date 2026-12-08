@@ -19,7 +19,8 @@
   const ms = allMeasures();
   const these = ms.filter((m) => out(m) > 0).sort((a, b) => out(b) - out(a));
   const total = these.reduce((t, m) => t + out(m), 0);
-  const credit = quote('investitionskredite-2027');
+  /** the Kreditermächtigung of § 2 of the Satzung, as the Vorbericht states it (the Satzung itself is a scan without text) */
+  const credit = quote('kreditermaechtigung-2027');
   const creditVal = Object.values(credit.values)[0];
   const top = these[0];
   const TILES = 15;
@@ -27,6 +28,11 @@
   const rest = these.slice(TILES);
   const restSum = rest.reduce((t, m) => t + out(m), 0);
   const laterYears = [...new Set(ms.flatMap((m) => Object.keys(m.out).map(Number)))].sort((a, b) => a - b);
+  /** what the table holds: every line of the investment list, including lines with receipts only or no amounts */
+  const anyOut = (m: Measure) => laterYears.some((y) => out(m, y) !== 0);
+  const anyIn = (m: Measure) => laterYears.some((y) => inn(m, y) !== 0);
+  const onlyIn = ms.filter((m) => !anyOut(m) && anyIn(m)).length;
+  const empty = ms.filter((m) => !anyOut(m) && !anyIn(m)).length;
 
   type Tile = { key: string; m: Measure | null; v: number; label: string };
   const tiles: Tile[] = [
@@ -81,11 +87,11 @@
           <span class="cr-v">{mio(total)}</span>
         </div>
         <div class="cr-row">
-          <span class="cr-l">Kredite dafür</span>
+          <span class="cr-l">Kreditermächtigung</span>
           <span class="cr-bar"><span class="mk" data-status="entwurf" style:--c="var(--gap)" style:width="{bar(creditVal.cents)}%"></span></span>
           <span class="cr-v">{mio(creditVal.cents)}</span>
         </div>
-        <p class="cr-src">Kredite laut Haushaltssatzung: <SourceLink src={credit.ref} form="short" /></p>
+        <p class="cr-src">Kreditermächtigung laut Haushaltssatzung (§ 2), wie der Vorbericht sie nennt: <SourceLink src={credit.ref} form="short" /></p>
       </div>
     </div>
 
@@ -137,9 +143,11 @@
     </figure>
   </div>
 
-  <Fold label="Als Tabelle: alle {integer(ms.length)} Maßnahmen" kind="table">
+  <Fold label="Als Tabelle: alle {integer(ms.length)} Positionen der Investitionsliste" kind="table">
     <table>
-      <caption>Investitionen (Auszahlungen) laut Entwurf {YEAR}, sortiert nach {YEAR}</caption>
+      <caption>
+        Investitionsliste des Entwurfs {YEAR}, sortiert nach Auszahlungen {YEAR}{#if onlyIn || empty}; darunter {onlyIn ? `${integer(onlyIn)} nur mit Einzahlungen` : ''}{onlyIn && empty ? ' und ' : ''}{empty ? `${integer(empty)} ohne Beträge` : ''}{/if}
+      </caption>
       <thead><tr><th>Maßnahme</th>{#each laterYears as y (y)}<th class="n">{y}</th>{/each}<th class="n">Einzahlungen {YEAR}</th><th>Art</th><th>Quelle</th></tr></thead>
       <tbody>
         {#each [...ms].sort((a, b) => out(b) - out(a)) as m, i (m.produkt + m.name + i)}

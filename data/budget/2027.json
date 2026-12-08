@@ -134920,7 +134920,15 @@
    "4) Ansatz des Vorjahres; sofern vorhanden, Berücksichtigung der fortgeschriebenen Planwerte zulässig",
    "5) Ausweis des bilanziellen Verlustvortrages mit negativem Vorzeichen",
    "6) Ausweis eines evtl. Jahresfehlbetrages mit negativem Vorzeichen"
-  ]
+  ],
+  "opening": {
+   "year": 2024,
+   "total": 13357722641,
+   "ausgleichsruecklage": 2382025745,
+   "allgemeineRuecklage": 10975696896,
+   "audited": true,
+   "text": "Die Summe des Eigenkapitales zum 31.12.2024 beträgt somit 133.577.226,41 Euro (Testierter Jahresabschluss 2024)"
+  }
  },
  "liabilities": {
   "page": 101,
@@ -134931,7 +134939,8 @@
    },
    {
     "key": "beginnHaushaltsjahr",
-    "label": "Beginn des Haushaltsjahres"
+    "label": "Beginn des Haushaltsjahres",
+    "asOf": "16.11.2026"
    },
    {
     "key": "endeHaushaltsjahr",

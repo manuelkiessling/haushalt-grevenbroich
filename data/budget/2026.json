@@ -133425,7 +133425,15 @@
    "4) Ansatz des Vorjahres; sofern vorhanden, Berücksichtigung der fortgeschriebenen Planwerte zulässig",
    "5) Ausweis des bilanziellen Verlustvortrages mit negativem Vorzeichen",
    "6) Ausweis eines evtl. Jahresfehlbetrages mit negativem Vorzeichen"
-  ]
+  ],
+  "opening": {
+   "year": 2023,
+   "total": 12790379605,
+   "ausgleichsruecklage": 1808503889,
+   "allgemeineRuecklage": 10981875716,
+   "audited": true,
+   "text": "Die Summe des Eigenkapitales zum 31.12.2023 beträgt somit 127.903.796,05 Euro (Testierter Jahresabschluss 2023)"
+  }
  },
  "liabilities": {
   "page": 93,
@@ -133436,7 +133444,8 @@
    },
    {
     "key": "beginnHaushaltsjahr",
-    "label": "Beginn des Haushaltsjahres"
+    "label": "Beginn des Haushaltsjahres",
+    "asOf": "18.02.2026"
    },
    {
     "key": "endeHaushaltsjahr",

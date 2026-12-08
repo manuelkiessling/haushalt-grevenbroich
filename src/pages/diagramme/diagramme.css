@@ -132,6 +132,11 @@ a.source.compact::after {
 .mk[data-status='ist-vorlaeufig'] {
   background: color-mix(in srgb, var(--c) 55%, #fff);
 }
+.mk[data-status='stichtag'] {
+  background: color-mix(in srgb, var(--c) 40%, #fff);
+  outline: 2px dotted var(--c);
+  outline-offset: -2px;
+}
 .mk[data-status='beschlossen'] {
   background: repeating-linear-gradient(-45deg, var(--c) 0 2.2px, color-mix(in srgb, var(--c) 12%, #fff) 2.2px 7px);
   box-shadow: inset 0 0 0 2px var(--c);

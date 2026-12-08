@@ -1,6 +1,7 @@
 /**
  * Scales for marks whose size encodes an amount (bars, areas, counts of icons). They start at zero and are
- * linear, so a mark twice as large means twice the money. tests/honesty.test.ts checks them; pages use them
+ * linear, so a mark twice as large means twice the money – except linearFrom, for the one axis that is marked as
+ * not starting at zero. tests/honesty.test.ts checks them; pages use them
  * instead of ad-hoc arithmetic.
  */
 
@@ -8,6 +9,15 @@
 export function linear(max: number, extent: number): (v: number) => number {
   if (!(max > 0)) throw new Error('scale needs a positive maximum');
   return (v: number) => (Math.abs(v) / max) * extent;
+}
+
+/**
+ * Length for an amount on an axis that does NOT start at zero but at `min` (the chart must say so next to it). Only
+ * differences are proportional here: a gap twice as large is twice as long.
+ */
+export function linearFrom(min: number, max: number, extent: number): (v: number) => number {
+  if (!(max > min)) throw new Error('scale needs max > min');
+  return (v: number) => ((v - min) / (max - min)) * extent;
 }
 
 /** side length of a square whose AREA is proportional to the amount */

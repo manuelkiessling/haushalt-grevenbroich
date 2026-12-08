@@ -117,9 +117,9 @@
       {@const then = firstRed(last.s, mode)}
       {@const now = firstRed(current.s, mode)}
       <p>
-        <strong>Früher geplant:</strong> Der Haushalt {last.budget} erwartete für {YEAR}
-        {then === null ? 'keinen roten Tag' : `den ${shortDate(dateOf(YEAR, then))}`}, der Entwurf {YEAR} nennt
-        {now === null ? 'keinen' : `den ${shortDate(dateOf(YEAR, now))}`}.
+        <strong>Früher geplant:</strong> In unserem Kalendermodell fällt der erste rote Tag {YEAR} mit den Zahlen des Entwurfs {YEAR}
+        {now === null ? 'aus' : `auf den ${shortDate(dateOf(YEAR, now))}`}, mit den Zahlen des Haushalts {last.budget}
+        {then === null ? 'fiele er aus' : `fiele er auf den ${shortDate(dateOf(YEAR, then))}`}{then === null || !shortDate(dateOf(YEAR, then)).endsWith('.') ? '.' : ''}
       </p>
     {/if}
     <ul class="earlier">

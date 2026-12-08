@@ -411,6 +411,19 @@ export function runChecks(doc: BudgetDocument): CheckResult[] {
         }
         if (e.columns.some((x) => x.key === Y)) equal(fail, count, `Eigenkapital ${Y} (S. ${eq.page}) Jahresergebnis = Gesamtergebnisplan Zeile 28`, cell(e, '28', Y), result.values[Y] ?? 0);
       });
+      // the equity at the end of the year before the table, as the notes below it state it (the site uses it where
+      // it is the audited figure): its parts add up, and it rolls forward into the table like any other year
+      const o = eq.opening;
+      if (o) {
+        const O = String(o.year);
+        if (o.ausgleichsruecklage !== null && o.allgemeineRuecklage !== null)
+          equal(fail, count, `Eigenkapital ${O} laut Anmerkung (S. ${eq.page}) = Ausgleichsrücklage + Allgemeine Rücklage`, o.total, o.ausgleichsruecklage + o.allgemeineRuecklage);
+        const first = String(eq.columns[0].year);
+        if (o.year === eq.columns[0].year) equal(fail, count, `Eigenkapital ${O} laut Anmerkung (S. ${eq.page}) = Spalte ${O}`, total.values[O] ?? 0, o.total);
+        else if (o.year === eq.columns[0].year - 1)
+          equal(fail, count, `Eigenkapital ${first} (S. ${eq.page}) = Eigenkapital ${O} laut Anmerkung + Jahresergebnis ${first} − Verlustvortrag ${first}`, total.values[first] ?? 0, o.total + (result.values[first] ?? 0) - (carried.values[first] ?? 0));
+        else fail(`Eigenkapital laut Anmerkung (S. ${eq.page}): Jahr ${O} passt zu keiner Spalte`);
+      }
     }),
   );
 

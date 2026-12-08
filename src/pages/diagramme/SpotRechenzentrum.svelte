@@ -31,7 +31,18 @@
 <Spotlight id="spot-rz" art="rechenzentrum" title="{year} rechnet mit einem einmaligen Grundstücksverkauf">
   {#snippet figures()}
     <p class="fig"><b>{q.values[String(year)].printed}</b><span>Verkauf für das Rechenzentrum „Am Gasthausbusch“ <SourceLink src={q.ref} form="short" /></span></p>
-    {#if row}<p class="fig"><b>{signed(row.ergebnis.v)}</b><span>Jahresergebnis {year} einschließlich Verkauf <SourceLink src={row.ergebnis.src} form="short" /></span></p>{/if}
+    {#if row}
+      <p class="fig">
+        <b>{signed(row.ergebnis.v)}</b><span>Jahresergebnis {year} mit Verkauf, vor globalem Minderaufwand <SourceLink src={row.ergebnis.src} form="short" />
+          {#if row.ergebnis.flags.length}<FlagNote flags={row.ergebnis.flags} compact />{/if}</span>
+      </p>
+      {#if row.nachGMA}
+        <p class="fig">
+          <b>{signed(row.nachGMA.v)}</b><span>nach globalem Minderaufwand <SourceLink src={row.nachGMA.src} form="short" />
+            {#if row.nachGMA.flags.length}<FlagNote flags={row.nachGMA.flags} compact />{/if}</span>
+        </p>
+      {/if}
+    {/if}
   {/snippet}
   {#snippet chart()}
     <HBars label="Grundstücke für das Rechenzentrum {year}" {items} />
@@ -39,7 +50,7 @@
     <p class="cond">Der Kaufvertrag steht unter Vorbehalt, unter anderem des Bebauungsplans. <FlagNote flags={flag} compact /></p>
   {/snippet}
   {#snippet more()}
-    <p>Im Entwurf heißt es, dass für {year} Erträge aus der „{q.verbatim}“ <SourceLink src={q.ref} form="short" /></p>
+    <p>Im Entwurf heißt es: „{q.verbatim}“ <SourceLink src={q.ref} form="short" /></p>
     <p>Der Buchwert der verkauften Flächen steht zugleich als Aufwand im Plan. Deshalb zeigen wir kein Ergebnis „ohne Verkauf“.</p>
     <FlagNote flags={all} />
     <ReadingList topic="rechenzentrum" />

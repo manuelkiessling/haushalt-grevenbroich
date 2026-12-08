@@ -13,11 +13,18 @@ export interface EquityTable {
   columns: Array<{ year: number; status: string }>;
   rows: Array<{ label: string; values: Record<string, Cents | null> }>;
   notes: string[];
+  /**
+   * Equity at the end of the year before the first column, as a note below the table states it ("Die Summe des
+   * Eigenkapitales zum 31.12.2024 beträgt somit … Euro (Testierter Jahresabschluss 2024)"), with its parts; null if
+   * no note does. `audited`: the note says the figure is from the audited annual accounts.
+   */
+  opening: { year: number; total: Cents; ausgleichsruecklage: Cents | null; allgemeineRuecklage: Cents | null; audited: boolean; text: string } | null;
 }
 
 export interface LiabilitiesTable {
   page: number;
-  columns: Array<{ key: 'endeVorvorjahr' | 'beginnHaushaltsjahr' | 'endeHaushaltsjahr'; label: string }>;
+  /** asOf: the cut-off date of the column if a footnote names one (dd.mm.yyyy) – then it is not a year-end balance */
+  columns: Array<{ key: 'endeVorvorjahr' | 'beginnHaushaltsjahr' | 'endeHaushaltsjahr'; label: string; asOf?: string }>;
   rows: Array<{ nr: string; label: string; values: Record<string, Cents | null> }>;
   notes: string[];
 }
@@ -59,7 +66,27 @@ export function parseEquity(pages: Page[]): EquityTable | null {
   const rows: EquityTable['rows'] = [];
   let i = hi + 2;
   for (; i < p.lines.length && !/^Anmerkungen/.test(p.lines[i].text.trim()); i++) rows.push(assign(p.lines[i], heads, p.n));
-  return { page: p.n, columns, rows, notes: notesAfter(p.lines, i + 1) };
+  const notes = notesAfter(p.lines, i + 1);
+  return { page: p.n, columns, rows, notes, opening: parseOpening(notes.join(' ')) };
+}
+
+/** the equity at the end of the year before the table, from the notes (see EquityTable.opening) */
+function parseOpening(text: string): EquityTable['opening'] {
+  const t = /Die\s+Summe\s+des\s+Eigenkapitale?s\s+zum\s+31\.12\.(\d{4})\s+beträgt\s+somit\s+([\d.]+,\d{2})\s+Euro(\s*\(Testierter\s+Jahresabschluss\s+(\d{4})\))?/.exec(text);
+  if (!t) return null;
+  const year = Number(t[1]);
+  const part = (name: string) => {
+    const m = new RegExp(`Bestand\\s+zum\\s+31\\.12\\.${year}\\s+der\\s+${name}\\s+beträgt\\s+([\\d.]+,\\d{2})\\s+Euro`).exec(text) ?? new RegExp(`Bestand\\s+der\\s+${name}\\s+beträgt\\s+([\\d.]+,\\d{2})\\s+Euro`).exec(text);
+    return m ? parseCents(m[1]) : null;
+  };
+  return {
+    year,
+    total: parseCents(t[2]),
+    ausgleichsruecklage: part('Ausgleichsrücklage'),
+    allgemeineRuecklage: part('Allgemeinen\\s+Rücklage'),
+    audited: !!t[3] && Number(t[4]) === year,
+    text: t[0],
+  };
 }
 
 export function parseLiabilities(pages: Page[]): LiabilitiesTable | null {
@@ -90,10 +117,15 @@ export function parseLiabilities(pages: Page[]): LiabilitiesTable | null {
       last.values = r.values;
     } else last.label += ' ' + r.label;
   }
+  const notes = notesAfter(p.lines, i).filter((t) => /^\*/.test(t) || /^[A-ZÄÖÜa-zäöü]/.test(t));
+  // the middle column is meant as the balance at the start of the budget year; while that year has not begun, the
+  // footnotes may say it is the balance at a cut-off date ("Der Wert zum Beginn des Haushaltes 2027 entspricht dem
+  // Bilanzwert 31.12.2026 mit Stichtag 16.11.2026")
+  const begin = /Wert\s+zum\s+Beginn\s+des\s+Haushaltes\s+\d{4}\s+entspricht\s+dem\s+Bilanzwert\s+[\d.]+\s+mit\s+Stichtag\s+(?:vom\s+)?(\d{2}\.\d{2}\.\d{4})/.exec(notes.join(' '));
   return {
     page: p.n,
-    columns: keys.map((key, k) => ({ key, label: labels[k] })),
+    columns: keys.map((key, k) => ({ key, label: labels[k], ...(key === 'beginnHaushaltsjahr' && begin ? { asOf: begin[1] } : {}) })),
     rows,
-    notes: notesAfter(p.lines, i).filter((t) => /^\*/.test(t) || /^[A-ZÄÖÜa-zäöü]/.test(t)),
+    notes,
   };
 }

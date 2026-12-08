@@ -2,6 +2,8 @@
  * Renders every page and checks: every flag of every value the page read is visible on it, as a FlagNote.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { readFileSync, readdirSync } from 'node:fs';
+import { CHAPTERS, type FurtherReading } from '../tools/verify/context.ts';
 
 const PAGES = ['kleingedrucktes', 'making-of', 'pruefprotokoll', 'impressum', 'strasse', 'diagramme', 'jahr'];
 
@@ -57,5 +59,21 @@ describe('the page check itself', () => {
   });
   it('is satisfied when the value is shown with <Amount>', async () => {
     expect(await render('Flagged')).toEqual([]);
+  });
+});
+
+describe('chapters of the further reading', () => {
+  it('each chapter is named by a topic, and each such topic is shown on the start page', () => {
+    const fr = JSON.parse(readFileSync('data/context/further-reading.json', 'utf8')) as FurtherReading;
+    const dir = 'src/pages/diagramme';
+    const code = readdirSync(dir)
+      .filter((f) => f.endsWith('.svelte'))
+      .map((f) => readFileSync(`${dir}/${f}`, 'utf8'))
+      .join('\n');
+    for (const c of CHAPTERS) {
+      const topics = Object.entries(fr.topics).filter(([, t]) => t.about.some((a) => 'topic' in a && a.topic === c));
+      expect(topics.length, `chapter ${c}`).toBeGreaterThan(0);
+      for (const [id] of topics) expect(code.includes(`topic="${id}"`), `topic ${id} (chapter ${c}) on the start page`).toBe(true);
+    }
   });
 });

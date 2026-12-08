@@ -6,9 +6,28 @@
   "explanation": "Zum 1. Januar 2027 wird die Stadtbetriebe Grevenbroich AöR in die Kernverwaltung zurückgeführt. Bis 2026 bezahlte die Stadt die Stadtbetriebe als Dienstleister (Sach- und Dienstleistungen); ab 2027 stehen deren Personal, Aufwendungen und Erlöse direkt im Haushalt. Viele Positionen springen deshalb von 2026 auf 2027, ohne dass sich an den Aufgaben etwas ändert – der Personalaufwand etwa um 13,85 Mio. €, überwiegend durch das übergeleitete Personal. Vergleiche über diese Grenze hinweg sind nur eingeschränkt aussagekräftig.",
   "seriesBreak": 2027,
   "affects": [
-   { "scope": "plan", "kind": "ergebnisplan", "unit": "gesamt", "column": "2027", "rows": ["4", "5", "11", "13"] }
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "gesamt",
+    "column": "2027",
+    "rows": [
+     "4",
+     "5",
+     "11",
+     "13"
+    ]
+   }
   ],
-  "sources": [{ "doc": "Entwurf_Haushalt_2027", "pages": [13, 14] }]
+  "sources": [
+   {
+    "doc": "Entwurf_Haushalt_2027",
+    "pages": [
+     13,
+     14
+    ]
+   }
+  ]
  },
  {
   "id": "rechenzentrum-2028",
@@ -16,27 +35,302 @@
   "title": "2028 hängt am Grundstücksverkauf für das Rechenzentrum",
   "explanation": "Das fast ausgeglichene Ergebnis 2028 beruht auf eingeplanten Erträgen von rund 32,7 Mio. € aus dem Verkauf von Grundstücken „Am Gasthausbusch“ für das geplante Rechenzentrum; gleichzeitig sind 25,3 Mio. € für den Ankauf dieser Grundstücke von Landwirten eingeplant, und der Buchwert der verkauften Flächen erscheint als Aufwand. Der Kaufvertrag steht laut Stadt unter Vorbehalten (u. a. Bebauungsplan). Kommt der Verkauf nicht oder später, fällt 2028 deutlich schlechter aus.",
   "affects": [
-   { "scope": "plan", "kind": "ergebnisplan", "unit": "gesamt", "column": "2028", "rows": ["7", "10", "16", "17", "18", "22", "26", "28"] },
-   { "scope": "investment", "produkt": "01121", "name": "Erwerb von Grundstücken und Gebäuden Umsetzung Hyperscaler" },
-   { "scope": "equity", "column": "2028" }
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "gesamt",
+    "column": "2028",
+    "rows": [
+     "7",
+     "10",
+     "16",
+     "17",
+     "18",
+     "22",
+     "26",
+     "28"
+    ]
+   },
+   {
+    "scope": "investment",
+    "produkt": "01121",
+    "name": "Erwerb von Grundstücken und Gebäuden Umsetzung Hyperscaler"
+   },
+   {
+    "scope": "equity",
+    "column": "2028"
+   }
   ],
-  "sources": [{ "doc": "Entwurf_Haushalt_2027", "pages": [44, 274] }, { "url": "https://www.grevenbroich.de/wirtschaft/rechenzentrum" }]
+  "sources": [
+   {
+    "doc": "Entwurf_Haushalt_2027",
+    "pages": [
+     44,
+     274
+    ]
+   },
+   {
+    "url": "https://www.grevenbroich.de/wirtschaft/rechenzentrum"
+   }
+  ]
+ },
+ {
+  "id": "kreisumlage-erhoehung-angekuendigt",
+  "year": 2027,
+  "title": "Der Kreis hat eine höhere Kreisumlage angekündigt",
+  "explanation": "Nach Abschluss der Planung hat der Rhein-Kreis Neuss angekündigt, den Hebesatz der Kreisumlage für 2027 von 35,87 % auf 40,87 % anzuheben. Laut Vorbericht stiege die Kreisumlage damit von rd. 48,8 Mio. € auf 57 Mio. €; im Entwurf sind 50,5 Mio. € eingeplant. Kommt der Kreis der Bitte der Städte und Gemeinden um eine niedrigere Umlage nicht nach, „müssten“ laut Vorbericht zusätzlich veranschlagt werden: rd. 6,6 Mio. € für 2027, rd. 6,6 Mio. € für 2028, rd. 6,8 Mio. € (im Satz ohne Jahreszahl, gemeint ist wohl 2029) und rd. 7,1 Mio. € für 2030. Die Aufwendungen und Jahresergebnisse 2027 bis 2030 des Entwurfs, und damit dieser Website, enthalten diese Beträge nicht.",
+  "affects": [
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "gesamt",
+    "column": "2027",
+    "rows": [
+     "15",
+     "17",
+     "18",
+     "22",
+     "26",
+     "28"
+    ]
+   },
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "gesamt",
+    "column": "2028",
+    "rows": [
+     "15",
+     "17",
+     "18",
+     "22",
+     "26",
+     "28"
+    ]
+   },
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "gesamt",
+    "column": "2029",
+    "rows": [
+     "15",
+     "17",
+     "18",
+     "22",
+     "26",
+     "28"
+    ]
+   },
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "gesamt",
+    "column": "2030",
+    "rows": [
+     "15",
+     "17",
+     "18",
+     "22",
+     "26",
+     "28"
+    ]
+   },
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "16",
+    "column": "2027",
+    "rows": [
+     "15",
+     "17",
+     "18",
+     "22",
+     "26",
+     "29",
+     "31"
+    ]
+   },
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "16",
+    "column": "2028",
+    "rows": [
+     "15",
+     "17",
+     "18",
+     "22",
+     "26",
+     "29",
+     "31"
+    ]
+   },
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "16",
+    "column": "2029",
+    "rows": [
+     "15",
+     "17",
+     "18",
+     "22",
+     "26",
+     "29",
+     "31"
+    ]
+   },
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "16",
+    "column": "2030",
+    "rows": [
+     "15",
+     "17",
+     "18",
+     "22",
+     "26",
+     "29",
+     "31"
+    ]
+   },
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "16011",
+    "column": "2027",
+    "rows": [
+     "15",
+     "17",
+     "18",
+     "22",
+     "26",
+     "29",
+     "31"
+    ]
+   },
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "16011",
+    "column": "2028",
+    "rows": [
+     "15",
+     "17",
+     "18",
+     "22",
+     "26",
+     "29",
+     "31"
+    ]
+   },
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "16011",
+    "column": "2029",
+    "rows": [
+     "15",
+     "17",
+     "18",
+     "22",
+     "26",
+     "29",
+     "31"
+    ]
+   },
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "16011",
+    "column": "2030",
+    "rows": [
+     "15",
+     "17",
+     "18",
+     "22",
+     "26",
+     "29",
+     "31"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "doc": "Entwurf_Haushalt_2027",
+    "pages": [
+     53,
+     77
+    ]
+   }
+  ]
  },
  {
   "id": "verlustvortrag-2030",
   "year": 2027,
   "title": "Das Eigenkapital 2030 ohne den Verlustvortrag",
   "explanation": "Für 2030 plant die Verwaltung erstmals einen Verlustvortrag: 8,07 Mio. € des Defizits werden nicht mit dem Eigenkapital verrechnet, sondern in spätere Jahre geschoben, damit die Schwelle für ein Haushaltssicherungskonzept nicht überschritten wird. Die Übersicht weist deshalb 81,5 Mio. € Eigenkapital aus. Rechnet man den Verlustvortrag mit ein, sind es, wie der Vorbericht selbst angibt, 73,4 Mio. €. Der Verlustvortrag muss von der Aufsichtsbehörde genehmigt werden.",
-  "affects": [{ "scope": "equity", "column": "2030" }],
-  "sources": [{ "doc": "Entwurf_Haushalt_2027", "pages": [59, 60, 61, 105] }]
+  "affects": [
+   {
+    "scope": "equity",
+    "column": "2030"
+   }
+  ],
+  "sources": [
+   {
+    "doc": "Entwurf_Haushalt_2027",
+    "pages": [
+     59,
+     60,
+     61,
+     105
+    ]
+   }
+  ]
  },
  {
   "id": "verbindlichkeiten-ende-2027-geschaetzt",
   "year": 2027,
   "title": "Die Schulden Ende 2027 sind ein Platzhalter",
-  "explanation": "Wie hoch die Liquiditätskredite Ende 2027 sein werden, ist laut Haushalt nicht absehbar. Die Tabelle setzt dafür und für die Positionen 4 bis 9 den Mittelwert der letzten drei Jahre an. „Sonstige Verbindlichkeiten“ und „Erhaltene Anzahlungen“ stehen in dieser Spalte mit genau demselben Betrag (27.102.262,75 €); das deutet auf einen Übertragungsfehler hin. Belastbar ist in dieser Spalte nur der Wert der Investitionskredite (Bestand Ende 2026 plus geplante Kreditaufnahme 2027 von 39,5 Mio. € abzüglich Tilgung).",
-  "affects": [{ "scope": "liabilities", "column": "endeHaushaltsjahr" }],
-  "sources": [{ "doc": "Entwurf_Haushalt_2027", "pages": [101] }]
+  "explanation": "Wie hoch die Liquiditätskredite Ende 2027 sein werden, ist laut Haushalt nicht absehbar. Die Tabelle setzt dafür und für die Positionen 4 bis 9 den Mittelwert der letzten drei Jahre an. „Sonstige Verbindlichkeiten“ und „Erhaltene Anzahlungen“ stehen in dieser Spalte mit genau demselben Betrag (27.102.262,75 €); das deutet auf einen Übertragungsfehler hin. Am ehesten belastbar ist in dieser Spalte der Wert der Investitionskredite: der Stand vom 16.11.2026 plus die geplante Kreditaufnahme 2027 von 39,5 Mio. € abzüglich Tilgung. Ein Kredit über 15 Mio. €, der laut Vorbericht 2026 noch aufgenommen werden muss, ist darin nicht enthalten.",
+  "affects": [
+   {
+    "scope": "liabilities",
+    "column": "endeHaushaltsjahr"
+   }
+  ],
+  "sources": [
+   {
+    "doc": "Entwurf_Haushalt_2027",
+    "pages": [
+     101,
+     78
+    ]
+   }
+  ]
+ },
+ {
+  "id": "liquiditaetskredite-stand-november-2026",
+  "year": 2027,
+  "title": "Die Schulden „Ende 2026“ sind ein Stand vom 16. November",
+  "explanation": "Die mittlere Spalte der Schuldenübersicht soll den Stand zu Beginn des Jahres 2027 zeigen. Laut Fußnote ist es der Stand vom 16.11.2026: kein Jahresendwert und nicht abgerechnet. Die Fußnote widerspricht sich dabei selbst; sie nennt ihn einen „vorläufigen Wert 31.12.2025 mit Stichtag vom 16.11.2026“, eine weitere Fußnote derselben Seite den „Bilanzwert 31.12.2026 mit Stichtag 16.11.2026“. Wir zeigen ihn als Stand vom 16.11.2026. Bei den Investitionskrediten fehlt darin laut Vorbericht ein Kredit über 15 Mio. €, der 2026 noch aufgenommen werden muss.",
+  "affects": [
+   {
+    "scope": "liabilities",
+    "column": "beginnHaushaltsjahr"
+   }
+  ],
+  "sources": [
+   {
+    "doc": "Entwurf_Haushalt_2027",
+    "pages": [
+     101,
+     78
+    ]
+   }
+  ]
  },
  {
   "id": "obdachlosenunterkunft",
@@ -44,21 +338,56 @@
   "title": "Welche Obdachlosenunterkunft?",
   "explanation": "Anlage 1 des Vorberichts nennt einen „Neubau Obdachlosenunterkunft Mörikestr.“ mit 3,25 Mio. € für 2027 bis 2029. In der Liste aller Investitionen steht diese Maßnahme ohne Beträge, im Teilfinanzplan fehlt sie. Der Vorbericht beschreibt nur den Neubau an der Ringstraße, der Ende 2026 fertig wird (2027 noch 300.000 € für Schlussrechnungen); auch die Stadt berichtete im März 2026 nur von der Ringstraße. Ob an der Mörikestraße ein weiterer Neubau geplant ist, lässt sich aus den veröffentlichten Unterlagen nicht klären.",
   "affects": [
-   { "scope": "investment", "produkt": "01122", "name": "Neubau Obdachlosenunterkunft Mörikestr." },
-   { "scope": "investment", "produkt": "01122", "name": "Obdachlosenunterkunft (Ringstr)" }
+   {
+    "scope": "investment",
+    "produkt": "01122",
+    "name": "Neubau Obdachlosenunterkunft Mörikestr."
+   },
+   {
+    "scope": "investment",
+    "produkt": "01122",
+    "name": "Obdachlosenunterkunft (Ringstr)"
+   }
   ],
-  "sources": [{ "doc": "Entwurf_Haushalt_2027", "pages": [62, 89] }, { "url": "https://www.grevenbroich.de/detail/news/4053-richtfest-an-der-ringstrasse-neubau-der-obdachlosenunterkunft-liegt-im-zeit-und-kostenrahmen/" }]
+  "sources": [
+   {
+    "doc": "Entwurf_Haushalt_2027",
+    "pages": [
+     62,
+     89
+    ]
+   },
+   {
+    "url": "https://www.grevenbroich.de/detail/news/4053-richtfest-an-der-ringstrasse-neubau-der-obdachlosenunterkunft-liegt-im-zeit-und-kostenrahmen/"
+   }
+  ]
  },
  {
   "id": "gesamtschule-kosten",
   "year": 2027,
   "title": "Was kostet die dritte Gesamtschule insgesamt?",
-  "explanation": "Der Haushalt zeigt nur die Zahlungen ab 2027 (14,2 Mio. € in 2027, 2,9 Mio. € in 2028, 0,24 Mio. € in 2029). Die Gesamtkosten sind über die Jahre unterschiedlich genannt worden: rund 33 Mio. € in der Ursprungsplanung (Haushalt 2021), 45 Mio. € für 2024–2027 im Haushalt 2024, rund 47,2 Mio. € in einem Pressebericht (Juli 2025) und rund 40 Mio. € in einer Mitteilung der Stadt (April 2026). Die Zahlen beziehen sich teils auf unterschiedliche Zeiträume und Leistungsumfänge; eine aktuelle Gesamtkostenaufstellung ist nicht veröffentlicht.",
-  "affects": [{ "scope": "investment", "produkt": "01122", "name": "Erweiterung Gesamtschule III Wevelinghoven" }],
+  "explanation": "Die Investitionsliste des Entwurfs enthält die Zahlungen ab 2027 (14,2 Mio. € in 2027, 2,9 Mio. € in 2028, 0,24 Mio. € in 2029). Der Vorbericht nennt dazu die Ansätze seit 2023 (2023: 2 Mio. €, mit Nachtrag 4 Mio. €; 2024: 10 Mio. €; 2025: 5,1 Mio. €; 2026: 16,3 Mio. €) und was tatsächlich ausgezahlt wurde: rd. 1,1 Mio. € in 2024 und rd. 2,8 Mio. € in 2025. Das Lehrschwimmbecken ist seit dem Haushalt 2025 eine eigene Maßnahme. Die Gesamtkosten sind über die Jahre unterschiedlich genannt worden: rund 33 Mio. € in der Ursprungsplanung (Haushalt 2021), 45 Mio. € für 2024–2027 im Haushalt 2024, rund 47,2 Mio. € in einem Pressebericht (Juli 2025) und rund 40 Mio. € in einer Mitteilung der Stadt (April 2026). Die Zahlen beziehen sich teils auf unterschiedliche Zeiträume und Leistungsumfänge; eine aktuelle Gesamtkostenaufstellung ist nicht veröffentlicht.",
+  "affects": [
+   {
+    "scope": "investment",
+    "produkt": "01122",
+    "name": "Erweiterung Gesamtschule III Wevelinghoven"
+   }
+  ],
   "sources": [
-   { "doc": "Entwurf_Haushalt_2027", "pages": [62, 63] },
-   { "url": "https://lokalklick.eu/2025/07/26/dritte-gesamtschule-foerdermittel-und-startschuss-fuer-umbau" },
-   { "url": "https://www.grevenbroich.de/detail/news/4072-richtfest-an-der-3-gesamtschule-wichtiger-meilenstein-fuer-neuen-schulstandort-in-wevelinghoven/" }
+   {
+    "doc": "Entwurf_Haushalt_2027",
+    "pages": [
+     62,
+     63
+    ]
+   },
+   {
+    "url": "https://lokalklick.eu/2025/07/26/dritte-gesamtschule-foerdermittel-und-startschuss-fuer-umbau"
+   },
+   {
+    "url": "https://www.grevenbroich.de/detail/news/4072-richtfest-an-der-3-gesamtschule-wichtiger-meilenstein-fuer-neuen-schulstandort-in-wevelinghoven/"
+   }
   ]
  },
  {
@@ -67,10 +396,30 @@
   "title": "2025 ist noch nicht endgültig abgerechnet",
   "explanation": "Die Zahlen für 2025 stammen aus dem Entwurf des Jahresabschlusses 2025, den der Rat am 1. Oktober 2026 vorgelegt bekommen hat; geprüft und festgestellt ist er noch nicht. Bei den Jahren 2022 und 2023 lagen die vorläufigen Jahresergebnisse um 267.000 € bzw. 63.000 € neben dem späteren Abschluss.",
   "affects": [
-   { "scope": "plan", "kind": "ergebnisplan", "unit": "gesamt", "column": "2025" },
-   { "scope": "plan", "kind": "finanzplan", "unit": "gesamt", "column": "2025" },
-   { "scope": "equity", "column": "2025" }
+   {
+    "scope": "plan",
+    "kind": "ergebnisplan",
+    "unit": "gesamt",
+    "column": "2025"
+   },
+   {
+    "scope": "plan",
+    "kind": "finanzplan",
+    "unit": "gesamt",
+    "column": "2025"
+   },
+   {
+    "scope": "equity",
+    "column": "2025"
+   }
   ],
-  "sources": [{ "doc": "Entwurf_Haushalt_2027", "pages": [60] }]
+  "sources": [
+   {
+    "doc": "Entwurf_Haushalt_2027",
+    "pages": [
+     60
+    ]
+   }
+  ]
  }
 ]

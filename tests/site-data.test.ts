@@ -77,6 +77,46 @@ describe('site.json', () => {
     }
   });
 
+  it('cites a page with exactly that value for Eigenkapital, Schulden, Maßnahmen and Hebesätze', () => {
+    for (const e of data.equity) {
+      const doc = docs.get(e.src.doc)!;
+      expect(doc.equity!.page, `Eigenkapital ${e.year}`).toBe(e.src.page);
+      const col = doc.equity!.columns.find((c) => c.year === e.year);
+      const total = doc.equity!.rows.find((r) => /^Summe Eigenkapital/.test(r.label))!;
+      // a column of the table, or the audited total stated in the notes below it
+      if (col) expect(e.total, `Eigenkapital ${e.year}`).toBe(total.values[String(e.year)]);
+      else expect([e.year, e.total, e.src.s]).toEqual([doc.equity!.opening!.year, doc.equity!.opening!.total, 'ist']);
+    }
+    for (const d of data.debt) {
+      const li = docs.get(d.src.doc)!.liabilities!;
+      expect(li.page).toBe(d.src.page);
+      const v = (nr: string, key: string) => li.rows.find((r) => r.nr === nr)?.values[key] ?? 0;
+      const sum = (key: string) => li.rows.find((r) => /^Summe aller Verbindlichkeiten/.test(r.label))!.values[key] ?? 0;
+      expect(li.columns.some((c) => v('2', c.key) === d.investitionskredite && v('3', c.key) === d.liquiditaetskredite && sum(c.key) === d.total), d.label).toBe(true);
+    }
+    const latest = [...docs.values()].find((x) => x.budgetYear === data.budgetYear)!;
+    // the measures keep the order of the investment list (names repeat, e.g. "Erwerb von Grundstücken und Gebäuden")
+    expect(data.measures.length).toBe(latest.investmentOverview!.measures.length);
+    data.measures.forEach((m, i) => {
+      const x = latest.investmentOverview!.measures[i];
+      expect([x.produkt ?? x.einzahlung?.produkt, x.name ?? x.einzahlung?.name, x.page], m.name).toEqual([m.produkt, m.name, m.ref.page]);
+      for (const [y, c] of Object.entries(m.out)) expect(c, `${m.name} ${y}`).toBe(x!.auszahlungen[y] ?? 0);
+      for (const [y, c] of Object.entries(m.in)) expect(c, `${m.name} ${y}`).toBe(x!.einzahlung?.values[y] ?? 0);
+    });
+    for (const t of data.taxRates) {
+      const kf = docs.get(t.src.doc)!.keyFigures.find((k) => k.year === t.year)!;
+      expect([kf.page, kf.hebesaetze.grundsteuerA, kf.hebesaetze.grundsteuerB, kf.hebesaetze.gewerbesteuer]).toEqual([t.src.page, t.grundsteuerA, t.grundsteuerB, t.gewerbesteuer]);
+    }
+  });
+
+  it('uses the audited Eigenkapital a newer budget states for a year without a published Jahresabschluss', () => {
+    const d = [...docs.values()].find((x) => x.budgetYear === data.budgetYear)!;
+    const o = d.equity!.opening!;
+    expect(o.audited).toBe(true);
+    expect(o.text).toContain('Testierter Jahresabschluss');
+    expect(data.equity.find((e) => e.year === o.year)).toMatchObject({ total: o.total, src: { doc: d.source.id, page: d.equity!.page, s: 'ist' } });
+  });
+
   it('uses audited results wherever a Jahresabschluss exists', () => {
     for (const a of accounts) expect(data.series.gesamt.eSrc[a.year]).toMatchObject({ doc: a.source.id, s: 'ist' });
   });

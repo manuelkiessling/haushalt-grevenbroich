@@ -1,8 +1,9 @@
 <!--
   Takt 5 – the consequences. Left chart: Eigenkapital ("Summe Eigenkapital" only – the reserve sub-rows are not
-  comparable across budgets, see docs/kleingedrucktes.md) at the end of each year as columns from zero; that the
-  Ausgleichsrücklage is used up is quoted from the Vorbericht. Right chart: Liquiditätskredite (the city's
-  overdraft) against the two Höchstbeträge. The estimate for the end of 2027 is drawn as a placeholder only.
+  comparable across budgets, see docs/kleingedrucktes.md) at the end of each year as columns from zero; the state of
+  the Ausgleichsrücklage is quoted from the Vorbericht. Right chart: Liquiditätskredite (the city's overdraft) at the
+  reference days the budgets report, against the Höchstbetrag of each year. The estimate for the end of 2027 is drawn
+  as a placeholder only.
 -->
 <script lang="ts">
   import Amount from '../../lib/Amount.svelte';
@@ -26,10 +27,21 @@
   const lastEq = eq.at(-1)!;
   const shrinks = lastEq.total < peak.total;
   const reserve = quote('ausgleichsruecklage-2027');
+  /** the reserve is refilled once and used up again (Vorbericht): the two years and the amount from the quote */
+  const refill = quote('ausgleichsruecklage-2028-2029');
+  const [refillYear, emptyYear] = Object.keys(refill.values).sort();
+  /** the drop from the highest equity to the last year: as the table states it, and with the loss carried forward */
+  const drop = peak.total - lastEq.total;
+  const dropCarry = lastEq.verlustvortrag ? peak.total - (lastEq.total + lastEq.verlustvortrag) : null;
   const eqFlags = uniqFlags(...eq.map((p) => flagObjects(p.flags)));
 
   const dbt = debtPoints();
   const lim = limits();
+  /** the Höchstbetrag in force in the year of a reference day */
+  const limitFor = (y: number) => lim.find((l) => l.from <= y && y <= l.to) ?? null;
+  const limQuotes = [...new Map(lim.map((l) => [l.id, l])).values()];
+  /** one link per cited page (both quotes stand on the same page) */
+  const limRefs = [...new Map(lim.map((l) => [`${l.ref.doc}:${l.ref.page}`, l.ref])).values()];
   const firm = dbt.filter((d) => !d.estimate);
   const lastFirm = firm.at(-1)!;
   const low = firm.reduce((a, b) => (b.liquiditaetskredite < a.liquiditaetskredite ? b : a));
@@ -53,7 +65,7 @@
   const ex = (i: number) => eL + i * eBand + eBand / 2;
   const eTicks = Array.from({ length: Math.round(eqMax / (20 * MIO)) + 1 }, (_, i) => i * 20 * MIO);
 
-  const dMax = Math.ceil(Math.max(...lim.map((l) => l.cents), ...dbt.map((d) => d.liquiditaetskredite)) / (20 * MIO)) * 20 * MIO;
+  const dMax = Math.ceil(Math.max(...dbt.map((d) => limitFor(Number(d.date.slice(0, 4)))?.cents ?? 0), ...dbt.map((d) => d.liquiditaetskredite)) / (20 * MIO)) * 20 * MIO;
   const dW = $derived(Math.max(w2 || 520, 280));
   const dL = 40;
   const dBand = $derived((dW - dL - 4) / dbt.length);
@@ -63,6 +75,25 @@
   const dTicks = Array.from({ length: Math.floor(dMax / (40 * MIO)) + 1 }, (_, i) => i * 40 * MIO);
   const yearOf = (d: (typeof dbt)[number]) => Number(d.date.slice(0, 4));
   const debtStatus = (d: (typeof dbt)[number]) => d.src.s;
+  /** the axis label: the year for a year-end balance, the day for a balance at a cut-off date */
+  const dayOf = (d: (typeof dbt)[number]) => (d.date.endsWith('-12-31') ? null : d.date.split('-').reverse().join('.'));
+  const tickOf = (d: (typeof dbt)[number], narrow: boolean) => {
+    const day = dayOf(d);
+    if (day) return narrow ? day.slice(0, 6) : day;
+    return narrow ? `’${String(yearOf(d)).slice(2)}` : String(yearOf(d));
+  };
+  /** runs of neighbouring bars under the same Höchstbetrag: one line each, labelled once */
+  const limRuns = $derived.by(() => {
+    const runs: Array<{ l: (typeof lim)[number]; i0: number; i1: number }> = [];
+    dbt.forEach((d, i) => {
+      const l = limitFor(yearOf(d));
+      if (!l) return;
+      const last = runs.at(-1);
+      if (last && last.l === l && last.i1 === i - 1) last.i1 = i;
+      else runs.push({ l, i0: i, i1: i });
+    });
+    return runs;
+  });
 </script>
 
 <section class="beat conseq" id="takt-5" aria-labelledby="t5">
@@ -78,8 +109,12 @@
       <figure class="chart" aria-labelledby="c5a">
         <p class="cap" id="c5a">Eigenkapital am Jahresende</p>
         <p class="fig">
-          <span class="num">−{mio(peak.total - lastEq.total, 0)}</span>
-          <span class="fig-l">von {peak.year} bis {lastEq.year}</span>
+          <span class="num">−{mio(drop, 0)}</span>
+          <span class="fig-l">von {peak.year} bis {lastEq.year}, laut Übersicht</span>
+          {#if dropCarry !== null}
+            <span class="num alt">−{mio(dropCarry, 0)}</span>
+            <span class="fig-l">mit Verlustvortrag <FlagNote flags={flagObjects(lastEq.flags)} compact /></span>
+          {/if}
         </p>
         <div bind:clientWidth={w1}>
           <svg width={eW} height={H} role="img" aria-label="Eigenkapital {eq[0].year} bis {lastEq.year}, Werte in der Tabelle">
@@ -110,19 +145,20 @@
         </ul>
         <p class="reserve">
           Die <Term term="Ausgleichsrücklage">Der Teil des Eigenkapitals, mit dem Fehlbeträge ohne Folgen ausgeglichen werden dürfen. Im Haushalt: „{reserve.verbatim}“</Term>
-          ist seit Anfang {YEAR} leer. <SourceLink src={reserve.ref} form="short" />
+          ist Anfang {YEAR} leer. Der geplante Überschuss {refillYear} nach globalem Minderaufwand füllt sie mit rd. {refill.values[refillYear].printed} wieder auf, {emptyYear} ist sie wieder aufgebraucht.
+          <SourceLink src={reserve.ref} form="short" />
         </p>
         <FlagLines items={eq.flatMap((p) => flagObjects(p.flags).map((flag) => ({ years: [p.year], flag })))} />
       </figure>
 
       <figure class="chart" aria-labelledby="c5b">
-        <p class="cap" id="c5b">Liquiditätskredite am Jahresende</p>
+        <p class="cap" id="c5b">Liquiditätskredite</p>
         <p class="fig">
           <span class="num">{mio(lastFirm.liquiditaetskredite, 0)}</span>
           <span class="fig-l">{lastFirm.label}</span>
         </p>
         <div bind:clientWidth={w2}>
-          <svg width={dW} height={H} role="img" aria-label="Liquiditätskredite {dbt[0].label} bis {dbt.at(-1)?.label}, Höchstbeträge {lim.map((l) => `${l.key}: ${l.printed}`).join(', ')}">
+          <svg width={dW} height={H} role="img" aria-label="Liquiditätskredite {dbt[0].label} bis {dbt.at(-1)?.label}, Höchstbeträge {limRuns.map((r) => `${r.l.key}: ${r.l.printed}`).join(', ')}">
             {#each dTicks as v (v)}
               <line x1={dL} x2={dW} y1={T + ph - dy(v)} y2={T + ph - dy(v)} stroke={v === 0 ? 'var(--ink)' : 'var(--grid)'} />
               <text x={dL - 6} y={T + ph - dy(v) + 4} text-anchor="end" class="tk">{integer(v / MIO)}</text>
@@ -133,23 +169,27 @@
                 <text x={dx(i)} y={T + ph - dy(d.liquiditaetskredite) - 8} text-anchor="middle" class="v">{integer(Math.round(d.liquiditaetskredite / MIO))}</text>
               {/if}
               {#if d.estimate}
-                <text x={dx(i)} y={T + ph - dy(d.liquiditaetskredite) - 8} text-anchor="middle" class="v soft">Schätzung</text>
+                <!-- right-aligned to the bar: the last bar sits at the edge, a centred label would run out of the chart -->
+                <text x={dx(i) + dBw / 2} y={T + ph - dy(d.liquiditaetskredite) - 8} text-anchor="end" class="v soft">Schätzung</text>
               {/if}
-              <text x={dx(i)} y={T + ph + 18} text-anchor="middle" class="yr">{dW < 420 ? `’${String(yearOf(d)).slice(2)}` : yearOf(d)}</text>
+              <text x={dx(i)} y={T + ph + 18} text-anchor="middle" class="yr">{tickOf(d, dW < 420)}</text>
             {/each}
-            {#each lim as l, k (l.key)}
-              <line x1={dL} x2={dW} y1={T + ph - dy(l.cents)} y2={T + ph - dy(l.cents)} stroke="var(--gap)" stroke-width={k ? 2.5 : 1.5} />
-              <text x={dL + 4} y={T + ph - dy(l.cents) - 7} class="lim">Höchstbetrag {l.key}: {l.printed}</text>
+            <!-- the Höchstbetrag of each year, as a step: a line over the bars of the years it applied to -->
+            {#each limRuns as r, k (r.i0)}
+              {@const x0 = dx(r.i0) - dBand / 2 + 2}
+              {@const x1 = dx(r.i1) + dBand / 2 - 2}
+              <line {x1} x2={x0} y1={T + ph - dy(r.l.cents)} y2={T + ph - dy(r.l.cents)} stroke="var(--gap)" stroke-width="2.5" />
+              <text x={k === limRuns.length - 1 ? x1 : x0 + 2} y={T + ph - dy(r.l.cents) - 7} text-anchor={k === limRuns.length - 1 ? 'end' : 'start'} class="lim">{r.l.printed}</text>
             {/each}
             <StatusStrip points={dbt.map((d, i) => ({ year: yearOf(d), x: dx(i), status: debtStatus(d) }))} y={T + ph + 26} band={dBand} />
             <text x={dL - 6} y={T - 20} text-anchor="end" class="tk">Mio. €</text>
           </svg>
         </div>
         <p class="src">
-          Höchstbeträge: {#each lim as l, k (l.key)}<SourceLink src={l.ref} form="short" />{k < lim.length - 1 ? ', ' : ''}{/each}.
-          Ende {yearOf(dbt.at(-1)!)} ist nur ein Platzhalter.
+          Rote Linie: Höchstbetrag des jeweiligen Jahres, {#each limRefs as r, k (`${r.doc}:${r.page}`)}<SourceLink src={r} form="short" />{k < limRefs.length - 1 ? ', ' : ''}{/each}.
+          {dbt.at(-1)!.label} ist nur ein Platzhalter.
         </p>
-        <FlagLines items={dbt.flatMap((d) => flagObjects(d.flags).map((flag) => ({ years: [`Ende ${yearOf(d)}`], flag })))} />
+        <FlagLines items={dbt.flatMap((d) => flagObjects(d.flags).map((flag) => ({ years: [d.label], flag })))} />
       </figure>
       <div class="key"><StatusKey used={[...new Set([...eq.map((p) => p.src.s), ...dbt.map(debtStatus)])]} /></div>
     </div>
@@ -187,7 +227,8 @@
       </tbody>
     </table>
     <p>„{reserve.verbatim}“ <SourceLink src={reserve.ref} form="short" /></p>
-    {#each lim as l (l.key)}<p>„{l.verbatim}“ <SourceLink src={l.ref} form="short" /></p>{/each}
+    <p>„{refill.verbatim}“ <SourceLink src={refill.ref} form="short" /></p>
+    {#each limQuotes as l (l.id)}<p>„{l.verbatim}“ <SourceLink src={l.ref} form="short" /></p>{/each}
   </Fold>
   <Fold label="Hinweise zu diesen Zahlen" kind="notes"><FlagNote flags={uniqFlags(eqFlags, dFlags)} /></Fold>
 </section>
@@ -219,6 +260,11 @@
   }
   .fig .num {
     font-size: clamp(2.6rem, 7vw, 4rem);
+  }
+  .fig .num.alt {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    color: var(--gap);
+    margin-left: 0.6rem;
   }
   .fig-l {
     font-weight: 600;

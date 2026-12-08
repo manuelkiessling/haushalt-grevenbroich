@@ -7,7 +7,7 @@
 import type { BudgetDocument } from '../extract/model.ts';
 import type { CheckResult } from './checks.ts';
 
-/** Chapters of the site that are not a single measure or product; the app has a test that each one exists. */
+/** Chapters of the site that are not a single measure or product; tests/pages.test.ts checks that each one is named by a topic and that the start page shows those topics. */
 export const CHAPTERS = ['gewerbesteuer', 'kreisumlage', 'hebesaetze', 'stadtbetriebe', 'haushalt'] as const;
 
 export interface FurtherReading {

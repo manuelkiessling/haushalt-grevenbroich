@@ -5,7 +5,7 @@
  */
 
 /** what kind of number – see docs/kleingedrucktes.md, "Welche Zahl gilt für welches Jahr" */
-export type Status = 'ist' | 'ist-vorlaeufig' | 'beschlossen' | 'entwurf' | 'planung';
+export type Status = 'ist' | 'ist-vorlaeufig' | 'stichtag' | 'beschlossen' | 'entwurf' | 'planung';
 
 export interface Ref {
   /** source id from data/raw/SOURCES.json */

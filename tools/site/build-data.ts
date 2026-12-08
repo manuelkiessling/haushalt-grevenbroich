@@ -8,6 +8,9 @@
  *   Ist (Jahresabschluss) > Ist, vorläufig (newest budget printing it) > Ansatz of the year's own budget
  *   (beschlossen, or entwurf for the draft) > Planung of the newest budget
  *
+ * Equity: an audited total a budget states in the notes of its equity table is an Ist as well. Debt: a column the
+ * footnotes date to a cut-off day is a 'stichtag' value (a balance on that day, not at a year end).
+ *
  * Refuses to run unless `npm run verify` has passed on the current data.
  */
 import { createHash } from 'node:crypto';
@@ -256,6 +259,21 @@ export function buildSiteData(): SiteData {
   };
   const equity: EquityPoint[] = [];
   const equityPlannedThen: SiteData['equityPlannedThen'] = {};
+  // an audited total that a newer budget states in the notes below its table ranks above the provisional total an
+  // older budget printed for that year (Ist > Ist, vorläufig); the newest document stating one wins. Years that a
+  // table already has as audited (a published Jahresabschluss) keep that column, which is the same figure (verify).
+  for (const d of docs) {
+    const o = d.equity?.opening;
+    if (!o?.audited || accountYears.has(o.year) || equity.some((p) => p.year === o.year)) continue;
+    equity.push({
+      year: o.year,
+      total: o.total,
+      jahresergebnis: null,
+      verlustvortrag: null,
+      src: { doc: d.source.id, page: d.equity!.page, s: 'ist' },
+      flags: [],
+    });
+  }
   for (const d of docs) {
     const eq = d.equity;
     if (!eq) continue;
@@ -311,16 +329,23 @@ export function buildSiteData(): SiteData {
     const total = li.rows.find((r) => /^Summe aller Verbindlichkeiten/.test(r.label))!;
     const cols = d === latest ? li.columns : li.columns.slice(0, 1);
     for (const c of cols) {
-      const date =
-        c.key === 'endeVorvorjahr' ? isoDate(c.label) : c.key === 'beginnHaushaltsjahr' ? `${d.budgetYear - 1}-12-31` : `${d.budgetYear}-12-31`;
+      // a column with a cut-off date (footnote) is the balance on that day, not at a year end, and not settled
+      const date = c.asOf
+        ? isoDate(c.asOf)
+        : c.key === 'endeVorvorjahr' ? isoDate(c.label) : c.key === 'beginnHaushaltsjahr' ? `${d.budgetYear - 1}-12-31` : `${d.budgetYear}-12-31`;
       const balanceYear = Number(date.slice(0, 4));
+      const s: Status = c.asOf
+        ? 'stichtag'
+        : c.key === 'endeHaushaltsjahr' ? (d.draft ? 'entwurf' : 'beschlossen') : accountYears.has(balanceYear) ? 'ist' : 'ist-vorlaeufig';
       debt.push({
         date,
-        label: c.key === 'endeHaushaltsjahr' ? `Ende ${d.budgetYear} (Schätzung)` : c.key === 'beginnHaushaltsjahr' ? `Ende ${balanceYear} (vorläufig)` : `Ende ${balanceYear}`,
+        label: c.asOf
+          ? `Stand ${c.asOf}`
+          : c.key === 'endeHaushaltsjahr' ? `Ende ${d.budgetYear} (Schätzung)` : c.key === 'beginnHaushaltsjahr' ? `Ende ${balanceYear} (vorläufig)` : `Ende ${balanceYear}`,
         investitionskredite: v('2', c.key),
         liquiditaetskredite: v('3', c.key),
         total: total.values[c.key] ?? 0,
-        src: { doc: d.source.id, page: li.page, s: c.key === 'endeHaushaltsjahr' ? (d.draft ? 'entwurf' : 'beschlossen') : accountYears.has(balanceYear) ? 'ist' : 'ist-vorlaeufig' },
+        src: { doc: d.source.id, page: li.page, s },
         estimate: c.key === 'endeHaushaltsjahr',
         flags: entries.filter((e) => e.year === d.budgetYear && e.affects.some((a) => a.scope === 'liabilities' && a.column === c.key)).map((e) => e.id),
       });

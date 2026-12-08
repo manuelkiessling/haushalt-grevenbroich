@@ -276,6 +276,24 @@
   ]
  },
  {
+  "id": "2027-eigenkapital-2025",
+  "year": 2027,
+  "title": "Eigenkapital 2025: eine Verrechnung mit der Rücklage fehlt in der Übersicht",
+  "explanation": "Laut Anmerkung zur Übersicht betrug das Eigenkapital Ende 2024 laut testiertem Jahresabschluss 133.577.226,41 €. Mit dem vorläufigen Jahresergebnis 2025 wären es Ende 2025 111.640.958,35 €; die Übersicht nennt 112.053.129,96 €. Der Unterschied von 412.171,61 € ist genau der Betrag, den der Gesamtergebnisplan für 2025 nachrichtlich als „Verrechnungssaldo“ mit der allgemeinen Rücklage ausweist (S. 147): Erträge und Aufwendungen beim Abgang von Vermögen, die direkt mit der Rücklage verrechnet werden. Die Übersicht zeigt diese Buchung nicht gesondert. Wir verwenden die Summen der Übersicht.",
+  "affects": [
+   {
+    "scope": "equity",
+    "column": "2025"
+   }
+  ],
+  "failures": [
+   {
+    "check": "eigenkapital",
+    "text": "Eigenkapital 2025 (S. 105) = Eigenkapital 2024 laut Anmerkung + Jahresergebnis 2025 − Verlustvortrag 2025: erwartet 112.053.129,96, gefunden 111.640.958,35 (Differenz -412.171,61)"
+   }
+  ]
+ },
+ {
   "id": "2026-pb05-finanz-ist2024",
   "year": 2026,
   "title": "Soziale Leistungen 2024: Teilplan und Produkte zahlen unterschiedlich",

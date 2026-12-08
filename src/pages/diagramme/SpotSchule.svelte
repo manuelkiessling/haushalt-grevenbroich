@@ -1,7 +1,8 @@
 <!--
   Spotlight in Takt 6: the extension of Gesamtschule III in Wevelinghoven (the third Gesamtschule). Payments from the
-  investment list; the cost estimates named over the years only where a verified quote has them. Later figures from
-  the press and the city stay in the flag, as the flag says.
+  investment list as bars; the earlier plans only as text, each labelled as its verified quote says (year labels from
+  the quote's keys). They are not drawn on the payments' scale: they cover other periods and scopes, and bars side by
+  side would invite subtracting one from the other. Later figures from the press and the city stay in the flag.
 -->
 <script lang="ts">
   import SourceLink from '../../lib/SourceLink.svelte';
@@ -25,14 +26,13 @@
   const largest = [...ms].sort((a, b) => out(b) - out(a))[0] === school;
   const q1 = quote('gesamtschule-ursprungsplanung');
   const q2 = quote('gesamtschule-haushalt-2024');
-  const e1 = Object.entries(q1.values)[0];
-  const e2 = Object.entries(q2.values)[0];
-  const estimates = [
-    { label: `Ursprungsplanung (${e1[0]})`, v: e1[1].cents, printed: e1[1].printed, hue: 'ink' as const, status: 'zitat' as const, src: q1.ref },
-    { label: `Haushalt ${e2[0]}, für 2024 bis 2027`, v: e2[1].cents, printed: e2[1].printed, hue: 'ink' as const, status: 'zitat' as const, src: q2.ref },
+  const [y1, v1] = Object.entries(q1.values)[0];
+  const [span2, v2] = Object.entries(q2.values)[0];
+  const plans = [
+    { when: `Haushalt ${y1}`, what: 'Ursprungsplanung, Kostenumfang ca.', printed: v1.printed, src: q1.ref },
+    { when: span2.replace('-', '–'), what: 'in Summe veranschlagt', printed: v2.printed, src: q2.ref },
   ];
   const payments = payYears.map((y) => ({ label: String(y), v: out(school, y), hue: 'out' as const, status: school.s }));
-  const max = Math.max(...estimates.map((e) => e.v), ...payments.map((p) => p.v));
 </script>
 
   {#snippet figures()}
@@ -41,14 +41,18 @@
   {#snippet chart()}
     <div class="two">
       <div>
-        <p class="cap">Zahlungen laut Entwurf</p>
-        <HBars label="Zahlungen für die Gesamtschule nach Jahren" items={payments} {max} />
+        <p class="cap">Zahlungen laut Investitionsliste</p>
+        <HBars label="Zahlungen für die Gesamtschule nach Jahren" items={payments} />
         <StatusKey used={[school.s]} hue="out" />
       </div>
       <div>
-        <p class="cap">Gesamtkosten, wie der Entwurf sie zitiert</p>
-        <HBars label="Genannte Gesamtkosten" items={estimates} {max} />
-        <p class="later">Spätere Zahlen aus Presse und Stadt <FlagNote {flags} compact /></p>
+        <p class="cap">Frühere Planungen, laut Vorbericht</p>
+        <ol class="tl">
+          {#each plans as p (p.when)}
+            <li><span class="when">{p.when}</span><span class="what">{p.what} <b>{p.printed}</b> <SourceLink src={p.src} form="short" /></span></li>
+          {/each}
+        </ol>
+        <p class="later">Andere Zeiträume und Leistungen, keine Gesamtkosten. Spätere Zahlen aus Presse und Stadt <FlagNote {flags} compact /></p>
       </div>
     </div>
   {/snippet}
@@ -101,6 +105,24 @@
     margin: 0 0 0.5rem;
     font-size: 0.92rem;
     font-weight: 600;
+  }
+  .tl {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 0.9rem;
+    border-left: 2px solid var(--rule);
+    display: grid;
+    gap: 0.6rem;
+  }
+  .tl li {
+    display: grid;
+    gap: 0.1rem;
+  }
+  .when {
+    font-weight: 700;
+  }
+  .what b {
+    font-variant-numeric: tabular-nums;
   }
   .later {
     margin: 0.6rem 0 0;

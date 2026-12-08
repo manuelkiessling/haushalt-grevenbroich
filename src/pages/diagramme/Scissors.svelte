@@ -13,6 +13,7 @@
   import ReadingList from '../../lib/ReadingList.svelte';
   import { mio, signed, percent, integer } from '../../lib/format.ts';
   import { STATUS_LABEL } from '../../data/site.ts';
+  import { linear, linearFrom } from '../../lib/scale.ts';
   import { YEAR, SERIES_BREAK, years, ghosts, uniqFlags, quote } from './data.ts';
   import { paint } from './paint.ts';
   import Seg from './Seg.svelte';
@@ -39,6 +40,22 @@
     for (let i = rows.length - 1; i >= 0 && rows[i].ergebnis.v < 0; i--) y = rows[i].year;
     return y;
   })();
+  /* the headline must not pass a provisional Ist or a plan off as settled: it names what kind of number the run starts with */
+  const isPlan = (st: (typeof rows)[number]['status']) => st === 'beschlossen' || st === 'entwurf' || st === 'planung';
+  const span = (list: number[]) => (list.length === 1 ? String(list[0]) : `${list[0]} bis ${list.at(-1)}`);
+  const lastYear = rows.at(-1)!.year;
+  const headline = (() => {
+    if (runStart === null) return 'Mal Überschuss, mal Fehlbetrag';
+    const st = rows.find((r) => r.year === runStart)!.status;
+    const tail = 'decken die Erträge die Aufwendungen nicht';
+    if (isPlan(st)) return `In allen Plänen ab ${runStart} ${tail}`;
+    if (st === 'ist-vorlaeufig') return `${runStart} (vorläufig) und in allen Plänen bis ${lastYear} ${tail}`;
+    return `Seit ${runStart} ${tail} mehr, auch in den Plänen bis ${lastYear}`;
+  })();
+  /** years whose sign flips with the globaler Minderaufwand: the chart shows the result before it, so they are named */
+  const flips = rows.filter((r) => r.nachGMA && Math.sign(r.nachGMA.v) !== Math.sign(r.ergebnis.v) && r.nachGMA.v !== 0);
+  const kreisFlags = uniqFlags(...rows.map((r) => r.flags.filter((f) => f.id === 'kreisumlage-erhoehung-angekuendigt')));
+  const kreisYears = rows.filter((r) => r.flags.some((f) => f.id === 'kreisumlage-erhoehung-angekuendigt')).map((r) => r.year);
   const first = rows[0];
   const atYear = rows.find((r) => r.year === YEAR)!;
   const growth = (a: number, b: number) => b / a - 1;
@@ -107,8 +124,12 @@
   const band = $derived(pw / ys.length);
   const bw = $derived(Math.min(26, band * 0.58));
   const xOf = (i: number) => L + i * band + band / 2;
-  const yA = (v: number) => T + ((M - v) / (2 * M)) * ph;
-  const yB = (v: number) => T + (1 - (v - B0) / (B - B0)) * ph;
+  /** result view: columns up or down from the zero line in the middle, on one linear scale from zero */
+  const half = $derived(linear(M, ph / 2));
+  const yA = (v: number) => T + ph / 2 - Math.sign(v) * half(v);
+  /** lines view: from B0 (said under the chart); differences, and so the gap between the lines, stay proportional */
+  const from = $derived(linearFrom(B0, B, ph));
+  const yB = (v: number) => T + ph - from(v);
   const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
   const ticksA = $derived([-M, -M / 2, 0, M / 2, M]);
   const ticksB = Array.from({ length: Math.round((B - B0) / step50) + 1 }, (_, i) => B0 + i * step50);
@@ -175,6 +196,13 @@
   const guessed = $derived(guessYears.filter((y) => guesses[y] !== null));
   const guessedMinus = $derived(guessed.filter((y) => (guesses[y] ?? 0) < 0).length);
   const realMinus = guessYears.filter((y) => rows[ys.indexOf(y)].ergebnis.v < 0).length;
+  const doneYears = guessYears.filter((y) => !isPlan(rows[ys.indexOf(y)].status));
+  const planYears = guessYears.filter((y) => isPlan(rows[ys.indexOf(y)].status));
+  const realText = `Im Minus sind ${realMinus}${
+    doneYears.length
+      ? ` (${span(doneYears)} ${doneYears.every((y) => rows[ys.indexOf(y)].status === 'ist') ? 'abgerechnet' : 'vorläufig abgerechnet'}${planYears.length ? `, ${span(planYears)} geplant` : ''})`
+      : ' (alle geplant)'
+  }.`;
 
   const selRow = $derived(rows[ys.indexOf(sel)]);
   const plansFor = (y: number) => plans.map((p) => ({ p, v: p.points.find((x) => x.year === y)?.v })).filter((x) => x.v !== undefined);
@@ -188,11 +216,10 @@
         <h2 id="t4">Überschuss oder Minus: Wie geht es ab {GUESS_FROM} weiter?</h2>
         <p class="lede">Zeichnen Sie Ihre Schätzung ein, indem Sie für jedes Jahr in die Grafik tippen.</p>
       {:else}
-        <h2 id="t4">
-          {#if runStart !== null}Seit {runStart} decken die Erträge die Aufwendungen nicht mehr{:else}Mal Überschuss, mal Fehlbetrag{/if}
-        </h2>
+        <h2 id="t4">{headline}</h2>
         <p class="lede">
-          {#if guessed.length}Sie haben {guessedMinus} von {guessYears.length} Jahren im Minus geschätzt, geplant sind {realMinus}.{/if}
+          {#if guessed.length}Sie haben {guessedMinus} von {guessYears.length} Jahren im Minus geschätzt. {realText}{/if}
+          Gezeigt ist das Jahresergebnis vor globalem Minderaufwand{#if flips.length}; danach steht {flips.map((r) => `${r.year} bei ${signed(r.nachGMA!.v)}`).join(', ')}{/if}.
           {view === 'ergebnis' ? 'Wie entsteht der Fehlbetrag?' : 'Die Lücke zwischen den Linien ist das Jahresergebnis.'}
         </p>
         <Seg
@@ -389,7 +416,7 @@
           <p class="r-year"><span class="num">{sel}</span> <StatusTag status={selRow.status} /></p>
           <dl>
             <div class="r-main">
-              <dt>{selRow.ergebnis.v < 0 ? 'Fehlbetrag' : 'Überschuss'}</dt>
+              <dt>{selRow.ergebnis.v < 0 ? 'Fehlbetrag' : 'Überschuss'} vor globalem Minderaufwand</dt>
               <dd><span class="num big">{signed(selRow.ergebnis.v)}</span>{#if selRow.ergebnis.flags.length}<FlagNote flags={selRow.ergebnis.flags} compact />{/if}</dd>
             </div>
             <div><dt><span class="key-line in"></span>Erträge</dt><dd><Amount value={selRow.ertraege} /></dd></div>
@@ -409,6 +436,9 @@
 
       <ul class="marks">
         <li><span class="m-break" aria-hidden="true"></span>Ab {SERIES_BREAK}: Stadtbetriebe wieder in der Verwaltung <FlagNote flags={breakFlags} compact /></li>
+        {#if kreisYears.length}
+          <li><span class="m-kreis" aria-hidden="true"></span>{span(kreisYears)}: Der Kreis hat eine höhere Kreisumlage angekündigt, sie steht nicht im Plan <FlagNote flags={kreisFlags} compact /></li>
+        {/if}
         {#if phase === 'shown'}
           <li>
             <span class="m-sale" aria-hidden="true"></span>{saleYear}: Grundstücksverkauf für ein Rechenzentrum <FlagNote flags={saleFlags.filter((f) => f.id === 'rechenzentrum-2028')} compact />
@@ -426,7 +456,7 @@
     <table>
       <caption>Gesamtergebnisplan: Erträge, Aufwendungen und Jahresergebnis</caption>
       <thead>
-        <tr><th>Jahr</th><th class="n">Erträge</th><th class="n">Aufwendungen</th><th class="n">Jahresergebnis</th><th class="n">nach glob. Minderaufwand</th><th>Art</th><th>Quelle</th></tr>
+        <tr><th>Jahr</th><th class="n">Erträge</th><th class="n">Aufwendungen</th><th class="n">Jahresergebnis vor glob. Minderaufwand</th><th class="n">nach glob. Minderaufwand</th><th>Art</th><th>Quelle</th></tr>
       </thead>
       <tbody>
         {#each rows as r (r.year)}
@@ -443,7 +473,7 @@
       </tbody>
     </table>
     <table>
-      <caption>Was frühere Haushalte für das Jahresergebnis geplant hatten</caption>
+      <caption>Was frühere Haushalte für das Jahresergebnis (vor globalem Minderaufwand) geplant hatten</caption>
       <thead><tr><th>Haushalt</th>{#each ys.filter((y) => plans.some((p) => p.points.some((x) => x.year === y))) as y (y)}<th class="n">{y}</th>{/each}<th>Quelle</th></tr></thead>
       <tbody>
         {#each plans as p (p.budget)}
@@ -695,6 +725,14 @@
     width: 2px;
     height: 1.1em;
     background: var(--ink);
+  }
+  .m-kreis {
+    display: inline-block;
+    width: 16px;
+    height: 10px;
+    margin-right: 0.5rem;
+    border: 2px dashed var(--out);
+    vertical-align: middle;
   }
   .m-sale {
     width: 9px;

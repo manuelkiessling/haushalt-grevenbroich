@@ -29,6 +29,8 @@
     type Flag,
   } from './data.ts';
   import { paint } from './paint.ts';
+  import { linear } from '../../lib/scale.ts';
+  import { layoutFlow, rowHeight } from './flowLayout.ts';
   import Fold from './Fold.svelte';
   import Seg from './Seg.svelte';
   import Pic from './Pic.svelte';
@@ -111,55 +113,37 @@
   const barX = $derived(W - barW);
   const minRow = $derived(narrow ? 54 : 50);
   const maxA = $derived(Math.max(...yearList.map((y) => shown(flows.get(y)!.aufwendungen.v, y))));
-  const k = $derived((narrow ? 430 : 470) / maxA);
-
-  const rowH = (r: Row) => Math.max(minRow, shown(r.value.v, r.value.year) * k + 10);
+  const EXTENT = $derived(narrow ? 430 : 470);
+  const TOP = 6;
+  /** the geometry lives in flowLayout.ts (tested): one linear scale from zero for every stream and the bar */
+  const inputOf = (f: FlowYear, height: number) => ({
+    rows: rowsOf(f).map((r) => ({ value: shown(r.value.v, f.year), parts: r.parts.map((p) => ({ value: shown(p.value.v, f.year), cat: p.cat })) })),
+    bar: shown(f.aufwendungen.v, f.year),
+    segs: [...(f.gap ? [{ id: 'gap' as Cat, value: shown(f.gap.v, f.year) }] : []), ...f.cats.map((c) => ({ id: c.id, value: shown(c.value.v, f.year) }))],
+    max: maxA,
+    extent: EXTENT,
+    minRow,
+    height,
+    top: TOP,
+  });
   /** one height for all years, so the switch does not move the page */
   const Hin = $derived(
     Math.max(
       ...yearList.map((y) => {
         const f = flows.get(y)!;
-        return Math.max(rowsOf(f).reduce((t, r) => t + rowH(r), 0), shown(f.aufwendungen.v, y) * k);
+        const scale = linear(maxA, EXTENT);
+        const rowH = rowHeight(scale, minRow);
+        return Math.max(rowsOf(f).reduce((t, r) => t + rowH(shown(r.value.v, y)), 0), scale(shown(f.aufwendungen.v, y)));
       }),
     ),
   );
-  const TOP = 6;
   const geo = $derived.by(() => {
-    const y = fy.year;
-    const BH = shown(fy.aufwendungen.v, y) * k;
-    const barTop = TOP + Hin - BH;
-    const LH = rows.reduce((t, r) => t + rowH(r), 0);
-    let cy = Math.min(Math.max(TOP, barTop + BH / 2 - LH / 2), TOP + Hin - LH);
-    let rc = barTop;
-    const out = rows.map((r, i) => {
-      const h = rowH(r);
-      const thick = shown(r.value.v, y) * k;
-      const top = cy;
-      let nc = cy + (h - thick) / 2;
-      cy += h;
-      const parts = r.parts.map((p) => {
-        const t = shown(p.value.v, y) * k;
-        const s = { ...p, t, l0: nc, r0: rc };
-        nc += t;
-        rc += t;
-        return s;
-      });
-      return { r, i, top, h, nodeTop: top + (h - thick) / 2, thick, parts };
-    });
-    // the bar's segments: the Fehlbetrag, then each kind of Ertrag
-    const segs: Array<{ id: Cat; top: number; h: number; value: Value }> = [];
-    let sc = barTop;
-    if (fy.gap) {
-      const h = shown(fy.gap.v, y) * k;
-      segs.push({ id: 'gap', top: sc, h, value: fy.gap });
-      sc += h;
-    }
-    for (const c of fy.cats) {
-      const h = shown(c.value.v, y) * k;
-      segs.push({ id: c.id, top: sc, h, value: c.value });
-      sc += h;
-    }
-    return { rows: out, barTop, BH, segs };
+    const g = layoutFlow(inputOf(fy, Hin));
+    return {
+      ...g,
+      rows: g.rows.map((x) => ({ ...x, r: rows[x.i], parts: x.parts.map((p, j) => ({ ...p, label: rows[x.i].parts[j].label })) })),
+      segs: g.segs.map((x) => ({ ...x, value: x.id === 'gap' ? fy.gap! : fy.cats.find((c) => c.id === x.id)!.value })),
+    };
   });
   const H = $derived(TOP + Hin + 6);
 
@@ -202,6 +186,7 @@
     yearList.map((y) => ({ year: y, value: rowsOf(flows.get(y)!).find((x) => x.id === id)?.value ?? null }));
   const areasOf = $derived(active?.src && fy.year === YEAR ? sourceByArea(active.src) : []);
   const areaMax = $derived(Math.max(1, ...areasOf.map((a) => a.value.v)));
+  const areaX = $derived(linear(areaMax, 100));
 
   /* flags: every flag of every value read, with its years, under the chart */
   const flagItems = yearList.flatMap((y) => {
@@ -276,7 +261,7 @@
           {#each areasOf.slice(0, 5) as a (a.id)}
             <li>
               <span class="a-l">{a.label}</span>
-              <span class="a-bar"><span class="mk in" data-status={a.value.src.s} style:width="{(a.value.v / areaMax) * 100}%"></span></span>
+              <span class="a-bar"><span class="mk in" data-status={a.value.src.s} style:width="{areaX(a.value.v)}%"></span></span>
               <span class="a-n">{bare(a.value.v, YEAR)}</span>
               {#if a.value.flags.length}<FlagNote flags={a.value.flags} compact />{/if}
             </li>
@@ -498,8 +483,9 @@
       </tbody>
     </table>
     <p>
-      Die Steuerarten und die Schlüsselzuweisungen nennt jeder Haushalt nur als Plan für sein eigenes Jahr. Deshalb zeigt dieser Abschnitt
-      für jedes Jahr den Plan. „Zuschüsse für Aufgaben“ sind alle Zuwendungen ohne die Schlüsselzuweisungen.
+      Die einzelnen Steuerarten nennt jeder Haushalt nur als Plan für sein eigenes Jahr. Damit überall Plan mit Plan verglichen wird, zeigt
+      dieser Abschnitt für jedes Jahr den Ansatz aus dem Haushalt dieses Jahres, auch bei den Schlüsselzuweisungen, die der Haushalt zusätzlich für
+      das Vorjahr und die Planungsjahre nennt. „Zuschüsse für Aufgaben“ sind alle Zuwendungen ohne die Schlüsselzuweisungen.
     </p>
   </Fold>
   <Fold label="Weiterlesen: Steuern und Hebesätze"><ReadingList topic="steuern" /></Fold>

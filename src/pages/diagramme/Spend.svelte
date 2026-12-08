@@ -11,6 +11,7 @@
   import FlagNote from '../../lib/FlagNote.svelte';
   import ReadingList from '../../lib/ReadingList.svelte';
   import { mio, percent } from '../../lib/format.ts';
+  import { linear } from '../../lib/scale.ts';
   import { STATUS_LABEL } from '../../data/site.ts';
   import {
     YEAR,
@@ -87,6 +88,7 @@
   const arcs = $derived(pieGen(slices));
   const arcGen = $derived(d3arc<{ startAngle: number; endAngle: number }>().innerRadius(r0).outerRadius(R).cornerRadius(3));
   const barMax = $derived(Math.max(1, ...slices.map((s) => s.value.v)));
+  const barX = $derived(linear(barMax, 100));
 
   /** outside labels: ideal height next to the piece, then pushed apart on each side so none overlap */
   const geo = $derived.by(() => {
@@ -175,8 +177,9 @@
       {#if focus.help}<p class="p-help">{focus.help}</p>{/if}
       {#if focus.finance || focus.id === FINANCE_AREA}
         <p class="p-help">
-          Dieser Bereich finanziert die anderen: Hier stehen die großen Steuern und die
-          <Term term="Kreisumlage">Der Betrag, den die Stadt an den Rhein-Kreis Neuss für dessen Aufgaben zahlt.</Term>.
+          Als Aufwand steht hier vor allem die
+          <Term term="Kreisumlage">Der Betrag, den die Stadt an den Rhein-Kreis Neuss für dessen Aufgaben zahlt.</Term>{#if kreisumlage.values[String(YEAR)]}
+            ({kreisumlage.values[String(YEAR)].printed}){/if}, als Ertrag die großen Steuern und die Schlüsselzuweisungen. Eine Fachaufgabe der Stadt ist das nicht, deshalb ist der Bereich grau.
         </p>
         <p class="p-quote">
           „{kreisumlage.verbatim}“ <SourceLink src={kreisumlage.ref} form="short" />
@@ -225,7 +228,7 @@
                     {#if s.drill && mode === 'aufgabe'}<span class="more" aria-hidden="true">+</span>{/if}
                   </span>
                   <span class="b-track" aria-hidden="true">
-                    <span class="b-bar mk" data-status={s.value.src.s} style:--c={hueOf(s) === 'soft' ? 'var(--ink-soft)' : 'var(--out)'} style:width="{(s.value.v / barMax) * 100}%"></span>
+                    <span class="b-bar mk" data-status={s.value.src.s} style:--c={hueOf(s) === 'soft' ? 'var(--ink-soft)' : 'var(--out)'} style:width="{barX(s.value.v)}%"></span>
                   </span>
                 </button>
                 {#if s.value.flags.length}<FlagNote flags={s.value.flags} compact />{/if}
@@ -313,7 +316,8 @@
   <Fold label="So ist gerechnet">
     <p>
       Bereiche vergleichen wir vor den internen Leistungsverrechnungen, damit sie zusammen genau die Aufwendungen des Gesamtplans ergeben.
-      „Allgemeine Finanzwirtschaft“ (grau) kostet nicht, sie finanziert die anderen Bereiche. Bereiche und Produkte unter
+      „Allgemeine Finanzwirtschaft“ ist grau: Ihre Aufwendungen, vor allem die Kreisumlage, zählen mit, gehören aber zu keiner Fachaufgabe der Stadt.
+      Bereiche und Produkte unter
       {percent(MIN_SHARE, 0)} sind zu „Übrige“ zusammengefasst; antippen öffnet sie.
     </p>
     {#if allFlags.length}<p>Hinweise: <FlagNote flags={allFlags} compact /></p>{/if}

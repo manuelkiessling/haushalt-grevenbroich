@@ -24,8 +24,8 @@
 
 <Defs />
 <header class="top">
-  <h1>Grevenbroichs Haushalt {YEAR}</h1>
-  <p class="sub">Der Entwurf in sechs Diagrammen. Erst schätzen, dann nachsehen.</p>
+  <h1>Der Haushalt der Stadt Grevenbroich {YEAR}</h1>
+  <p class="sub">Ein unabhängiges Open-Data-Projekt: zum Anklicken, Vergleichen und Nachprüfen.</p>
 </header>
 
 <main>

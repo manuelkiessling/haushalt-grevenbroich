@@ -2,7 +2,9 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { linear, areaSide, apportion } from '../src/lib/scale.ts';
+import { linear, linearFrom, areaSide, apportion } from '../src/lib/scale.ts';
+import { flow, flowYears } from '../src/pages/diagramme/data.ts';
+import { layoutFlow } from '../src/pages/diagramme/flowLayout.ts';
 
 const files = (dir: string): string[] =>
   readdirSync(dir).flatMap((f) => {
@@ -42,6 +44,38 @@ describe('scales', () => {
     expect(s(50) * 2).toBeCloseTo(s(100));
     const a = areaSide(400, 20);
     expect(a(100) ** 2 * 4).toBeCloseTo(a(400) ** 2);
+  });
+
+  it('keep differences proportional on the one axis that starts above zero', () => {
+    const s = linearFrom(100, 300, 50);
+    expect(s(100)).toBe(0);
+    expect(s(300)).toBe(50);
+    expect(s(250) - s(200)).toBeCloseTo(2 * (s(150) - s(125)));
+  });
+
+  it('draw every stream of Takt 3 as thick as its amount, and together exactly as long as the bar', () => {
+    const years = flowYears();
+    expect(years.length).toBeGreaterThan(0);
+    const max = Math.max(...years.map((y) => flow(y).aufwendungen.v));
+    for (const y of years) {
+      const f = flow(y);
+      const rows = [...(f.gap ? [{ value: f.gap.v, parts: [{ value: f.gap.v, cat: 'gap' as const }] }] : []), ...f.sources.map((x) => ({ value: x.value.v, parts: x.parts.map((p) => ({ value: p.value.v, cat: p.cat })) }))];
+      const segs = [...(f.gap ? [{ id: 'gap' as const, value: f.gap.v }] : []), ...f.cats.map((c) => ({ id: c.id, value: c.value.v }))];
+      const g = layoutFlow({ rows, bar: f.aufwendungen.v, segs, max, extent: 470, minRow: 50, height: 600, top: 6 });
+      const streams = g.rows.flatMap((r) => r.parts);
+      // all streams together, and all segments together, are the bar
+      expect(streams.reduce((t, p) => t + p.t, 0)).toBeCloseTo(g.BH, 6);
+      expect(g.segs.reduce((t, s) => t + s.h, 0)).toBeCloseTo(g.BH, 6);
+      // proportional: thickness ÷ amount is the same for every stream and for the bar
+      for (const p of streams) expect(p.t / p.value).toBeCloseTo(g.BH / f.aufwendungen.v, 12);
+      // each stream lands inside the segment of its category, and the streams follow each other without gaps
+      for (const p of streams) {
+        const s = g.segs.find((x) => x.id === p.cat)!;
+        expect(p.r0).toBeGreaterThanOrEqual(s.top - 1e-6);
+        expect(p.r0 + p.t).toBeLessThanOrEqual(s.top + s.h + 1e-6);
+      }
+      streams.forEach((p, i) => expect(p.r0).toBeCloseTo(i ? streams[i - 1].r0 + streams[i - 1].t : g.barTop, 6));
+    }
   });
 
   it('apportion whole units that add up exactly, each off by less than one unit', () => {

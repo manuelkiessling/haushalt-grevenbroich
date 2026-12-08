@@ -14,6 +14,7 @@
   import Term from './Term.svelte';
   import Fold from './Fold.svelte';
   import StatusKey from './StatusKey.svelte';
+  import FlagNote from '../../lib/FlagNote.svelte';
 
   const g = glance();
   const gap = -g.ergebnis.v;
@@ -60,7 +61,8 @@
       <div class="big" class:neg={deficit}>
         <span class="big-label">{deficit ? 'Fehlbetrag' : 'Überschuss'}</span>
         <span class="big-num">{fmt(Math.abs(g.ergebnis.v))}</span>
-        <span class="big-unit">{unit === 'head' ? 'pro Kopf' : 'im Jahr'}</span>
+        <span class="big-unit">{unit === 'head' ? 'pro Kopf' : 'im Jahr'}, vor globalem Minderaufwand</span>
+        {#if g.ergebnis.flags.length}<FlagNote flags={g.ergebnis.flags} compact />{/if}
       </div>
 
       <div class="bars">
