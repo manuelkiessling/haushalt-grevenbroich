@@ -1,7 +1,9 @@
 /*
   "Die Zahlen": bright paper, navy ink, three data hues that each do one job.
-  in  = Erträge (teal), out = Aufwendungen (violet), gap = Fehlbetrag (red); validated with the dataviz palette
-  validator (all pairs, light surface #ffffff): CVD ΔE ≥ 12, normal-vision ΔE ≥ 27, contrast ≥ 3:1.
+  in  = Erträge (green), out = Aufwendungen (orange), gap = Fehlbetrag (red); validated with the dataviz palette
+  validator (all pairs, light surface #ffffff): CVD ΔE ≥ 9.5, normal-vision ΔE ≥ 15.7, contrast ≥ 3:1. Orange and red
+  are the closest pair: the red is deep so they stay apart, and the Minus always carries a label or dashes besides.
+  The *-ink shades are the same hues dark enough for text (contrast ≥ 5:1).
 */
 :root {
   --paper: #ffffff;
@@ -12,11 +14,14 @@
   --rule: #d3dbe4;
   --grid: #e6ebf0;
   --in: #0a8a73;
-  --out: #5b3fd1;
-  --gap: #e5352c;
+  --out: #cc6d00;
+  --gap: #c8102e;
   --in-tint: #d9f0eb;
-  --out-tint: #e7e1fa;
-  --gap-tint: #fbe0de;
+  --out-tint: #fbe9d6;
+  --gap-tint: #f9dbe0;
+  --in-ink: #087a66;
+  --out-ink: #a85600;
+  --gap-ink: #c8102e;
   --focus: #10243e;
   --display: 'Bricolage Grotesque Variable', 'Instrument Sans Variable', system-ui, sans-serif;
   --sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;

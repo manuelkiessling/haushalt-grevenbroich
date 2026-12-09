@@ -1,11 +1,11 @@
 <!--
   Flat, self-drawn illustrations for the spotlights. Decorative only (aria-hidden): every fact they hint at is said in
-  text and figures next to them. Colours are the page's: ink, mist, the violet of Aufwendungen, the teal of Erträge.
+  text and figures next to them. Colours are the page's: ink, mist, the orange of Aufwendungen, the green of Erträge.
 -->
 <script lang="ts">
   let { kind }: { kind: 'kreis' | 'familie' | 'rechenzentrum' | 'schule' } = $props();
   const INK = '#10243e';
-  const OUT = '#5b3fd1';
+  const OUT = '#cc6d00';
   const IN = '#0a8a73';
   const MIST = '#eef3f7';
   const RULE = '#d3dbe4';

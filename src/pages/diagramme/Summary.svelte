@@ -2,6 +2,9 @@
   The first screen: the key figures of the draft, as any summary of a budget would list them (most of them are what
   the Haushaltssatzung fixes), and four questions the page answers further down – asked, not answered. Nothing here
   gives away what the page later asks the reader to estimate. A gently pulsing button leads to the charts.
+  Colour and motion: Einnahmen green, Ausgaben orange, the Minus red, as in the charts below. Their bars share one
+  scale (each as long as its amount; the red piece is the stretch by which the Ausgaben pass the Einnahmen), and grow
+  once while the figures count up. Each question has a small pictogram; one at a time moves a little.
   The screen fits the viewport exactly, from a small phone to a desktop, where it stops growing and keeps a margin:
   everything is set in em of one size, and that size is searched (bisection) so the content fits the box; again on
   resize and once the web fonts are in.
@@ -12,8 +15,13 @@
   import StatusTag from '../../lib/StatusTag.svelte';
   import { mio, percent, integer, signed } from '../../lib/format.ts';
   import { YEAR, glance, quote, rates, allMeasures, out, limits } from './data.ts';
+  import { countUp } from './countUp.ts';
 
   const g = glance();
+  /* one scale for the three bars, in percent of the larger of the two totals */
+  const full = Math.max(g.ertraege.v, g.aufwendungen.v);
+  const pc = (c: number) => (100 * c) / full;
+  const deficit = g.ergebnis.v < 0;
 
   const r = rates();
   const rNow = r.find((v) => v.year === YEAR);
@@ -32,12 +40,24 @@
   const topIsSchool = !!top && /schule/i.test(top.name);
   const land = quote('rechenzentrum-grundstuecke-2028');
   const landYear = Number(Object.keys(land.values)[0]);
+  type Icon = 'kopf' | 'anteil' | 'schule' | 'verkauf';
   const questions = [
-    { text: 'wie viel die Stadt pro Kopf ausgibt?', to: 'takt-1', focus: 'q1' },
-    ...(kreis ? [{ text: `an wen ${percent(kreis.cents / g.aufwendungen.v, 0)} der Ausgaben gehen?`, to: 'spot-kreis' }] : []),
-    ...(topIsSchool ? [{ text: `in welche Schule ${YEAR} ${mio(out(top))} fließen sollen?`, to: 'takt-6' }] : []),
-    ...(land.values[String(landYear)].cents >= 2e8 ? [{ text: `mit welchem Verkauf die Stadt ${landYear} mehrere Millionen einnehmen will?`, to: 'spot-rz' }] : []),
-  ] as Array<{ text: string; to: string; focus?: string }>;
+    { icon: 'kopf', text: 'wie viel die Stadt pro Kopf ausgibt?', to: 'takt-1', focus: 'q1' },
+    ...(kreis ? [{ icon: 'anteil', text: `an wen ${percent(kreis.cents / g.aufwendungen.v, 0)} der Ausgaben gehen?`, to: 'spot-kreis' }] : []),
+    ...(topIsSchool ? [{ icon: 'schule', text: `in welche Schule ${YEAR} ${mio(out(top))} fließen sollen?`, to: 'takt-6' }] : []),
+    ...(land.values[String(landYear)].cents >= 2e8 ? [{ icon: 'verkauf', text: `mit welchem Verkauf die Stadt ${landYear} mehrere Millionen einnehmen will?`, to: 'spot-rz' }] : []),
+  ] as Array<{ icon: Icon; text: string; to: string; focus?: string }>;
+  /* the wedge of the share pictogram is as large as the share it asks about */
+  const share = kreis ? kreis.cents / g.aufwendungen.v : 0;
+  const wedge = (() => {
+    const a = 2 * Math.PI * share;
+    const [cx, cy, rad] = [16, 16, 11];
+    const x = cx + rad * Math.sin(a);
+    const y = cy - rad * Math.cos(a);
+    return `M${cx} ${cy}V${cy - rad}A${rad} ${rad} 0 ${share > 0.5 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)}Z`;
+  })();
+  const mid = Math.PI * share;
+  const push = `translate(${(2.5 * Math.sin(mid)).toFixed(2)}px, ${(-2.5 * Math.cos(mid)).toFixed(2)}px)`;
 
   let box = $state<HTMLElement>();
   let inner = $state<HTMLElement>();
@@ -90,6 +110,37 @@
   }
 </script>
 
+{#snippet pic(icon: Icon)}
+  {#if icon === 'kopf'}
+    <!-- a person and a coin: what is spent per head -->
+    <circle cx="11" cy="10" r="4.5" fill="none" class="line" />
+    <path d="M3 28c0-6 3.6-9.5 8-9.5s8 3.5 8 9.5" fill="none" class="line" />
+    <g class="mv coin">
+      <circle cx="24" cy="15" r="5.5" fill="var(--out-tint)" stroke="var(--out)" stroke-width="1.8" />
+      <path d="M26.2 12.6a3.2 3.2 0 1 0 0 4.8M20.6 14.2h3.8M20.6 15.9h3.8" fill="none" stroke="var(--out-ink)" stroke-width="1.3" stroke-linecap="round" />
+    </g>
+  {:else if icon === 'anteil'}
+    <!-- a pie with the share asked about, which steps out of it -->
+    <circle cx="16" cy="16" r="11" fill="var(--mist)" class="line" />
+    <path d={wedge} class="mv slice" style:--push={push} fill="var(--out)" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" />
+  {:else if icon === 'schule'}
+    <!-- a school with a flag on the roof -->
+    <path d="M4 29V15l12-8 12 8v14Z" fill="#fff" class="line" />
+    <path d="M13 29v-7h6v7M8 17h3v3H8zM21 17h3v3h-3z" fill="var(--mist)" class="line" />
+    <path d="M16 7V1.5" fill="none" class="line" />
+    <path d="M16 1.8h6.5l-1.8 2.1 1.8 2.1H16Z" class="mv flag" fill="var(--in)" />
+  {:else}
+    <!-- a plot of land with a sign that swings: something to be sold -->
+    <path d="M2 29h28" fill="none" class="line" />
+    <path d="M8 29V5M6 5h20" fill="none" class="line" />
+    <g class="mv sign">
+      <path d="M12 5v3M24 5v3" fill="none" class="line" />
+      <rect x="10.5" y="8" width="15" height="10" rx="1.5" fill="var(--in-tint)" stroke="var(--in)" stroke-width="1.8" />
+      <path d="M14 13h8" stroke="var(--in)" stroke-width="1.8" stroke-linecap="round" />
+    </g>
+  {/if}
+{/snippet}
+
 <section class="sum" bind:this={box} aria-labelledby="sum-h">
   <div class="inner" bind:this={inner}>
     <header class="head">
@@ -101,14 +152,28 @@
       <div class="keys">
         <h2>Eckdaten {YEAR} <StatusTag status={g.ergebnis.src.s} /></h2>
         <dl>
-          <div><dt>Einnahmen</dt><dd><Amount value={g.ertraege} /> <SourceLink src={g.ertraege.src} form="page" /></dd></div>
-          <div><dt>Ausgaben</dt><dd><Amount value={g.aufwendungen} /> <SourceLink src={g.aufwendungen.src} form="page" /></dd></div>
-          <div>
+          <div class="kf in">
+            <dt>Einnahmen</dt>
+            <dd><span class="kv" use:countUp={{ format: mio }}><Amount value={g.ertraege} /></span> <SourceLink src={g.ertraege.src} form="page" /></dd>
+            <dd class="bar" aria-hidden="true"><i style:width="{pc(g.ertraege.v)}%"></i></dd>
+          </div>
+          <div class="kf out">
+            <dt>Ausgaben</dt>
+            <dd><span class="kv" use:countUp={{ format: mio, delay: 120 }}><Amount value={g.aufwendungen} /></span> <SourceLink src={g.aufwendungen.src} form="page" /></dd>
+            <dd class="bar" aria-hidden="true"><i style:width="{pc(g.aufwendungen.v)}%"></i></dd>
+          </div>
+          <div class="kf" class:gap={deficit} class:in={!deficit}>
             <dt>Ergebnis</dt>
-            <dd><Amount value={g.ergebnis} format={(c) => signed(c)} /> <SourceLink src={g.ergebnis.src} form="page" /></dd>
+            <dd><span class="kv" use:countUp={{ format: signed, delay: 240 }}><Amount value={g.ergebnis} format={(c) => signed(c)} /></span> <SourceLink src={g.ergebnis.src} form="page" /></dd>
+            <dd class="bar" aria-hidden="true">
+              <i class="diff" style:margin-left="{pc(Math.min(g.ertraege.v, g.aufwendungen.v))}%" style:width="{pc(Math.abs(g.ergebnis.v))}%"></i>
+            </dd>
             <dd class="more">nach dem pauschalen Abzug <Amount value={g.nachGMA} format={(c) => signed(c)} /></dd>
           </div>
-          <div><dt>Investitionen</dt><dd>{mio(invest)}{#if listRef}{' '}<SourceLink src={listRef} form="page" />{/if}</dd></div>
+          <div>
+            <dt>Investitionen</dt>
+            <dd><span class="kv" use:countUp={{ format: mio, delay: 360 }}><span class="amount" data-cents={invest}>{mio(invest)}</span></span>{#if listRef}{' '}<SourceLink src={listRef} form="page" />{/if}</dd>
+          </div>
           {#if creditVal}<div><dt>neue Kredite für Investitionen, höchstens</dt><dd>{creditVal.printed} <SourceLink src={credit.ref} form="page" /></dd></div>{/if}
           {#if limit}<div><dt>Kassenkredite, höchstens</dt><dd>{limit.printed} <SourceLink src={limit.ref} form="page" /></dd></div>{/if}
           {#if rNow}
@@ -125,10 +190,12 @@
       <div class="ask">
         <h2>Wissen Sie, …</h2>
         <ul>
-          {#each questions as q (q.to)}
+          {#each questions as q, i (q.to)}
             <li>
               <button type="button" onclick={() => go(q.to, q.focus)}
-                ><span class="vh">Wissen Sie, </span>… {q.text}<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button
+                ><svg class="pic {q.icon}" viewBox="0 0 32 32" aria-hidden="true" style:--i={i}>{@render pic(q.icon)}</svg><span class="q"
+                  ><span class="vh">Wissen Sie, </span>… {q.text}</span
+                ><svg class="chev" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button
               >
             </li>
           {/each}
@@ -231,6 +298,68 @@
     font-weight: 400;
     font-size: 0.75em;
   }
+  /* the three totals: coloured figure, a bar on the shared scale */
+  .kf.in {
+    --c: var(--in);
+    --c-ink: var(--in-ink);
+  }
+  .kf.out {
+    --c: var(--out);
+    --c-ink: var(--out-ink);
+  }
+  .kf.gap {
+    --c: var(--gap);
+    --c-ink: var(--gap-ink);
+  }
+  .kf dt {
+    color: var(--ink);
+  }
+  .kf .kv {
+    color: var(--c-ink);
+    font-size: 1.15em;
+    --num-c: var(--c-ink);
+  }
+  dd.bar {
+    grid-column: 1 / -1;
+    height: 0.42em;
+    margin: 0.25em 0 0.1em;
+    background: var(--mist);
+    border-radius: 0.21em;
+    overflow: hidden;
+    display: flex;
+  }
+  dd.bar i {
+    display: block;
+    height: 100%;
+    flex: none;
+    background: var(--c);
+    border-radius: 0.21em;
+    transform-origin: left center;
+    animation: grow 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+  .kf.out dd.bar i {
+    animation-delay: 120ms;
+  }
+  dd.bar i.diff {
+    animation: grow 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) 1.5s both;
+  }
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  /* the running number of countUp: drawn over the real one, which stays transparent meanwhile */
+  :global(.counting) {
+    position: relative;
+    color: transparent;
+  }
+  :global(.count-run) {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: var(--num-c, var(--ink));
+    white-space: nowrap;
+  }
   .note {
     margin: 0.4em 0 0;
     font-size: 0.75em;
@@ -250,11 +379,10 @@
     font-size: 0.95em;
     color: var(--ink);
     width: 100%;
-    min-height: 2.4em;
+    min-height: 2.6em;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.6em;
+    gap: 0.7em;
     padding: 0.3em 0.2em;
     background: none;
     border: 0;
@@ -268,11 +396,115 @@
     outline: 3px solid var(--ink);
     outline-offset: -3px;
   }
-  .ask svg {
+  .q {
+    flex: 1;
+  }
+  .chev {
     flex: none;
     width: 1em;
     height: 1em;
     color: var(--ink-soft);
+    transition: transform 0.2s;
+  }
+  .ask button:hover .chev,
+  .ask button:focus-visible .chev {
+    transform: translateX(0.2em);
+  }
+  /* pictograms: drawn in ink with one colour of the page; they take turns, one small move every two seconds */
+  .pic {
+    flex: none;
+    width: 1.9em;
+    height: 1.9em;
+    overflow: visible;
+  }
+  .pic :global(.line) {
+    stroke: var(--ink-soft);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pic :global(.mv) {
+    transform-box: fill-box;
+    animation-duration: 8s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-delay: calc(2.4s + var(--i) * 2s);
+  }
+  .pic :global(.coin) {
+    transform-origin: center;
+    animation-name: hop;
+  }
+  .pic :global(.slice) {
+    animation-name: out;
+  }
+  .pic :global(.flag) {
+    transform-origin: left center;
+    animation-name: wave;
+  }
+  .pic :global(.sign) {
+    transform-origin: center top;
+    animation-name: swing;
+  }
+  .ask button:hover :global(.mv),
+  .ask button:focus-visible :global(.mv) {
+    animation-delay: 0s;
+    animation-duration: 1.6s;
+  }
+  @keyframes hop {
+    0%,
+    8%,
+    13%,
+    100% {
+      transform: none;
+    }
+    4% {
+      transform: translateY(-4px);
+    }
+    10.5% {
+      transform: translateY(-1.5px);
+    }
+  }
+  @keyframes out {
+    0%,
+    14%,
+    100% {
+      transform: none;
+    }
+    5%,
+    9% {
+      transform: var(--push);
+    }
+  }
+  @keyframes wave {
+    0%,
+    14%,
+    100% {
+      transform: none;
+    }
+    3%,
+    9% {
+      transform: skewY(-12deg) scaleX(0.85);
+    }
+    6%,
+    12% {
+      transform: skewY(8deg);
+    }
+  }
+  @keyframes swing {
+    0%,
+    16%,
+    100% {
+      transform: none;
+    }
+    4% {
+      transform: rotate(9deg);
+    }
+    8% {
+      transform: rotate(-6deg);
+    }
+    12% {
+      transform: rotate(3deg);
+    }
   }
   .go {
     display: flex;
@@ -319,8 +551,10 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .cta {
-      animation: none;
+    .cta,
+    dd.bar i,
+    .pic :global(.mv) {
+      animation: none !important;
     }
   }
   .hint {

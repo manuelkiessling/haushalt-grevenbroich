@@ -36,7 +36,7 @@ export const YEAR = site.budgetYear;
 export { SERIES_BREAK, FINANCE_AREA };
 
 /** the colours of the three data jobs; the same hex as the CSS custom properties in diagramme.css */
-export const COLOR = { in: '#0a8a73', out: '#5b3fd1', gap: '#e5352c', ink: '#10243e', soft: '#4b5b70' } as const;
+export const COLOR = { in: '#0a8a73', out: '#cc6d00', gap: '#c8102e', ink: '#10243e', soft: '#4b5b70' } as const;
 export type Hue = keyof typeof COLOR;
 
 export const uniqFlags = (...lists: Flag[][]): Flag[] => [...new Map(lists.flat().map((f) => [f.id, f])).values()];
