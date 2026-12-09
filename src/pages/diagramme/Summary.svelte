@@ -1,26 +1,19 @@
 <!--
-  The first screen: the year in one statement and four facts, sized to fit the viewport exactly – from a small phone
-  to a desktop, where it stops growing and keeps a margin. It gives away none of the answers the page later asks for
-  (spending per head, the results from 2025 on, the land sale). A gently pulsing button leads to the six charts.
-  Fitting: the whole screen is set in em of one size, and that size is searched (bisection) so the content fits the
-  box; again on resize and once the web fonts are in.
+  The first screen: the key figures of the draft, as any summary of a budget would list them (most of them are what
+  the Haushaltssatzung fixes), and four questions the page answers further down – asked, not answered. Nothing here
+  gives away what the page later asks the reader to estimate. A gently pulsing button leads to the charts.
+  The screen fits the viewport exactly, from a small phone to a desktop, where it stops growing and keeps a margin:
+  everything is set in em of one size, and that size is searched (bisection) so the content fits the box; again on
+  resize and once the web fonts are in.
 -->
 <script lang="ts">
   import Amount from '../../lib/Amount.svelte';
   import SourceLink from '../../lib/SourceLink.svelte';
   import StatusTag from '../../lib/StatusTag.svelte';
-  import FlagNote from '../../lib/FlagNote.svelte';
-  import { mio, percent, integer } from '../../lib/format.ts';
-  import { linear } from '../../lib/scale.ts';
-  import { YEAR, glance, quote, rates, allMeasures, out, debtPoints, limits, flagObjects } from './data.ts';
+  import { mio, percent, integer, signed } from '../../lib/format.ts';
+  import { YEAR, glance, quote, rates, allMeasures, out, limits } from './data.ts';
 
   const g = glance();
-  const deficit = g.ergebnis.v < 0;
-  const x = linear(Math.max(g.ertraege.v, g.aufwendungen.v), 100);
-
-  const kreis = quote('kreisumlage');
-  const kreisNow = kreis.values[String(YEAR)];
-  const kreisFlags = flagObjects(['kreisumlage-erhoehung-angekuendigt']);
 
   const r = rates();
   const rNow = r.find((v) => v.year === YEAR);
@@ -28,16 +21,28 @@
 
   const ms = allMeasures();
   const invest = ms.reduce((t, m) => t + out(m), 0);
-  const top = [...ms].sort((a, b) => out(b) - out(a))[0];
   const listRef = [...ms].sort((a, b) => a.ref.page - b.ref.page)[0]?.ref;
-
-  const debt = debtPoints().filter((d) => !d.estimate).at(-1)!;
+  const credit = quote('kreditermaechtigung-2027');
+  const creditVal = Object.values(credit.values)[0];
   const limit = limits().find((l) => l.from <= YEAR && YEAR <= l.to) ?? null;
+
+  /* the questions: each names what it asks about, never the answer */
+  const kreis = quote('kreisumlage').values[String(YEAR)];
+  const top = [...ms].sort((a, b) => out(b) - out(a))[0];
+  const topIsSchool = !!top && /schule/i.test(top.name);
+  const land = quote('rechenzentrum-grundstuecke-2028');
+  const landYear = Number(Object.keys(land.values)[0]);
+  const questions = [
+    { text: 'wie viel die Stadt pro Kopf ausgibt?', to: 'takt-1', focus: 'q1' },
+    ...(kreis ? [{ text: `an wen ${percent(kreis.cents / g.aufwendungen.v, 0)} aller Ausgaben gehen?`, to: 'spot-kreis' }] : []),
+    ...(topIsSchool ? [{ text: `in welche Schule ${YEAR} ${mio(out(top))} fließen sollen?`, to: 'takt-6' }] : []),
+    ...(land.values[String(landYear)].cents >= 2e8 ? [{ text: `mit welchem Verkauf die Stadt ${landYear} mehrere Millionen einnehmen will?`, to: 'spot-rz' }] : []),
+  ] as Array<{ text: string; to: string; focus?: string }>;
 
   let box = $state<HTMLElement>();
   let inner = $state<HTMLElement>();
   /** the largest size at which everything fits; on wide screens it stops at MAX so nothing gets oversized */
-  const MIN = 0.5;
+  const MIN = 0.45;
   const MAX = 1.4;
   function refit() {
     if (!box || !inner) return;
@@ -46,7 +51,7 @@
     // width: only what cannot wrap (big numbers, the button); closed flag panels are laid out but never shown
     const wide = () => {
       const right = inner!.getBoundingClientRect().right + 0.5;
-      return [...inner!.querySelectorAll('.big, .n, .cta, .state')].some((e) => e.getBoundingClientRect().right > right);
+      return [...inner!.querySelectorAll('dd, .cta, h2')].some((e) => e.getBoundingClientRect().right > right);
     };
     const fits = () => inner!.scrollHeight <= availH + 0.5 && !wide();
     let lo = MIN;
@@ -75,12 +80,13 @@
     };
   });
 
-  function go() {
-    const target = document.getElementById('takt-1');
+  function go(to: string, focus?: string) {
+    const el = document.getElementById(to);
+    const target = el?.closest('aside') ?? el;
     if (!target) return;
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    document.getElementById('q1')?.focus({ preventScroll: true });
+    (focus ? document.getElementById(focus) : null)?.focus({ preventScroll: true });
   }
 </script>
 
@@ -92,58 +98,46 @@
     </header>
 
     <div class="body">
-      <div class="hero">
-        <p class="state">{deficit ? `${YEAR} reichen die Einnahmen nicht für die Ausgaben` : `${YEAR} reichen die Einnahmen für die Ausgaben`}</p>
-        <p class="big" class:neg={deficit}>
-          <span class="big-l">{deficit ? 'Minus' : 'Plus'}</span>
-          <span class="big-n"><Amount value={g.ergebnis} format={(c) => mio(Math.abs(c))} /></span>
-        </p>
-        <div class="bars" aria-hidden="true">
-          <span class="bl">Ausgaben <b>{mio(g.aufwendungen.v)}</b></span>
-          <span class="bar"><span class="mk out" style:width="{x(g.aufwendungen.v)}%"></span></span>
-          <span class="bl">Einnahmen <b>{mio(g.ertraege.v)}</b></span>
-          <span class="bar">
-            <span class="mk in" style:width="{x(g.ertraege.v)}%"></span>
-            {#if deficit}<span class="hole" style:width="{x(-g.ergebnis.v)}%"></span>{/if}
-          </span>
-        </div>
-        <p class="vh">Ausgaben {mio(g.aufwendungen.v)}, Einnahmen {mio(g.ertraege.v)}.</p>
-        <p class="src"><StatusTag status={g.ergebnis.src.s} /> vor dem pauschalen Abzug · <SourceLink src={g.ergebnis.src} form="short" /></p>
+      <div class="keys">
+        <h2>Eckdaten {YEAR} <StatusTag status={g.ergebnis.src.s} /></h2>
+        <dl>
+          <div><dt>Einnahmen</dt><dd><Amount value={g.ertraege} /> <SourceLink src={g.ertraege.src} form="page" /></dd></div>
+          <div><dt>Ausgaben</dt><dd><Amount value={g.aufwendungen} /> <SourceLink src={g.aufwendungen.src} form="page" /></dd></div>
+          <div>
+            <dt>Ergebnis</dt>
+            <dd><Amount value={g.ergebnis} format={(c) => signed(c)} /> <SourceLink src={g.ergebnis.src} form="page" /></dd>
+            <dd class="more">nach dem pauschalen Abzug <Amount value={g.nachGMA} format={(c) => signed(c)} /></dd>
+          </div>
+          <div><dt>Investitionen</dt><dd>{mio(invest)}{#if listRef}{' '}<SourceLink src={listRef} form="page" />{/if}</dd></div>
+          {#if creditVal}<div><dt>neue Kredite für Investitionen, höchstens</dt><dd>{creditVal.printed} <SourceLink src={credit.ref} form="page" /></dd></div>{/if}
+          {#if limit}<div><dt>Kassenkredite, höchstens</dt><dd>{limit.printed} <SourceLink src={limit.ref} form="page" /></dd></div>{/if}
+          {#if rNow}
+            <div>
+              <dt>Hebesätze: Grundsteuer A, B, Gewerbesteuer</dt>
+              <dd>{integer(rNow.grundsteuerA)} / {integer(rNow.grundsteuerB)} / {integer(rNow.gewerbesteuer)} % <SourceLink src={rNow.src} form="page" /></dd>
+              {#if rBefore}<dd class="more">{YEAR - 1}: {integer(rBefore.grundsteuerA)} / {integer(rBefore.grundsteuerB)} / {integer(rBefore.gewerbesteuer)} % <SourceLink src={rBefore.src} form="page" /></dd>{/if}
+            </div>
+          {/if}
+        </dl>
+        <p class="note">Ein Vorschlag der Verwaltung; der Rat berät und beschließt ihn noch.</p>
       </div>
 
-      <ul class="facts">
-        {#if kreisNow}
-          <li>
-            <span class="n">{percent(kreisNow.cents / g.aufwendungen.v, 0)}</span>
-            <span class="t">der Ausgaben gehen an den Rhein-Kreis Neuss, als Kreisumlage {kreisNow.printed} <SourceLink src={kreis.ref} form="page" /> <FlagNote flags={kreisFlags} compact /></span>
-          </li>
-        {/if}
-        {#if rNow && rBefore}
-          <li>
-            <span class="n">{integer(rNow.grundsteuerB)} %</span>
-            <span class="t"
-              >Hebesatz der Grundsteuer B im Entwurf <SourceLink src={rNow.src} form="page" />{#if rNow.grundsteuerB !== rBefore.grundsteuerB}, {YEAR - 1}:
-                {integer(rBefore.grundsteuerB)} % <SourceLink src={rBefore.src} form="page" />{/if}. Gewerbesteuer: {integer(rNow.gewerbesteuer)} %{#if rNow.gewerbesteuer !== rBefore.gewerbesteuer}{` statt ${integer(rBefore.gewerbesteuer)} %`}{/if}</span
-            >
-          </li>
-        {/if}
-        <li>
-          <span class="n">{mio(invest, 0)}</span>
-          <span class="t">will die Stadt {YEAR} investieren, am meisten für „{top.name}“{#if listRef}{' '}<SourceLink src={listRef} form="page" />{/if}</span>
-        </li>
-        <li>
-          <span class="n">{mio(debt.liquiditaetskredite, 0)}</span>
-          <span class="t"
-            >Kassenkredite für laufende Zahlungen, {debt.label} <SourceLink src={debt.src} form="page" />{#if limit}. Der Entwurf
-              erlaubt {YEAR} bis zu {limit.printed} <SourceLink src={limit.ref} form="page" />{/if}
-            {#if debt.flags.length}<FlagNote flags={flagObjects(debt.flags)} compact />{/if}</span
-          >
-        </li>
-      </ul>
+      <div class="ask">
+        <h2>Wissen Sie, …</h2>
+        <ul>
+          {#each questions as q (q.to)}
+            <li>
+              <button type="button" onclick={() => go(q.to, q.focus)}
+                ><span class="vh">Wissen Sie, </span>… {q.text}<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button
+              >
+            </li>
+          {/each}
+        </ul>
+      </div>
     </div>
 
     <div class="go">
-      <button type="button" class="cta" onclick={go}>
+      <button type="button" class="cta" onclick={() => go('takt-1', 'q1')}>
         Selbst schätzen und nachsehen
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </button>
@@ -190,106 +184,94 @@
     display: grid;
     gap: 1.4em;
   }
-  .state {
+  h2 {
     font-family: var(--display);
     font-weight: 700;
-    font-size: 1.6em;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-    margin: 0;
-    text-wrap: balance;
-  }
-  .big {
-    margin: 0.3em 0 0.4em;
+    font-size: 1.05em;
+    margin: 0 0 0.4em;
     display: flex;
-    align-items: baseline;
-    gap: 0.35em;
+    align-items: center;
+    gap: 0.5em;
     flex-wrap: wrap;
   }
-  .big-l {
-    font-weight: 600;
-    font-size: 1.1em;
+  h2 :global(.status) {
+    font-family: var(--sans);
+    font-weight: 400;
   }
-  .big-n {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: 3.2em;
-    line-height: 1;
-    letter-spacing: -0.02em;
+  dl {
+    margin: 0;
+    border-top: 2px solid var(--ink);
   }
-  .big.neg .big-l,
-  .big.neg .big-n {
-    color: var(--gap);
-  }
-  .big-n :global(.flag) {
-    font-size: 0.25em;
-    vertical-align: middle;
-  }
-  .bars {
+  dl > div {
     display: grid;
-    gap: 0.2em;
+    grid-template-columns: 1fr auto;
+    column-gap: 1em;
+    align-items: baseline;
+    padding: 0.32em 0;
+    border-bottom: 1px solid var(--rule);
   }
-  .bl {
+  dt {
     font-size: 0.85em;
     color: var(--ink-soft);
   }
-  .bl b {
-    color: var(--ink);
-    margin-left: 0.3em;
+  dd {
+    margin: 0;
+    text-align: right;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
-  .bar {
-    position: relative;
-    display: flex;
-    height: 0.9em;
-    margin-bottom: 0.35em;
-  }
-  .mk {
-    display: block;
-    height: 100%;
-    border-radius: 0 4px 4px 0;
-  }
-  .mk.out {
-    background: var(--out-tint);
-    box-shadow: inset 0 0 0 1.5px var(--out);
-  }
-  .mk.in {
-    background: var(--in-tint);
-    box-shadow: inset 0 0 0 1.5px var(--in);
-  }
-  .hole {
-    display: block;
-    height: 100%;
-    background: var(--gap);
-  }
-  .src {
-    margin: 0.2em 0 0;
+  dd.more {
+    grid-column: 1 / -1;
+    font-weight: 400;
     font-size: 0.75em;
     color: var(--ink-soft);
   }
-  .facts {
+  dd :global(a) {
+    font-weight: 400;
+    font-size: 0.75em;
+  }
+  .note {
+    margin: 0.4em 0 0;
+    font-size: 0.75em;
+    color: var(--ink-soft);
+  }
+  .ask ul {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1em 1.2em;
-  }
-  .facts li {
     border-top: 2px solid var(--ink);
-    padding-top: 0.45em;
+  }
+  .ask li {
+    border-bottom: 1px solid var(--rule);
+  }
+  .ask button {
+    font: inherit;
+    font-size: 0.95em;
+    color: var(--ink);
+    width: 100%;
+    min-height: 2.4em;
     display: flex;
-    flex-direction: column;
-    gap: 0.15em;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6em;
+    padding: 0.3em 0.2em;
+    background: none;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
   }
-  .facts .n {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: 1.55em;
-    line-height: 1.05;
-    letter-spacing: -0.01em;
+  .ask button:hover {
+    background: var(--mist);
   }
-  .facts .t {
-    font-size: 0.8em;
+  .ask button:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: -3px;
+  }
+  .ask svg {
+    flex: none;
+    width: 1em;
+    height: 1em;
     color: var(--ink-soft);
   }
   .go {
@@ -356,20 +338,22 @@
     white-space: nowrap;
   }
 
-  /* phones held sideways: less room, so the two side lines go */
+  /* phones held sideways: less room, so the side lines and the second lines of the figures go */
   @media (max-height: 430px) {
     .sub,
-    .hint {
+    .hint,
+    .note,
+    dd.more {
       display: none;
     }
   }
 
-  /* wide screens and phones held sideways: the statement left, the facts right */
-  @media (min-width: 700px) and (min-aspect-ratio: 5/4) {
+  /* wide screens and phones held sideways: the key figures left, the questions right */
+  @media (min-width: 600px) and (min-aspect-ratio: 5/4) {
     .body {
-      grid-template-columns: 1.1fr 1fr;
-      gap: 2.5em;
-      align-items: center;
+      grid-template-columns: 1fr 1fr;
+      gap: 3em;
+      align-items: start;
     }
   }
 </style>
