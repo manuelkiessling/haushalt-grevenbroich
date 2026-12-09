@@ -100,9 +100,31 @@ button {
     width: 30rem;
   }
 }
-.flag summary {
-  min-height: 1.75em;
-  background: #fff;
+/* calm markers: only the sign (? or ≠) at half strength, no box; the word stays for screen readers and as a tooltip,
+   and the marker comes up to full strength when pointed at, focused or open */
+details.flag > summary {
+  border: 0;
+  background: none;
+  padding: 0 0.15em;
+  min-height: 0;
+  opacity: 0.5;
+  transition: opacity 0.15s;
+}
+details.flag > summary .mark {
+  font-size: 1.15em;
+}
+details.flag > summary .label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+details.flag > summary:hover,
+details.flag > summary:focus-visible,
+details.flag[open] > summary {
+  opacity: 1;
 }
 /* small markers keep their size but get a 44 px hit area */
 .flag summary,

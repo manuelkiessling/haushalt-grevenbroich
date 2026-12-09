@@ -12,7 +12,7 @@
 
 {#each flags as f (f.id)}
   <details class="flag" class:compact data-flag={f.id} data-flag-type={f.type}>
-    <summary><span class="mark" aria-hidden="true">{f.type === 'abweichung' ? '≠' : '?'}</span><span class="label">{compact ? (f.type === 'abweichung' ? 'Abweichung' : 'unklar') : label(f)}</span></summary>
+    <summary title={label(f)}><span class="mark" aria-hidden="true">{f.type === 'abweichung' ? '≠' : '?'}</span><span class="label">{compact ? (f.type === 'abweichung' ? 'Abweichung' : 'unklar') : label(f)}</span></summary>
     <div class="body">
       <p class="title">{f.title}</p>
       <p>{f.explanation}</p>
