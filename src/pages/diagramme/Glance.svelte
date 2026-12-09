@@ -33,7 +33,7 @@
 
 <section class="beat glance" id="takt-1" aria-labelledby="t1">
   <div class="ask">
-    <p class="question" id="q1">Was schätzen Sie: Wie viel gibt die Stadt {g.year} für jede Einwohnerin und jeden Einwohner aus?</p>
+    <p class="question" id="q1" tabindex="-1">Was schätzen Sie: Wie viel gibt die Stadt {g.year} für jede Einwohnerin und jeden Einwohner aus?</p>
     <GuessBar
       id="g1"
       label="Ausgaben pro Kopf in Euro"
