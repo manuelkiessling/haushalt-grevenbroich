@@ -20,6 +20,7 @@
 </script>
 
 <script lang="ts">
+  import { reveal } from './reveal.ts';
   import SourceLink from '../../lib/SourceLink.svelte';
   import FlagNote from '../../lib/FlagNote.svelte';
   import { mio } from '../../lib/format.ts';
@@ -29,13 +30,13 @@
   const x = $derived(linear(top, 100));
 </script>
 
-<ul class="hb" aria-label={label}>
-  {#each items as it (it.label)}
+<ul class="hb" aria-label={label} use:reveal>
+  {#each items as it, i (it.label)}
     <li>
       <span class="l">{it.label}</span>
       <span class="v">{it.printed ?? mio(it.v)}</span>
       <span class="track" aria-hidden="true"
-        >{#if it.ghost}<span class="ghost {it.hue}" style:width="{x(it.ghost.v)}%"></span>{/if}<span class="mk {it.hue}" data-status={it.status} style:width="{x(it.v)}%"></span></span
+        >{#if it.ghost}<span class="ghost {it.hue} rv-x" style:--rv-d="{i * 120}ms" style:width="{x(it.ghost.v)}%"></span>{/if}<span class="mk {it.hue} rv-x" style:--rv-d="{i * 120 + 150}ms" data-status={it.status} style:width="{x(it.v)}%"></span></span
       >
       {#if it.ghost}
         <span class="g">

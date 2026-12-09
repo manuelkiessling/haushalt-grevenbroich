@@ -1,11 +1,18 @@
 # Builds the site with every check (data verification, site data, tests, read-only scan of the output)
 # and publishes it on GitHub Pages and on the webspace (SFTP). A failing check stops both deployments.
+# Preview: started by hand with webspace unticked, it publishes on GitHub Pages only and leaves the webspace as it is
+# (the commit itself goes in with [skip ci], so the push does not publish it everywhere first).
 name: Publish
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      webspace:
+        description: Auch auf den Webspace (manuel.kiessling.net) hochladen
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -54,6 +61,7 @@ jobs:
   # file that is not there yet. Nothing on the server is deleted; old assets/ files stay until removed by hand.
   webspace:
     needs: build
+    if: github.event_name == 'push' || inputs.webspace
     runs-on: ubuntu-latest
     env:
       SITE_URL: https://manuel.kiessling.net/haushalt-grevenbroich-2027/

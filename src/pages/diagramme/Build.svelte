@@ -4,6 +4,7 @@
   the measure: later years, grants, flags, the page in the budget and further reading.
 -->
 <script lang="ts">
+  import { reveal } from './reveal.ts';
   import { hierarchy, treemap, treemapSquarify } from 'd3-hierarchy';
   import SourceLink from '../../lib/SourceLink.svelte';
   import FlagNote from '../../lib/FlagNote.svelte';
@@ -86,15 +87,15 @@
       <p class="lede">
         Der größte Posten ist „{top.name}“. <Term term="Investitionen">Geld für Dinge, die lange halten, etwa Gebäude, Straßen und Fahrzeuge. In den Ausgaben weiter oben erscheint davon nur der jährliche Wertverlust.</Term> zählen nicht zu den Ausgaben weiter oben, sie stehen in einem eigenen Plan, dem Finanzplan.
       </p>
-      <div class="credit" aria-label="Investitionen und Kredite">
+      <div class="credit" aria-label="Investitionen und Kredite" use:reveal>
         <div class="cr-row">
           <span class="cr-l">Investitionen</span>
-          <span class="cr-bar"><span class="mk" data-status="entwurf" style:--c="var(--ink)" style:width="{bar(total)}%"></span></span>
+          <span class="cr-bar"><span class="mk rv-x" data-status="entwurf" style:--c="var(--ink)" style:width="{bar(total)}%"></span></span>
           <span class="cr-v">{mio(total)}</span>
         </div>
         <div class="cr-row">
           <span class="cr-l">Kreditrahmen</span>
-          <span class="cr-bar"><span class="mk" data-status="entwurf" style:--c="var(--gap)" style:width="{bar(creditVal.cents)}%"></span></span>
+          <span class="cr-bar"><span class="mk rv-x" style:--rv-d="300ms" data-status="entwurf" style:--c="var(--gap)" style:width="{bar(creditVal.cents)}%"></span></span>
           <span class="cr-v">{mio(creditVal.cents)}</span>
         </div>
         <p class="cr-src">Bis zu diesem Betrag darf die Stadt neue Kredite für Investitionen aufnehmen (Kreditermächtigung, § 2 der Haushaltssatzung). Betrag laut Vorbericht: <SourceLink src={credit.ref} form="short" /></p>
@@ -102,10 +103,10 @@
     </div>
 
     <figure class="chart">
-      <div class="tm" bind:this={tmEl} bind:clientWidth={w} style:height="{H}px">
-        {#each laid as l (l.t.key)}
+      <div class="tm" use:reveal bind:this={tmEl} bind:clientWidth={w} style:height="{H}px">
+        {#each laid as l, i (l.t.key)}
           {@const named = l.w >= 104 && l.h >= 64}
-          <div class="tile" class:rest={!l.t.m} class:on={picked.key === l.t.key} style:left="{l.x}px" style:top="{l.y}px" style:width="{l.w}px" style:height="{l.h}px">
+          <div class="tile rv-pop" style:--rv-d="{i * 60}ms" class:rest={!l.t.m} class:on={picked.key === l.t.key} style:left="{l.x}px" style:top="{l.y}px" style:width="{l.w}px" style:height="{l.h}px">
             <button type="button" aria-pressed={picked.key === l.t.key} aria-label="{l.t.label}: {mio(l.t.v)}" onclick={() => pick(l.t)}>
               {#if l.w >= 40 && l.h >= 30}<span class="t-v" class:s={!named}>{mio(l.t.v).replace(' Mio. €', '')}</span>{/if}
               {#if named}<span class="t-n">{l.t.label}</span>{/if}

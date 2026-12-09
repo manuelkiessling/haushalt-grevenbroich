@@ -6,6 +6,7 @@
   as a placeholder only.
 -->
 <script lang="ts">
+  import { reveal } from './reveal.ts';
   import Amount from '../../lib/Amount.svelte';
   import SourceLink from '../../lib/SourceLink.svelte';
   import FlagNote from '../../lib/FlagNote.svelte';
@@ -116,24 +117,24 @@
             <span class="fig-l">mit dem Minus, das die Stadt in spätere Jahre schiebt <FlagNote flags={flagObjects(lastEq.flags)} compact /></span>
           {/if}
         </p>
-        <div bind:clientWidth={w1}>
+        <div bind:clientWidth={w1} use:reveal>
           <svg width={eW} height={H} role="img" aria-label="Eigenkapital {eq[0].year} bis {lastEq.year}, Werte in der Tabelle">
             {#each eTicks as v (v)}
               <line x1={eL} x2={eW} y1={T + ph - ey(v)} y2={T + ph - ey(v)} stroke={v === 0 ? 'var(--ink)' : 'var(--grid)'} />
               <text x={eL - 6} y={T + ph - ey(v) + 4} text-anchor="end" class="tk">{integer(v / MIO)}</text>
             {/each}
             {#each eq as p, i (p.year)}
-              <rect x={ex(i) - eBw / 2} y={T + ph - ey(p.total)} width={eBw} height={ey(p.total)} rx="2" {...paint(p.src.s, 'in', 1.5)} />
+              <rect class="rv-y" style:--rv-d="{i * 90}ms" x={ex(i) - eBw / 2} y={T + ph - ey(p.total)} width={eBw} height={ey(p.total)} rx="2" {...paint(p.src.s, 'in', 1.5)} />
               {#if p.verlustvortrag}
                 {@const alt = p.total + p.verlustvortrag}
-                <line x1={ex(i) - eBw / 2 - 4} x2={ex(i) + eBw / 2 + 4} y1={T + ph - ey(alt)} y2={T + ph - ey(alt)} stroke="var(--gap)" stroke-width="3" />
+                <line class="rv-x" style:--rv-d="{eq.length * 90 + 900}ms" x1={ex(i) - eBw / 2 - 4} x2={ex(i) + eBw / 2 + 4} y1={T + ph - ey(alt)} y2={T + ph - ey(alt)} stroke="var(--gap)" stroke-width="3" />
               {/if}
               {#if i === 0 || i === eq.length - 1 || p.year === peak.year}
-                <text x={ex(i)} y={T + ph - ey(p.total) - 8} text-anchor="middle" class="v">{mio(p.total, 0).replace(' Mio. €', '')}</text>
+                <text x={ex(i)} y={T + ph - ey(p.total) - 8} text-anchor="middle" class="v rv-fade" style:--rv-d="{i * 90 + 700}ms">{mio(p.total, 0).replace(' Mio. €', '')}</text>
               {/if}
               <text x={ex(i)} y={T + ph + 18} text-anchor="middle" class="yr">{eW < 420 ? `’${String(p.year).slice(2)}` : p.year}</text>
             {/each}
-            <path d="M{eq.map((p, i) => `${ex(i)},${T + ph - ey(p.total)}`).join(' L')}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
+            <path class="rv-draw" style:--rv-d="{eq.length * 90 + 300}ms" d="M{eq.map((p, i) => `${ex(i)},${T + ph - ey(p.total)}`).join(' L')}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
             <StatusStrip points={eq.map((p, i) => ({ year: p.year, x: ex(i), status: p.src.s }))} y={T + ph + 26} band={eBand} />
             <text x={eL - 6} y={T - 20} text-anchor="end" class="tk">Mio. €</text>
           </svg>
@@ -157,20 +158,20 @@
           <span class="num">{mio(lastFirm.liquiditaetskredite, 0)}</span>
           <span class="fig-l">{lastFirm.label}</span>
         </p>
-        <div bind:clientWidth={w2}>
+        <div bind:clientWidth={w2} use:reveal>
           <svg width={dW} height={H} role="img" aria-label="Kassenkredite {dbt[0].label} bis {dbt.at(-1)?.label}, Höchstbeträge {limRuns.map((r) => `${r.l.key}: ${r.l.printed}`).join(', ')}">
             {#each dTicks as v (v)}
               <line x1={dL} x2={dW} y1={T + ph - dy(v)} y2={T + ph - dy(v)} stroke={v === 0 ? 'var(--ink)' : 'var(--grid)'} />
               <text x={dL - 6} y={T + ph - dy(v) + 4} text-anchor="end" class="tk">{integer(v / MIO)}</text>
             {/each}
             {#each dbt as d, i (d.date)}
-              <rect x={dx(i) - dBw / 2} y={T + ph - dy(d.liquiditaetskredite)} width={dBw} height={dy(d.liquiditaetskredite)} rx="2" {...paint(debtStatus(d), 'out', 1.5)} />
+              <rect class="rv-y" style:--rv-d="{i * 90}ms" x={dx(i) - dBw / 2} y={T + ph - dy(d.liquiditaetskredite)} width={dBw} height={dy(d.liquiditaetskredite)} rx="2" {...paint(debtStatus(d), 'out', 1.5)} />
               {#if d === lastFirm || i === 0}
-                <text x={dx(i)} y={T + ph - dy(d.liquiditaetskredite) - 8} text-anchor="middle" class="v">{integer(Math.round(d.liquiditaetskredite / MIO))}</text>
+                <text x={dx(i)} y={T + ph - dy(d.liquiditaetskredite) - 8} text-anchor="middle" class="v rv-fade" style:--rv-d="{i * 90 + 700}ms">{integer(Math.round(d.liquiditaetskredite / MIO))}</text>
               {/if}
               {#if d.estimate}
                 <!-- right-aligned to the bar: the last bar sits at the edge, a centred label would run out of the chart -->
-                <text x={dx(i) + dBw / 2} y={T + ph - dy(d.liquiditaetskredite) - 8} text-anchor="end" class="v soft">Schätzung</text>
+                <text x={dx(i) + dBw / 2} y={T + ph - dy(d.liquiditaetskredite) - 8} text-anchor="end" class="v soft rv-fade" style:--rv-d="{i * 90 + 700}ms">Schätzung</text>
               {/if}
               <text x={dx(i)} y={T + ph + 18} text-anchor="middle" class="yr">{tickOf(d, dW < 420)}</text>
             {/each}
@@ -178,8 +179,8 @@
             {#each limRuns as r, k (r.i0)}
               {@const x0 = dx(r.i0) - dBand / 2 + 2}
               {@const x1 = dx(r.i1) + dBand / 2 - 2}
-              <line {x1} x2={x0} y1={T + ph - dy(r.l.cents)} y2={T + ph - dy(r.l.cents)} stroke="var(--gap)" stroke-width="2.5" />
-              <text x={k === limRuns.length - 1 ? x1 : x0 + 2} y={T + ph - dy(r.l.cents) - 7} text-anchor={k === limRuns.length - 1 ? 'end' : 'start'} class="lim">{r.l.printed}</text>
+              <line class="rv-x" style:--rv-d="{dbt.length * 90 + 500 + k * 250}ms" x1={x0} x2={x1} y1={T + ph - dy(r.l.cents)} y2={T + ph - dy(r.l.cents)} stroke="var(--gap)" stroke-width="2.5" />
+              <text x={k === limRuns.length - 1 ? x1 : x0 + 2} y={T + ph - dy(r.l.cents) - 7} text-anchor={k === limRuns.length - 1 ? 'end' : 'start'} class="lim rv-fade" style:--rv-d="{dbt.length * 90 + 900 + k * 250}ms">{r.l.printed}</text>
             {/each}
             <StatusStrip points={dbt.map((d, i) => ({ year: yearOf(d), x: dx(i), status: debtStatus(d) }))} y={T + ph + 26} band={dBand} />
             <text x={dL - 6} y={T - 20} text-anchor="end" class="tk">Mio. €</text>

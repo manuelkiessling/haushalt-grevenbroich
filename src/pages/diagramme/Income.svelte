@@ -5,6 +5,7 @@
   as Ansatz), so the year switch compares plans with plans, never with an Ist.
 -->
 <script lang="ts">
+  import { reveal } from './reveal.ts';
   import Amount from '../../lib/Amount.svelte';
   import SourceLink from '../../lib/SourceLink.svelte';
   import FlagNote from '../../lib/FlagNote.svelte';
@@ -258,11 +259,11 @@
 
       {#if areasOf.length}
         <p class="sub">Wofür {YEAR}, nach Bereichen</p>
-        <ul class="areas">
-          {#each areasOf.slice(0, 5) as a (a.id)}
+        <ul class="areas" use:reveal>
+          {#each areasOf.slice(0, 5) as a, i (a.id)}
             <li>
               <span class="a-l">{a.label}</span>
-              <span class="a-bar"><span class="mk in" data-status={a.value.src.s} style:width="{areaX(a.value.v)}%"></span></span>
+              <span class="a-bar"><span class="mk in rv-x" style:--rv-d="{i * 90}ms" data-status={a.value.src.s} style:width="{areaX(a.value.v)}%"></span></span>
               <span class="a-n">{bare(a.value.v, YEAR)}</span>
               {#if a.value.flags.length}<FlagNote flags={a.value.flags} compact />{/if}
             </li>

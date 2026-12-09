@@ -5,6 +5,7 @@
   outside the ring; on narrow screens the pieces are bars instead.
 -->
 <script lang="ts">
+  import { reveal } from './reveal.ts';
   import { arc as d3arc, pie as d3pie } from 'd3-shape';
   import Amount from '../../lib/Amount.svelte';
   import SourceLink from '../../lib/SourceLink.svelte';
@@ -216,7 +217,7 @@
         {#if asBars}
           <!-- narrow screens or many pieces: the same pieces as bars from zero, each named and with its amount -->
           <p class="b-head">{open && mode === 'aufgabe' ? 'Zusammen' : `Ausgaben ${YEAR}`} <strong>{mio(whole)}</strong></p>
-          <ol class="bars">
+          <ol class="bars" use:reveal>
             {#each slices as s, i (s.id)}
               {@const share = s.value.v / whole}
               <li>
@@ -232,7 +233,7 @@
                     {#if s.drill && mode === 'aufgabe'}<span class="more" aria-hidden="true">+</span>{/if}
                   </span>
                   <span class="b-track" aria-hidden="true">
-                    <span class="b-bar mk" data-status={s.value.src.s} style:--c={hueOf(s) === 'soft' ? 'var(--ink-soft)' : 'var(--out)'} style:width="{barX(s.value.v)}%"></span>
+                    <span class="b-bar mk rv-x" style:--rv-d="{i * 70}ms" data-status={s.value.src.s} style:--c={hueOf(s) === 'soft' ? 'var(--ink-soft)' : 'var(--out)'} style:width="{barX(s.value.v)}%"></span>
                   </span>
                 </button>
                 {#if s.value.flags.length}<FlagNote flags={s.value.flags} compact />{/if}
@@ -240,8 +241,22 @@
             {/each}
           </ol>
         {:else}
-          <div class="ring" style:height="{geo.H}px">
+          <div class="ring" style:height="{geo.H}px" use:reveal>
             <svg width={geo.W} height={geo.H} viewBox="{-geo.cx} {-geo.cy} {geo.W} {geo.H}" aria-hidden="true">
+              <!-- the ring is uncovered clockwise from twelve o'clock as it scrolls into view (see .rv-sweep) -->
+              <mask id="spend-sweep" maskUnits="userSpaceOnUse" x={-geo.cx} y={-geo.cy} width={geo.W} height={geo.H}>
+                <circle
+                  class="rv-sweep"
+                  r={(R + r0) / 2}
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width={R - r0 + 24}
+                  transform="rotate(-90)"
+                  stroke-dasharray={Math.PI * (R + r0)}
+                  style:--len={Math.PI * (R + r0)}
+                />
+              </mask>
+              <g mask="url(#spend-sweep)">
               {#each arcs as a, i (slices[i].id)}
                 {@const s = slices[i]}
                 {@const d = arcGen({ startAngle: ang(a.startAngle), endAngle: ang(a.endAngle) })}
@@ -255,11 +270,12 @@
                   onclick={() => choose(s, i)}
                 />
               {/each}
+              </g>
               {#each geo.labels as l (l.s.id)}
-                <polyline class="lead" class:dim={active && active.id !== l.s.id} points={l.lead} fill="none" />
+                <polyline class="lead rv-fade" style:--rv-d="1.1s" class:dim={active && active.id !== l.s.id} points={l.lead} fill="none" />
               {/each}
               <foreignObject x={-r0 * 0.8} y={-r0 * 0.64} width={r0 * 1.6} height={r0 * 1.28}>
-                <div class="center">
+                <div class="center rv-fade" style:--rv-d="0.9s">
                   <span class="c-title">{centerTitle}</span>
                   <span class="c-num num">{mio(centerValue)}</span>
                   {#if active}<span class="c-share">{pct(centerValue / whole)}</span>{/if}
@@ -270,7 +286,8 @@
             {#each geo.labels as l (l.s.id)}
               {@const s = l.s}
               <div
-                class="olab"
+                class="olab rv-fade"
+                style:--rv-d="1.1s"
                 class:left={!l.right}
                 class:dim={active && active.id !== s.id}
                 style:top="{geo.cy + l.top}px"

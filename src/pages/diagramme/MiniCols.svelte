@@ -3,6 +3,7 @@
   largest value are labelled; every value is in the table below it. Flags of all values sit under the chart.
 -->
 <script lang="ts">
+  import { reveal } from './reveal.ts';
   import Amount from '../../lib/Amount.svelte';
   import SourceLink from '../../lib/SourceLink.svelte';
   import { STATUS_LABEL } from '../../data/site.ts';
@@ -35,7 +36,7 @@
   const negative = $derived(shown.some((p) => p.value.v < 0));
 </script>
 
-<div class="mini" bind:clientWidth={w}>
+<div class="mini" bind:clientWidth={w} use:reveal>
   <svg width={W} height={H + 22} role="img" aria-label="{label}, {shown[0]?.year}–{shown.at(-1)?.year}. Werte in der Tabelle darunter.">
     <line x1="0" x2={W} y1={H} y2={H} stroke="var(--rule)" />
     {#if breakIndex > 0}
@@ -43,12 +44,12 @@
     {/if}
     {#each shown as p, i (p.year)}
       {@const h = Math.max(1, y(p.value.v))}
-      <rect x={i * band + (band - bw) / 2} y={H - h} width={bw} height={h} rx="2" {...paint(p.value.src.s, hue, 1.5)} />
+      <rect class="rv-y" style:--rv-d="{i * 70}ms" x={i * band + (band - bw) / 2} y={H - h} width={bw} height={h} rx="2" {...paint(p.value.src.s, hue, 1.5)} />
       {#if labelled.has(p.year)}
-        <text x={i * band + band / 2} y={H - h - 6} text-anchor="middle" class="v">{mio(p.value.v, 0)}</text>
+        <text x={i * band + band / 2} y={H - h - 6} text-anchor="middle" class="v rv-fade" style:--rv-d="{i * 70 + 700}ms">{mio(p.value.v, 0)}</text>
       {/if}
       {#if p.value.flags.length}
-        <text x={i * band + band / 2} y={H - h - (labelled.has(p.year) ? 22 : 6)} text-anchor="middle" class="fg" aria-hidden="true"
+        <text x={i * band + band / 2} y={H - h - (labelled.has(p.year) ? 22 : 6)} text-anchor="middle" class="fg rv-fade" style:--rv-d="{i * 70 + 700}ms" aria-hidden="true"
           >{p.value.flags.some((f) => f.type === 'abweichung') ? '≠' : '?'}</text
         >
       {/if}

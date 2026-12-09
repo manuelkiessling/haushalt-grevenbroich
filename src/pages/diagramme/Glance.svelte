@@ -3,6 +3,7 @@
   Aufwendungen on one scale from zero; the piece the Erträge lack is the red gap. Toggle: total or per head.
 -->
 <script lang="ts">
+  import { reveal } from './reveal.ts';
   import Amount from '../../lib/Amount.svelte';
   import SourceLink from '../../lib/SourceLink.svelte';
   import { mio, euro, integer } from '../../lib/format.ts';
@@ -57,8 +58,8 @@
       <Seg label="Einheit" options={[{ id: 'total', label: 'Insgesamt' }, { id: 'head', label: 'Pro Kopf' }]} bind:value={unit} />
     </div>
 
-    <figure class="chart" aria-labelledby="t1">
-      <div class="big" class:neg={deficit}>
+    <figure class="chart" aria-labelledby="t1" use:reveal>
+      <div class="big rv-fade" class:neg={deficit}>
         <span class="big-label">{deficit ? 'Minus' : 'Plus'}</span>
         <span class="big-num">{fmt(Math.abs(g.ergebnis.v))}</span>
         <span class="big-unit">{unit === 'head' ? 'pro Kopf' : 'im Jahr'}, vor dem pauschalen Abzug</span>
@@ -71,18 +72,18 @@
           <strong>{fmt(g.aufwendungen.v)}</strong><SourceLink src={g.aufwendungen.src} form="page" />
         </div>
         <div class="bar" aria-hidden="true">
-          <span class="mk out" data-status={g.aufwendungen.src.s} style:width="{x(g.aufwendungen.v)}%"></span>
+          <span class="mk out rv-x" style:--rv-d="200ms" data-status={g.aufwendungen.src.s} style:width="{x(g.aufwendungen.v)}%"></span>
         </div>
         <div class="lbl">
           <span><Term term="Einnahmen">Alles, was der Stadt in einem Jahr zusteht: Steuern, Geld vom Land, Gebühren und anderes. Im Haushalt heißen sie Erträge.</Term></span>
           <strong>{fmt(g.ertraege.v)}</strong><SourceLink src={g.ertraege.src} form="page" />
         </div>
         <div class="bar" aria-hidden="true">
-          <span class="mk in" data-status={g.ertraege.src.s} style:width="{x(g.ertraege.v)}%"></span>
-          {#if deficit}<span class="hole" style:width="{x(gap)}%"></span>{/if}
+          <span class="mk in rv-x" style:--rv-d="450ms" data-status={g.ertraege.src.s} style:width="{x(g.ertraege.v)}%"></span>
+          {#if deficit}<span class="hole rv-x" style:--rv-d="1.4s" style:width="{x(gap)}%"></span>{/if}
         </div>
         {#if deficit}
-          <div class="gapmark" style:--from="{x(g.ertraege.v)}%" style:--to="{x(g.aufwendungen.v)}%" aria-hidden="true"></div>
+          <div class="gapmark rv-fade" style:--rv-d="1.8s" style:--from="{x(g.ertraege.v)}%" style:--to="{x(g.aufwendungen.v)}%" aria-hidden="true"></div>
         {/if}
         <div class="axis" aria-hidden="true"><span>0</span></div>
       </div>
