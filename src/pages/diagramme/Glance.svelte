@@ -49,7 +49,7 @@
   <div class="stage">
     <div class="copy">
       <h2 id="t1">
-        {#if deficit}{g.year} reichen die Einnahmen nicht für die Ausgaben{:else}{g.year} reichen die Einnahmen für die Ausgaben{/if}
+        {#if deficit}{g.year} plant die Stadt mehr Ausgaben als Einnahmen{:else}{g.year} plant die Stadt nicht mehr Ausgaben als Einnahmen{/if}
       </h2>
       <p class="lede">
         So plant die Verwaltung im <Term term="Entwurf">Der Entwurf ist der Vorschlag der Verwaltung. Der Rat berät ihn und kann ihn noch ändern.</Term>, rot ist {deficit ? 'das Minus' : 'das Plus'}.

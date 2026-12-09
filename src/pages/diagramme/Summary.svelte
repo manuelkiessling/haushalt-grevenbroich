@@ -34,7 +34,7 @@
   const landYear = Number(Object.keys(land.values)[0]);
   const questions = [
     { text: 'wie viel die Stadt pro Kopf ausgibt?', to: 'takt-1', focus: 'q1' },
-    ...(kreis ? [{ text: `an wen ${percent(kreis.cents / g.aufwendungen.v, 0)} aller Ausgaben gehen?`, to: 'spot-kreis' }] : []),
+    ...(kreis ? [{ text: `an wen ${percent(kreis.cents / g.aufwendungen.v, 0)} der Ausgaben gehen?`, to: 'spot-kreis' }] : []),
     ...(topIsSchool ? [{ text: `in welche Schule ${YEAR} ${mio(out(top))} fließen sollen?`, to: 'takt-6' }] : []),
     ...(land.values[String(landYear)].cents >= 2e8 ? [{ text: `mit welchem Verkauf die Stadt ${landYear} mehrere Millionen einnehmen will?`, to: 'spot-rz' }] : []),
   ] as Array<{ text: string; to: string; focus?: string }>;

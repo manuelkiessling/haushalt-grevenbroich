@@ -47,10 +47,10 @@
   const headline = (() => {
     if (runStart === null) return 'Mal Plus, mal Minus';
     const st = rows.find((r) => r.year === runStart)!.status;
-    const tail = 'reichen die Einnahmen nicht für die Ausgaben';
+    const tail = 'sind die Ausgaben höher als die Einnahmen';
     if (isPlan(st)) return `In allen Plänen ab ${runStart} ${tail}`;
     if (st === 'ist-vorlaeufig') return `${runStart} (vorläufig) und in allen Plänen bis ${lastYear} ${tail}`;
-    return `Seit ${runStart} reichen die Einnahmen nicht mehr für die Ausgaben, auch in den Plänen bis ${lastYear}`;
+    return `Seit ${runStart} sind die Ausgaben höher als die Einnahmen, auch in den Plänen bis ${lastYear}`;
   })();
   /** years whose sign flips with the globaler Minderaufwand: the chart shows the result before it, so they are named */
   const flips = rows.filter((r) => r.nachGMA && Math.sign(r.nachGMA.v) !== Math.sign(r.ergebnis.v) && r.nachGMA.v !== 0);
