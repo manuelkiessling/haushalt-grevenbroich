@@ -73,7 +73,6 @@
     picked = t;
     glideTo(tmEl);
   }
-  const narrowFlags = $derived(laid.filter((l) => l.t.m && l.t.m.flags.length && l.w < 120));
   const flagsOf = (m: Measure) => flagObjects(m.flags);
   const bar = linear(total, 100);
   const isSchool = (m: Measure | null) => !!m && m.reading.includes('gesamtschule');
@@ -112,16 +111,11 @@
               {#if named}<span class="t-n">{l.t.label}</span>{/if}
             </button>
             {#if l.t.m && l.t.m.flags.length}
-              {#if l.w >= 120}<span class="t-f"><FlagNote flags={flagsOf(l.t.m)} compact /></span>{:else}<span class="t-dot" aria-hidden="true"></span>{/if}
+              {#if l.w >= 120}<span class="t-f"><FlagNote flags={flagsOf(l.t.m)} compact /></span>{/if}
             {/if}
           </div>
         {/each}
       </div>
-      {#if narrowFlags.length}
-        <ul class="tflags">
-          {#each narrowFlags as l (l.t.key)}<li><span class="dot" aria-hidden="true"></span>{l.t.label} <FlagNote flags={flagsOf(l.t.m!)} compact /></li>{/each}
-        </ul>
-      {/if}
       <p class="hint">In Mio. €, jede Fläche ist so groß wie ihr Betrag. Tippen Sie auf eine Fläche für Details. Alle Maßnahmen: <StatusTag status={top.s} /></p>
 
       <div class="detail" aria-live="polite">
@@ -266,35 +260,6 @@
     right: 4px;
     bottom: 4px;
     z-index: 2;
-  }
-  .t-dot,
-  .dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--ink);
-    display: inline-block;
-  }
-  .t-dot {
-    position: absolute;
-    right: 7px;
-    bottom: 7px;
-    pointer-events: none;
-    box-shadow: 0 0 0 2px #fff;
-  }
-  .tile.on .t-dot {
-    background: #fff;
-  }
-  .tflags {
-    list-style: none;
-    padding: 0;
-    margin: 0.6rem 0 0;
-    font-size: 0.95rem;
-    display: grid;
-    gap: 0.25rem;
-  }
-  .dot {
-    margin-right: 0.45rem;
   }
   .hint {
     font-size: 0.95rem;

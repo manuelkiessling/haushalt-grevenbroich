@@ -208,7 +208,6 @@
         Selbst schätzen und nachsehen
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </button>
-      <p class="hint">Jede Zahl mit Fundstelle: „S.“ öffnet das Original.</p>
     </div>
   </div>
 </section>
@@ -541,12 +540,6 @@
       animation: none !important;
     }
   }
-  .hint {
-    margin: 0;
-    font-size: 0.75em;
-    color: var(--ink-soft);
-    text-align: center;
-  }
   .vh {
     position: absolute;
     width: 1px;
@@ -559,7 +552,6 @@
   /* phones held sideways: less room, so the side lines and the second lines of the figures go */
   @media (max-height: 430px) {
     .sub,
-    .hint,
     .note,
     dd.more {
       display: none;
