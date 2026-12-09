@@ -4,7 +4,7 @@
   gives away what the page later asks the reader to estimate. A gently pulsing button leads to the charts.
   Colour and motion: Einnahmen green, Ausgaben orange, the Minus red, as in the charts below. Their bars share one
   scale (each as long as its amount; the red piece is the stretch by which the Ausgaben pass the Einnahmen), and grow
-  once while the figures count up. Each question has a small pictogram; one at a time moves a little.
+  once while the figures count up. Each question has a small pictogram that breathes: a slow, smooth swing, out of step with the others.
   The screen fits the viewport exactly, from a small phone to a desktop, where it stops growing and keeps a margin:
   everything is set in em of one size, and that size is searched (bisection) so the content fits the box; again on
   resize and once the web fonts are in.
@@ -13,7 +13,7 @@
   import Amount from '../../lib/Amount.svelte';
   import SourceLink from '../../lib/SourceLink.svelte';
   import StatusTag from '../../lib/StatusTag.svelte';
-  import { mio, percent, integer, signed } from '../../lib/format.ts';
+  import { mio, percent, integer, signed, inMio } from '../../lib/format.ts';
   import { YEAR, glance, quote, rates, allMeasures, out, limits } from './data.ts';
   import { countUp } from './countUp.ts';
 
@@ -57,7 +57,7 @@
     return `M${cx} ${cy}V${cy - rad}A${rad} ${rad} 0 ${share > 0.5 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)}Z`;
   })();
   const mid = Math.PI * share;
-  const push = `translate(${(2.5 * Math.sin(mid)).toFixed(2)}px, ${(-2.5 * Math.cos(mid)).toFixed(2)}px)`;
+  const push = `translate(${(3.5 * Math.sin(mid)).toFixed(2)}px, ${(-3.5 * Math.cos(mid)).toFixed(2)}px)`;
 
   let box = $state<HTMLElement>();
   let inner = $state<HTMLElement>();
@@ -128,7 +128,7 @@
     <path d="M4 29V15l12-8 12 8v14Z" fill="#fff" class="line" />
     <path d="M13 29v-7h6v7M8 17h3v3H8zM21 17h3v3h-3z" fill="var(--mist)" class="line" />
     <path d="M16 7V1.5" fill="none" class="line" />
-    <path d="M16 1.8h6.5l-1.8 2.1 1.8 2.1H16Z" class="mv flag" fill="var(--in)" />
+    <path d="M16 1.8h6.5l-1.8 2.1 1.8 2.1H16Z" class="mv pennant" fill="var(--in)" />
   {:else}
     <!-- a plot of land with a sign that swings: something to be sold -->
     <path d="M2 29h28" fill="none" class="line" />
@@ -154,17 +154,17 @@
         <dl>
           <div class="kf in">
             <dt>Einnahmen</dt>
-            <dd><span class="kv" use:countUp={{ format: mio }}><Amount value={g.ertraege} /></span> <SourceLink src={g.ertraege.src} form="page" /></dd>
+            <dd><span class="kv" use:countUp={{ format: (c) => inMio(c), delay: 300 }}><Amount value={g.ertraege} /></span> <SourceLink src={g.ertraege.src} form="page" /></dd>
             <dd class="bar" aria-hidden="true"><i style:width="{pc(g.ertraege.v)}%"></i></dd>
           </div>
           <div class="kf out">
             <dt>Ausgaben</dt>
-            <dd><span class="kv" use:countUp={{ format: mio, delay: 120 }}><Amount value={g.aufwendungen} /></span> <SourceLink src={g.aufwendungen.src} form="page" /></dd>
+            <dd><span class="kv" use:countUp={{ format: (c) => inMio(c), delay: 450 }}><Amount value={g.aufwendungen} /></span> <SourceLink src={g.aufwendungen.src} form="page" /></dd>
             <dd class="bar" aria-hidden="true"><i style:width="{pc(g.aufwendungen.v)}%"></i></dd>
           </div>
           <div class="kf" class:gap={deficit} class:in={!deficit}>
             <dt>Ergebnis</dt>
-            <dd><span class="kv" use:countUp={{ format: signed, delay: 240 }}><Amount value={g.ergebnis} format={(c) => signed(c)} /></span> <SourceLink src={g.ergebnis.src} form="page" /></dd>
+            <dd><span class="kv" use:countUp={{ format: (c) => signed(Math.abs(c) < 5e6 ? 0 : c, inMio), delay: 600 }}><Amount value={g.ergebnis} format={(c) => signed(c)} /></span> <SourceLink src={g.ergebnis.src} form="page" /></dd>
             <dd class="bar" aria-hidden="true">
               <i class="diff" style:margin-left="{pc(Math.min(g.ertraege.v, g.aufwendungen.v))}%" style:width="{pc(Math.abs(g.ergebnis.v))}%"></i>
             </dd>
@@ -172,7 +172,7 @@
           </div>
           <div>
             <dt>Investitionen</dt>
-            <dd><span class="kv" use:countUp={{ format: mio, delay: 360 }}><span class="amount" data-cents={invest}>{mio(invest)}</span></span>{#if listRef}{' '}<SourceLink src={listRef} form="page" />{/if}</dd>
+            <dd><span class="kv" use:countUp={{ format: (c) => inMio(c), delay: 750 }}><span class="amount" data-cents={invest}>{mio(invest)}</span></span>{#if listRef}{' '}<SourceLink src={listRef} form="page" />{/if}</dd>
           </div>
           {#if creditVal}<div><dt>neue Kredite für Investitionen, höchstens</dt><dd>{creditVal.printed} <SourceLink src={credit.ref} form="page" /></dd></div>{/if}
           {#if limit}<div><dt>Kassenkredite, höchstens</dt><dd>{limit.printed} <SourceLink src={limit.ref} form="page" /></dd></div>{/if}
@@ -335,13 +335,13 @@
     background: var(--c);
     border-radius: 0.21em;
     transform-origin: left center;
-    animation: grow 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    animation: grow 2s cubic-bezier(0.65, 0, 0.35, 1) 0.3s both;
   }
   .kf.out dd.bar i {
-    animation-delay: 120ms;
+    animation-delay: 0.45s;
   }
   dd.bar i.diff {
-    animation: grow 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) 1.5s both;
+    animation: grow 1s cubic-bezier(0.65, 0, 0.35, 1) 2.3s both;
   }
   @keyframes grow {
     from {
@@ -423,87 +423,64 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+  /* each pictogram breathes: one slow, smooth swing back and forth, never a jerk; out of step with each other */
   .pic :global(.mv) {
     transform-box: fill-box;
-    animation-duration: 8s;
     animation-timing-function: ease-in-out;
     animation-iteration-count: infinite;
-    animation-delay: calc(2.4s + var(--i) * 2s);
+    animation-direction: alternate;
+    animation-delay: calc(var(--i) * -0.9s);
   }
   .pic :global(.coin) {
     transform-origin: center;
-    animation-name: hop;
+    animation-name: float;
+    animation-duration: 1.9s;
   }
   .pic :global(.slice) {
+    transform-origin: center;
     animation-name: out;
+    animation-duration: 2.1s;
   }
-  .pic :global(.flag) {
+  .pic :global(.pennant) {
     transform-origin: left center;
     animation-name: wave;
+    animation-duration: 1.5s;
   }
   .pic :global(.sign) {
     transform-origin: center top;
     animation-name: swing;
+    animation-duration: 2.3s;
   }
-  .ask button:hover :global(.mv),
-  .ask button:focus-visible :global(.mv) {
-    animation-delay: 0s;
-    animation-duration: 1.6s;
-  }
-  @keyframes hop {
-    0%,
-    8%,
-    13%,
-    100% {
-      transform: none;
+  @keyframes float {
+    from {
+      transform: translateY(1px);
     }
-    4% {
-      transform: translateY(-4px);
-    }
-    10.5% {
-      transform: translateY(-1.5px);
+    to {
+      transform: translateY(-4px) scale(1.1);
     }
   }
   @keyframes out {
-    0%,
-    14%,
-    100% {
+    from {
       transform: none;
     }
-    5%,
-    9% {
-      transform: var(--push);
+    to {
+      transform: var(--push) scale(1.08);
     }
   }
   @keyframes wave {
-    0%,
-    14%,
-    100% {
-      transform: none;
+    from {
+      transform: skewY(-10deg) scaleX(0.86);
     }
-    3%,
-    9% {
-      transform: skewY(-12deg) scaleX(0.85);
-    }
-    6%,
-    12% {
-      transform: skewY(8deg);
+    to {
+      transform: skewY(9deg) scaleX(1.04);
     }
   }
   @keyframes swing {
-    0%,
-    16%,
-    100% {
-      transform: none;
+    from {
+      transform: rotate(-8deg);
     }
-    4% {
-      transform: rotate(9deg);
-    }
-    8% {
-      transform: rotate(-6deg);
-    }
-    12% {
-      transform: rotate(3deg);
+    to {
+      transform: rotate(8deg);
     }
   }
   .go {
@@ -548,6 +525,13 @@
     50% {
       transform: scale(1.04);
       box-shadow: 0 0 0 0.6em rgba(16, 36, 62, 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cta,
+    dd.bar i,
+    .pic :global(.mv) {
+      animation: none !important;
     }
   }
   @media (prefers-reduced-motion: reduce) {

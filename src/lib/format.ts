@@ -16,6 +16,10 @@ export function mio(cents: number, digits: 0 | 1 | 2 = 1): string {
   return `${(digits === 0 ? n0 : digits === 1 ? n1 : n2).format(v)} Mio. €`;
 }
 
+/** always in millions, also below one – for a figure that runs up to a total in millions and should keep its unit */
+export const inMio = (cents: number, digits: 0 | 1 | 2 = 1) =>
+  `${(digits === 0 ? n0 : digits === 1 ? n1 : n2).format(cents / 100 / 1e6)} Mio. €`;
+
 /** under a million: whole thousands from 10.000 € up, whole euros below */
 function small(cents: number): string {
   const a = Math.abs(cents);

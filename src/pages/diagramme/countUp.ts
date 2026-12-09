@@ -17,7 +17,7 @@ export function countUp(node: HTMLElement, opts: { format: (cents: number) => st
   el.classList.add('counting');
   el.append(run);
 
-  const duration = opts.duration ?? 1600;
+  const duration = opts.duration ?? 2000;
   const start = performance.now() + (opts.delay ?? 0);
   let raf = 0;
   const done = () => {
@@ -26,7 +26,8 @@ export function countUp(node: HTMLElement, opts: { format: (cents: number) => st
   };
   const frame = (now: number) => {
     const t = Math.min(Math.max((now - start) / duration, 0), 1);
-    const eased = 1 - (1 - t) ** 3;
+    // slow in, slow out, like the bars beside it
+    const eased = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
     run.textContent = opts.format(Math.round(cents * eased));
     if (t < 1) raf = requestAnimationFrame(frame);
     else done();
