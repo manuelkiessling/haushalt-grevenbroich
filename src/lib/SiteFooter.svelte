@@ -2,7 +2,7 @@
 <script lang="ts">
   import { site } from '../data/site.ts';
   import { integer } from './format.ts';
-  import { REPO_URL } from '../config.ts';
+  import { REPO_URL, ZAHLEN_URL } from '../config.ts';
 
   /** relative path to the site root from the page ("../" for pages in a folder) */
   let { root = '../' }: { root?: string } = $props();
@@ -22,6 +22,10 @@
     <a href="{root}making-of/">Making of: mit KI gebaut, maschinell geprüft</a>
     {#if REPO_URL}<a href={REPO_URL}>Quelltext und Daten</a>{/if}
     <a href="{root}impressum/">Impressum und Datenschutz</a>
+  </p>
+  <p>
+    Mehr offene Daten der Stadt, von Geburten bis zu Spielplätzen, und ein Flug über die Orte der großen Vorhaben:
+    <a href={ZAHLEN_URL}>Grevenbroich in Zahlen</a>
   </p>
   <details>
     <summary>Quellen</summary>

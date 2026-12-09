@@ -16,6 +16,7 @@
   import { YEAR, allMeasures, out, inn, quote, flagObjects, type Measure } from './data.ts';
   import Fold from './Fold.svelte';
   import Term from './Term.svelte';
+  import { FLUG_URL } from '../../config.ts';
   import { glideTo } from './glide.ts';
 
   const ms = allMeasures();
@@ -118,6 +119,7 @@
         {/each}
       </div>
       <p class="hint">In Mio. €, jede Fläche ist so groß wie ihr Betrag. Tippen Sie auf eine Fläche für Details. Alle Maßnahmen: <StatusTag status={top.s} /></p>
+      <p class="hint">Wo die großen Vorhaben in der Stadt liegen, zeigt der Flug <a href={FLUG_URL}>„Grevenbroich von oben“</a>.</p>
 
       <div class="detail" aria-live="polite">
         {#if picked.m}
